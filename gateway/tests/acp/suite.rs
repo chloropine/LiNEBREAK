@@ -1094,3 +1094,171 @@ async fn codex_and_opencode_usage_keep_the_latest_context_and_exclude_overlap() 
         }
     }
 }
+
+#[tokio::test]
+async fn thousands_of_paginated_sessions_keep_api_and_sse_responsive() {
+    let f = Fixture::new();
+    configured(&f, "many-paginated");
+    let s = f.start(false);
+    let feed = timeout(WATCHDOG, Feed::connect(&s))
+        .await
+        .expect("SSE stream must connect during large paginated discovery");
+    drop(feed);
+
+    let (info, models, active, archived, list_a, list_b) = timeout(WATCHDOG, async {
+        tokio::join!(
+            json_body(api(&s, Method::GET, "/api/info")),
+            json_body(api(&s, Method::GET, "/api/model")),
+            json_body(api(&s, Method::GET, "/api/session/active")),
+            json_body(api(
+                &s,
+                Method::GET,
+                "/api/session?parentID=null&archived=true&order=desc&limit=50"
+            )),
+            json_body(api(
+                &s,
+                Method::GET,
+                "/api/session?parentID=null&archived=false&order=desc&limit=50"
+            )),
+            json_body(api(
+                &s,
+                Method::GET,
+                "/api/session?parentID=null&archived=false&order=desc&limit=50"
+            )),
+        )
+    })
+    .await
+    .expect("concurrent gateway endpoints must stay responsive during discovery");
+    assert!(info["version"].is_string());
+    assert_eq!(models["data"].as_array().unwrap().len(), 2);
+    assert_eq!(active["data"], json!({}));
+    assert_eq!(archived["data"], json!([]));
+    assert!(!list_a["data"].as_array().unwrap().is_empty());
+    assert!(!list_b["data"].as_array().unwrap().is_empty());
+
+    let db = f.db();
+    timeout(Duration::from_secs(15), async {
+        loop {
+            let count: u32 = db
+                .query_row(
+                    "SELECT count(*) FROM sessions WHERE harness_id='codex'",
+                    [],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            if count == 2500 {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+    })
+    .await
+    .expect("background discovery should import all 2500 sessions");
+
+    assert_eq!(
+        db.query_row(
+            "SELECT count(*) FROM sessions WHERE title='Probe'",
+            [],
+            |r| r.get::<_, u32>(0)
+        )
+        .unwrap(),
+        0
+    );
+    assert!(
+        db.query_row(
+            "SELECT count(*) FROM tombstones WHERE harness_id='codex'",
+            [],
+            |r| r.get::<_, u32>(0)
+        )
+        .unwrap()
+            >= 1
+    );
+
+    let calls = fs::read_to_string(Path::new(&f.root()).join("rpc.jsonl")).unwrap();
+    let list_pids: std::collections::HashSet<u64> = calls
+        .lines()
+        .map(|line| serde_json::from_str::<Value>(line).unwrap())
+        .filter(|rpc| rpc["method"] == "session/list")
+        .map(|rpc| rpc["pid"].as_u64().unwrap())
+        .collect();
+    assert_eq!(list_pids.len(), 1);
+
+    let first_page = json_body(api(
+        &s,
+        Method::GET,
+        "/api/session?parentID=null&archived=false&order=desc&limit=50",
+    ))
+    .await;
+    assert_eq!(first_page["data"].as_array().unwrap().len(), 50);
+    assert_eq!(first_page["data"][0]["title"], "Many 2499");
+    assert_eq!(first_page["data"][49]["title"], "Many 2450");
+    let next = first_page["cursor"]["next"].as_str().unwrap();
+
+    let second_page = json_body(api(
+        &s,
+        Method::GET,
+        &format!("/api/session?limit=50&cursor={next}"),
+    ))
+    .await;
+    assert_eq!(second_page["data"].as_array().unwrap().len(), 50);
+    assert_eq!(second_page["data"][0]["title"], "Many 2449");
+    assert_eq!(second_page["data"][49]["title"], "Many 2400");
+
+    let searched = json_body(api(
+        &s,
+        Method::GET,
+        "/api/session?parentID=null&archived=false&order=desc&limit=50&search=Many%20000",
+    ))
+    .await;
+    assert_eq!(searched["data"].as_array().unwrap().len(), 10);
+    assert_eq!(searched["data"][0]["title"], "Many 0009");
+    assert_eq!(searched["data"][9]["title"], "Many 0000");
+}
+
+#[tokio::test]
+async fn slow_single_shot_session_list_returns_early_and_notifies_on_completion() {
+    let f = Fixture::new();
+    configured(&f, "slow-many");
+    let s = f.start(false);
+    let mut feed = timeout(WATCHDOG, Feed::connect(&s))
+        .await
+        .expect("SSE stream must connect before slow session/list completes");
+
+    let started = Instant::now();
+    let early = timeout(
+        WATCHDOG,
+        json_body(api(
+            &s,
+            Method::GET,
+            "/api/session?parentID=null&archived=false&order=desc&limit=50",
+        )),
+    )
+    .await
+    .expect("cold GET /api/session must return boundedly");
+    assert!(
+        started.elapsed() < Duration::from_millis(3800),
+        "returned after {:?}",
+        started.elapsed()
+    );
+    assert!(early["data"].as_array().unwrap().is_empty());
+
+    timeout(Duration::from_secs(10), async {
+        while event(&mut feed).await["type"] != "session.created" {}
+    })
+    .await
+    .expect("SSE must emit a refresh event once background discovery imports sessions");
+
+    let refreshed = json_body(api(
+        &s,
+        Method::GET,
+        "/api/session?parentID=null&archived=false&order=desc&limit=50",
+    ))
+    .await;
+    assert_eq!(refreshed["data"].as_array().unwrap().len(), 50);
+    assert_eq!(refreshed["data"][0]["title"], "Slow 1999");
+    assert_eq!(refreshed["data"][49]["title"], "Slow 1950");
+    assert!(refreshed["cursor"]["next"].as_str().is_some());
+
+    let registry = json_body(s.get("/api/harnesses")).await;
+    assert_eq!(registry["data"][0]["status"], "ready");
+}

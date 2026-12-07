@@ -13,6 +13,16 @@ import cc.linebreak.server.internal.UrlParts
 val LiNEBREAKServer.friendlyName: String
     get() = friendlyName(among = shared(ServerSharedKeys.savedServers).value)
 
+val LiNEBREAKServer.harnessDisplayName: String?
+    get() = harness?.name?.trim()?.takeIf { it.isNotEmpty() }
+        ?: harnessID?.trim()?.takeIf { it.isNotEmpty() }
+
+fun LiNEBREAKServer.switchLabel(other: LiNEBREAKServer): String {
+    val harnessName = harnessDisplayName ?: return friendlyName
+    if (persistenceID == other.persistenceID) return harnessName
+    return "$harnessName · $friendlyName"
+}
+
 /**
  * [friendlyName] among [among] (the saved servers): an unnamed server whose name another saved
  * server also reads, on another port, gets its port (“Server 2 · 4197”), so two servers on one

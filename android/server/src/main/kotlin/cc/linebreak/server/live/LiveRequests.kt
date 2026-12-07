@@ -39,7 +39,7 @@ internal suspend fun requestFamilyPendingRequests(server: LiNEBREAKServer, sessi
     )
 }
 
-private suspend fun requestLocationPendingRequests(server: LiNEBREAKServer, directory: String): LiNEBREAKPendingRequests {
+private suspend fun requestLocationPendingRequests(server: LiNEBREAKServer, directory: String?): LiNEBREAKPendingRequests {
     val query = locationQuery(directory)
     // Booting a location routinely exceeds the default 10 s: treat that as slow, not unreachable.
     val (permissions, forms) = coroutineScope {
@@ -67,7 +67,11 @@ private suspend fun requestLocationPendingRequests(server: LiNEBREAKServer, dire
 
 internal suspend fun requestHomeAttention(server: LiNEBREAKServer, roots: List<LiNEBREAKSession>, directories: List<String>): Set<String> {
     val pendingSessionIDs = LinkedHashSet<String>()
-    for (requests in requestLocationPendingRequests(server, directories)) {
+    val batches = when {
+        server.harnessID != null -> if (directories.isEmpty()) emptyList() else listOf(requestLocationPendingRequests(server, null))
+        else -> requestLocationPendingRequests(server, directories)
+    }
+    for (requests in batches) {
         pendingSessionIDs += requests.permissions.map { it.sessionID }
         pendingSessionIDs += requests.forms.map { it.sessionID }.filter { it != "global" }
     }

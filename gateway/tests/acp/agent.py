@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 
 profile, root = sys.argv[1:]
 root = Path(root)
@@ -82,6 +83,30 @@ for line in sys.stdin:
             send(id=r["id"],error={"code":-32601,"message":"Not implemented"})
         elif profile=="empty-opencode":
             send(id=r["id"],result={"sessions":[]})
+        elif profile=="many-paginated":
+            page=int(p.get("cursor","0"))
+            time.sleep(0.06)
+            total=2500
+            start=total-page*50
+            end=max(start-50,0)
+            items=[
+                {"sessionId":f"many-{i:04d}","cwd":str(root),"title":f"Many {i:04d}","updatedAt":1700000000000+i}
+                for i in range(start-1,end-1,-1)
+            ]
+            if page==1 and (root/"probe-sessions").is_dir():
+                for probe in sorted((root/"probe-sessions").iterdir()):
+                    items.append({"sessionId":probe.name,"cwd":probe.read_text(),"title":"Probe"})
+            res={"sessions":items}
+            if end>0:
+                res["nextCursor"]=str(page+1)
+            send(id=r["id"],result=res)
+        elif profile=="slow-many":
+            time.sleep(4.0)
+            items=[
+                {"sessionId":f"slow-{i:04d}","cwd":str(root),"title":f"Slow {i:04d}","updatedAt":1700000000000+i}
+                for i in range(1999,-1,-1)
+            ]
+            send(id=r["id"],result={"sessions":items})
         elif profile=="antigravity-catalog":
             send(id=r["id"],result={"sessions":[
                 {"sessionId":p.name,"cwd":p.read_text(),"title":"Native catalog fixture"}
@@ -99,6 +124,10 @@ for line in sys.stdin:
             send(id=r["id"],error={"code":-32000,"message":"Authentication required"})
             continue
         native=f"created-{os.getpid()}"
+        if profile=="many-paginated":
+            probe_dir=root/"probe-sessions"
+            probe_dir.mkdir(exist_ok=True)
+            (probe_dir/native).write_text(p["cwd"])
         if profile=="antigravity-catalog":
             native=f"catalog-{os.getpid()}"
             index=root/"native-catalog-sessions"

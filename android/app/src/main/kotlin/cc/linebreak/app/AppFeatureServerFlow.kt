@@ -12,6 +12,7 @@ import cc.linebreak.feature.session.ServerFlowTunables
 import cc.linebreak.server.LiNEBREAKClientError
 import cc.linebreak.server.LiNEBREAKServer
 import cc.linebreak.server.friendlyName
+import cc.linebreak.server.switchLabel
 import kotlin.time.Duration.Companion.seconds
 
 // A switch from the drawer keeps the Home it left, and goes back to it if the server fails or
@@ -54,21 +55,33 @@ internal fun serverSwitchTimedOut(attemptID: Int, state: AppFeature.State): Redu
     val attempt = state.connectionAttempt
     if (attempt?.id != attemptID || !attempt.switchesBack) return Reduced(state)
     AppLog.network.notice { "Server switch timed out attempt=$attemptID" }
-    return switchBack(state, reason = ServerSwitchNote.Reason.TimedOut(ServerFlowTunables.timeout))
+    return switchBack(
+        state,
+        reason = ServerSwitchNote.Reason.TimedOut(ServerFlowTunables.timeout),
+        harnessScoped = state.connection is AppFeature.State.Connection.LoadingHome,
+    )
 }
 
 /** A failed switch's error, as the note's reason. */
 internal fun switchBack(state: AppFeature.State, after: LiNEBREAKClientError): Reduced<AppFeature.State, AppFeature.Action> {
     val rejected = after.statusCode == HomeFeature.credentialsRejectedStatus
     AppLog.network.notice { "Server switch failed status=${after.statusCode ?: 0}, switching back" }
-    return switchBack(state, reason = if (rejected) ServerSwitchNote.Reason.SignInFailed else ServerSwitchNote.Reason.Unreachable)
+    return switchBack(
+        state,
+        reason = if (rejected) ServerSwitchNote.Reason.SignInFailed else ServerSwitchNote.Reason.Unreachable,
+        harnessScoped = !rejected && (state.connection is AppFeature.State.Connection.LoadingHome || after.tag != null || after.statusCode == 404),
+    )
 }
 
 /**
  * Ends the switch and keeps the Home it left. With a reason, it went back on its own: the note
  * says why, and the menu marks the server.
  */
-internal fun switchBack(state: AppFeature.State, reason: ServerSwitchNote.Reason?): Reduced<AppFeature.State, AppFeature.Action> {
+internal fun switchBack(
+    state: AppFeature.State,
+    reason: ServerSwitchNote.Reason?,
+    harnessScoped: Boolean = false,
+): Reduced<AppFeature.State, AppFeature.Action> {
     val home = state.home ?: return Reduced(state)
     val target = home.switchingTo ?: return Reduced(state)
     var next = state.copy(
@@ -81,10 +94,29 @@ internal fun switchBack(state: AppFeature.State, reason: ServerSwitchNote.Reason
     if (next.savedServer.value?.scopeKey != home.server.scopeKey) next.savedServer.set(home.server)
     var kept = home.copy(switchingTo = null)
     if (reason != null) {
-        val note = ServerSwitchNote(server = target, returnedTo = home.server.friendlyName, reason = reason)
+        val activeTarget = (state.connection as? AppFeature.State.Connection.LoadingHome)?.server
+            ?.takeIf { it.scopeKey == target.scopeKey } ?: target
+        val sameServer = home.server.persistenceID == target.persistenceID
+        val returnedTo = home.server.switchLabel(activeTarget)
+        val targetName = if (reason == ServerSwitchNote.Reason.SignInFailed || !harnessScoped) {
+            activeTarget.friendlyName
+        } else {
+            activeTarget.switchLabel(home.server)
+        }
+        val note = ServerSwitchNote(
+            server = target,
+            returnedTo = returnedTo,
+            reason = reason,
+            targetName = targetName,
+        )
+        val reachability = if (!sameServer || reason == ServerSwitchNote.Reason.SignInFailed) {
+            kept.serverReachability + (target.persistenceID to note.reachability)
+        } else {
+            kept.serverReachability
+        }
         kept = kept.copy(
             serverSwitchNote = note,
-            serverReachability = kept.serverReachability + (target.persistenceID to note.reachability),
+            serverReachability = reachability,
         )
     }
     next = next.copy(home = kept)
