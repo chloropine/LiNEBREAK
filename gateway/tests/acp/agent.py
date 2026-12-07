@@ -46,7 +46,7 @@ for line in sys.stdin:
             assert "result" in r
             with (root/"answers.jsonl").open("a") as out:
                 print(json.dumps(r), file=out)
-            if waiting is not None and r["result"].get("action")!="cancel" and r["result"].get("outcome",{}).get("outcome")!="cancelled":
+            if r["id"]!="approval-keep" and waiting is not None and r["result"].get("action")!="cancel" and r["result"].get("outcome",{}).get("outcome")!="cancelled":
                 send(id=waiting,result={"stopReason":"end_turn"})
                 waiting=None
         continue
@@ -213,7 +213,7 @@ for line in sys.stdin:
             update("config_option_update",configOptions=catalog(model,level)["configOptions"])
             send(id=r["id"],result={"stopReason":"end_turn"})
             continue
-        if text in ("permission","form","global","url","crash-approval","two-questions"):
+        if text in ("permission","permission-reject-once","permission-reject-once-keep-running","form","global","url","crash-approval","two-questions"):
             waiting=r["id"]
             if text in ("permission","crash-approval"):
                 tool={"toolCallId":"call-native","kind":"edit","locations":[{"path":"file"}],"content":[{"type":"diff","path":"file","oldText":"old","newText":"new"}]}
@@ -221,6 +221,11 @@ for line in sys.stdin:
                     "options":[{"optionId":key,"name":key,"kind":kind} for key,kind in [("a","allow_once"),("b","allow_once"),("save","allow_always"),("never","reject_always")]]})
                 if text=="crash-approval":
                     sys.exit(1)
+            elif text in ("permission-reject-once","permission-reject-once-keep-running"):
+                tool={"toolCallId":"call-shell","kind":"execute","rawInput":{"command":"ls"}}
+                req_id="approval-keep" if text=="permission-reject-once-keep-running" else "approval"
+                send(id=req_id,method="session/request_permission",params={"sessionId":native,"toolCall":tool,
+                    "options":[{"optionId":key,"name":name,"kind":kind} for key,name,kind in [("yes","Yes","allow_once"),("always","Yes, always","allow_always"),("no","No","reject_once")]]})
             else:
                 ctx={"requestId":waiting} if text=="global" else {"sessionId":native}
                 fields={"type":"object","properties":{"label":{"type":"string","minLength":2},"how":{"type":"string","enum":["a","b"]},"paths":{"type":"array","items":{"type":"string","enum":["a","b"]}}},"required":["label"]}

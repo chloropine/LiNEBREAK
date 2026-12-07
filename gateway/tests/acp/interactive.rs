@@ -151,7 +151,18 @@ async fn settlement_and_generation_loss() {
         204,
     )
     .await;
-    until(&mut feed, "session.execution.interrupted").await;
+    assert_eq!(
+        until(&mut feed, "session.execution.interrupted").await["reason"],
+        "superseded"
+    );
+    until(&mut feed, "session.inbox.delivered").await;
+    until(&mut feed, "session.execution.succeeded").await;
+    assert!(
+        messages(&s, &sid)
+            .await
+            .iter()
+            .any(|m| m["type"] == "user" && m["text"] == "No permanent choice")
+    );
     let r = ask(&s, &mut feed, &sid, "dismiss", "form").await;
     let path = format!("/api/session/{sid}/form/{}", r["id"].as_str().unwrap());
     status(
@@ -712,4 +723,155 @@ async fn opencode_two_questions_fold_free_text_alternatives_and_round_trip() {
         serde_json::from_str::<Value>(native.lines().last().unwrap()).unwrap()["result"],
         json!({"action":"accept","content":{"q0_custom":"Deploy","q1":"test"}})
     );
+}
+
+#[tokio::test]
+async fn permission_rejection_followup_steers_and_skips_blank_reasons() {
+    // 1. Non-steering harness: blank message sends no follow-up; non-empty message supersedes
+    //    the live turn after reject_once and dispatches as the next prompt.
+    let f = Fixture::new();
+    configured(&f, "normal");
+    let s = f.start(false);
+    let sid = create(&s, &f).await;
+    let mut feed = Feed::connect(&s).await;
+
+    status(
+        prompt(&s, &sid, "blank-reject", "permission-reject-once"),
+        204,
+    )
+    .await;
+    let perm_blank = until(&mut feed, "permission.asked").await["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    status(
+        api(
+            &s,
+            Method::POST,
+            &format!("/api/session/{sid}/permission/{perm_blank}/reply"),
+        )
+        .json(&json!({"decision":"reject","message":"   "})),
+        204,
+    )
+    .await;
+    until(&mut feed, "session.execution.succeeded").await;
+    assert_eq!(
+        json_body(api(&s, Method::GET, &format!("/api/session/{sid}/inbox"))).await["data"],
+        json!([])
+    );
+    let users_after_blank = messages(&s, &sid)
+        .await
+        .into_iter()
+        .filter(|m| m["type"] == "user")
+        .map(|m| m["text"].as_str().unwrap().to_owned())
+        .collect::<Vec<_>>();
+    assert_eq!(users_after_blank, ["permission-reject-once"]);
+
+    status(
+        prompt(
+            &s,
+            &sid,
+            "reason-reject",
+            "permission-reject-once-keep-running",
+        ),
+        204,
+    )
+    .await;
+    let perm_reason = until(&mut feed, "permission.asked").await["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    status(
+        api(
+            &s,
+            Method::POST,
+            &format!("/api/session/{sid}/permission/{perm_reason}/reply"),
+        )
+        .json(&json!({"decision":"reject","message":"  Use linebreak version instead\n"})),
+        204,
+    )
+    .await;
+    assert_eq!(
+        until(&mut feed, "session.execution.interrupted").await["reason"],
+        "superseded"
+    );
+    until(&mut feed, "session.inbox.delivered").await;
+    until(&mut feed, "session.execution.succeeded").await;
+    let answers = fs::read_to_string(Path::new(&f.root()).join("answers.jsonl")).unwrap();
+    let last_answer: Value = serde_json::from_str(answers.lines().last().unwrap()).unwrap();
+    assert_eq!(
+        last_answer["result"],
+        json!({"outcome":{"outcome":"selected","optionId":"no"}})
+    );
+    let users = messages(&s, &sid)
+        .await
+        .into_iter()
+        .filter(|m| m["type"] == "user")
+        .map(|m| m["text"].as_str().unwrap().to_owned())
+        .collect::<Vec<_>>();
+    assert_eq!(
+        users,
+        [
+            "Use linebreak version instead",
+            "permission-reject-once-keep-running",
+            "permission-reject-once",
+        ]
+    );
+    drop(feed);
+    drop(s);
+
+    // 2. Steering-capable harness: non-empty rejection reason steers the live turn directly.
+    let f = Fixture::new();
+    configured(&f, "steer");
+    let s = f.start(false);
+    let sid = create(&s, &f).await;
+    let mut feed = Feed::connect(&s).await;
+    status(
+        prompt(
+            &s,
+            &sid,
+            "steer-reject",
+            "permission-reject-once-keep-running",
+        ),
+        204,
+    )
+    .await;
+    let perm_steer = until(&mut feed, "permission.asked").await["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    status(
+        api(
+            &s,
+            Method::POST,
+            &format!("/api/session/{sid}/permission/{perm_steer}/reply"),
+        )
+        .json(&json!({"decision":"reject","message":"Use --check instead"})),
+        204,
+    )
+    .await;
+    until(&mut feed, "session.inbox.delivered").await;
+    let users = messages(&s, &sid)
+        .await
+        .into_iter()
+        .filter(|m| m["type"] == "user")
+        .map(|m| m["text"].as_str().unwrap().to_owned())
+        .collect::<Vec<_>>();
+    assert_eq!(
+        users,
+        ["Use --check instead", "permission-reject-once-keep-running"]
+    );
+    let rpc_log = fs::read_to_string(Path::new(&f.root()).join("rpc.jsonl")).unwrap();
+    let methods = rpc_log
+        .lines()
+        .map(|line| serde_json::from_str::<Value>(line).unwrap())
+        .collect::<Vec<_>>();
+    assert_eq!(
+        methods
+            .iter()
+            .filter(|m| m["method"] == "session/steer")
+            .count(),
+        1
+    );
+    assert!(!methods.iter().any(|m| m["method"] == "session/cancel"));
 }

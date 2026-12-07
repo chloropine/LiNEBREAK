@@ -1075,12 +1075,15 @@ private class DockScope(
         val busy = responding(permission.id)
         val actionsEnabled = enabled && !busy
         if (permission.permissionOptions.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (option in permission.permissionOptions) {
-                    val decision = option.decision ?: continue
-                    RequestPermissionButton(primary = false, enabled = actionsEnabled, onClick = {
-                        send(RequestDockFeature.Action.PermissionReplyTapped(permission.id, decision, optionID = option.optionID))
-                    }) { Text(option.name) }
+            val visibleOptions = permission.dockVisibleOptions()
+            if (visibleOptions.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (option in visibleOptions) {
+                        val decision = option.decision ?: continue
+                        RequestPermissionButton(primary = false, enabled = actionsEnabled, onClick = {
+                            send(RequestDockFeature.Action.PermissionReplyTapped(permission.id, decision, optionID = option.optionID))
+                        }) { Text(option.name) }
+                    }
                 }
             }
             return

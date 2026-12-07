@@ -37,6 +37,18 @@ data class LiNEBREAKPermissionRequest(
             )
         }
 
+    /**
+     * Options to show as buttons on the permission card above the composer bar: hides a single
+     * default `reject_once` option because the docked bar's Deny button already maps to it on
+     * the gateway, while keeping approvals, permanent rejections (`reject_always`), and multiple
+     * distinct `reject_once` choices.
+     */
+    fun dockVisibleOptions(): List<PermissionOption> {
+        val options = permissionOptions
+        if (options.count { it.kind == "reject_once" } != 1) return options
+        return options.filterNot { it.kind == "reject_once" }
+    }
+
     /** An edit's unified diff (`metadata.files[0].patch`) and its file. */
     val filePreview: Pair<String, String>?
         get() {
