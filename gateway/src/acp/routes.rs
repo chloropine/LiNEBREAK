@@ -522,10 +522,15 @@ pub struct Steering {
     pub rx: tokio::sync::oneshot::Receiver<Result<Value, Failure>>,
     pub user: Value,
 }
-pub fn steering_worker(e: &Entry, sid: &str) -> Option<Worker> {
+pub fn steering_worker(c: &Core, e: &Entry, sid: &str) -> Option<Worker> {
     e.host
         .as_ref()?
         .worker(sid)
+        .filter(|w| {
+            !c.bindings
+                .get(&w.generation())
+                .is_some_and(|b| b.cancelling)
+        })
         .filter(|w| w.capabilities().is_ok_and(|v| feature(v, "steer")))
 }
 pub fn steer(c: &mut Core, w: &Worker, e: &Entry, p: &Prompt) -> Api<Steering> {

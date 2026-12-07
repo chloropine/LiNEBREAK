@@ -248,8 +248,21 @@ fn row(c: &Core, id: &str) -> Api<RequestRow> {
         state: serde_json::from_str(&state)?,
     })
 }
-fn settle(c: &mut Core, id: &str, r: RequestRow, state: Value, result: Value) -> Api<()> {
+fn settle(
+    c: &mut Core,
+    id: &str,
+    r: RequestRow,
+    state: Value,
+    result: Value,
+    follow_up: Option<(String, bool)>,
+) -> Api<bool> {
     let key = (r.gen_id, r.rpc);
+    let entry = if follow_up.is_some() {
+        Some(c.scope(Some(&r.h))?)
+    } else {
+        None
+    };
+    let mut enqueued = false;
     c.commit(|db, out| {
         if db.execute(
             "UPDATE requests SET state=? WHERE id=? AND json_extract(state,'$.status')='pending'",
@@ -269,19 +282,28 @@ fn settle(c: &mut Core, id: &str, r: RequestRow, state: Value, result: Value) ->
             &r.sid,
             json!({"id":id,"location":{"directory":r.dir}}),
         ));
+        if let (Some((text, cancel_turn)), Some(e)) = (follow_up.as_ref(), entry.as_ref()) {
+            enqueued = crate::inbox::enqueue_followup(db, out, e, &r.sid, text.clone())?;
+            if enqueued && *cancel_turn {
+                db.execute(
+                    "UPDATE sessions SET superseded=active WHERE id=? AND active IS NOT NULL",
+                    [&r.sid],
+                )?;
+            }
+        }
         Ok(())
     })?;
     if let Some(tx) = c.waiters.remove(&key) {
         let _ = tx.send(result);
     }
-    Ok(())
+    Ok(enqueued)
 }
 pub fn cancel(c: &mut Core, generation: u64) -> Api<()> {
     let ids=c.db.prepare("SELECT id FROM requests WHERE generation=? AND json_extract(state,'$.status')='pending'")?.query_map([generation as i64],|r|r.get::<_,String>(0))?.collect::<rusqlite::Result<Vec<_>>>()?;
     for id in ids {
         let r = row(c, &id)?;
         let result = cancelled(&r.kind);
-        settle(c, &id, r, json!({"status":"cancelled"}), result)?;
+        settle(c, &id, r, json!({"status":"cancelled"}), result, None)?;
     }
     Ok(())
 }
@@ -365,51 +387,67 @@ async fn reply(
 ) -> Api<StatusCode> {
     let permission = uri.path().contains("/permission/");
     let dismiss = !uri.path().ends_with("/reply");
-    g.run(move |c| {
-        let r = checked(
-            c,
-            scope,
-            &sid,
-            &id,
-            &q,
-            if permission { "permission" } else { "form" },
-        )?;
-        if r.state["status"] != "pending" {
-            return Err(CONFLICT);
-        }
-        let b = body.map(|j| j.0).unwrap_or_default();
-        let result = if dismiss {
-            cancelled("form")
-        } else if permission {
-            decision(&r.schema, &b)?
-        } else {
-            form::validate(&r.schema, &b["answer"], r.h == "opencode")?
-        };
-        let cancel_turn = permission && result["outcome"]["outcome"] == "cancelled";
-        let generation = r.gen_id;
-        let mut state = json!({"status":if dismiss||cancel_turn{"cancelled"}else{"answered"}});
-        if let Some(message) = q.message.as_deref().or(b["message"].as_str()) {
-            state["message"] = json!(message);
-        }
-        if !dismiss {
-            if permission {
-                state["decision"] = b["decision"].clone();
-            } else {
-                state["answer"] = b["answer"].clone();
+    let sid_for_kick = sid.clone();
+    let enqueued = g
+        .run(move |c| {
+            let r = checked(
+                c,
+                scope,
+                &sid,
+                &id,
+                &q,
+                if permission { "permission" } else { "form" },
+            )?;
+            if r.state["status"] != "pending" {
+                return Err(CONFLICT);
             }
-        }
-        settle(c, &id, r, state, result)?;
-        if cancel_turn
-            && let Some(b) = c.bindings.get_mut(&generation)
-            && let Some(w) = host(&b.entry)?.worker(&b.sid)
-        {
-            w.notify("session/cancel", json!({"sessionId":b.native}))?;
-            b.cancelling = true;
-            cancel(c, generation)?;
-        }
-        Ok(StatusCode::NO_CONTENT)
-    })
-    .await
+            let b = body.map(|j| j.0).unwrap_or_default();
+            let result = if dismiss {
+                cancelled("form")
+            } else if permission {
+                decision(&r.schema, &b)?
+            } else {
+                form::validate(&r.schema, &b["answer"], r.h == "opencode")?
+            };
+            let cancel_turn = permission && result["outcome"]["outcome"] == "cancelled";
+            let generation = r.gen_id;
+            let mut state = json!({"status":if dismiss||cancel_turn{"cancelled"}else{"answered"}});
+            let message = q.message.as_deref().or(b["message"].as_str());
+            if let Some(message) = message {
+                state["message"] = json!(message);
+            }
+            if !dismiss {
+                if permission {
+                    state["decision"] = b["decision"].clone();
+                } else {
+                    state["answer"] = b["answer"].clone();
+                }
+            }
+            let follow_up =
+                if permission && !dismiss && b["decision"] == "reject" && sid != "global" {
+                    message
+                        .map(str::trim)
+                        .filter(|s| !s.is_empty())
+                        .map(|s| (s.to_owned(), cancel_turn))
+                } else {
+                    None
+                };
+            let enqueued = settle(c, &id, r, state, result, follow_up)?;
+            if cancel_turn
+                && let Some(b) = c.bindings.get_mut(&generation)
+                && let Some(w) = host(&b.entry)?.worker(&b.sid)
+            {
+                w.notify("session/cancel", json!({"sessionId":b.native}))?;
+                b.cancelling = true;
+                cancel(c, generation)?;
+            }
+            Ok(enqueued)
+        })
+        .await?;
+    if enqueued {
+        crate::inbox::kick(g, sid_for_kick);
+    }
+    Ok(StatusCode::NO_CONTENT)
 }
 pub fn routes() -> Router<Gateway> {
     Router::new()

@@ -58,6 +58,36 @@ class LiNEBREAKEventDecodingTests {
         assertEquals(cc.linebreak.server.model.LiNEBREAKPermissionRequest.PermissionOption("permit", "Allow", "allow_once"), permission.permissionOptions.single())
     }
 
+    @Test
+    fun dockVisibleOptionsHidesSingleRejectOnceWhileKeepingOtherChoices() {
+        val standard = cc.linebreak.server.internal.WireJson.decodeFromString<cc.linebreak.server.model.LiNEBREAKPermissionRequest>(
+            """{"id":"per_1","sessionID":"ses_x","action":"shell","resources":[],"metadata":{"permissionOptions":[
+                {"optionID":"yes","name":"Yes","kind":"allow_once"},
+                {"optionID":"always","name":"Yes, always","kind":"allow_always"},
+                {"optionID":"no","name":"No","kind":"reject_once"}
+            ]}}""",
+        )
+        assertEquals(listOf("yes", "always"), standard.dockVisibleOptions().map { it.optionID })
+
+        val withPermanentReject = cc.linebreak.server.internal.WireJson.decodeFromString<cc.linebreak.server.model.LiNEBREAKPermissionRequest>(
+            """{"id":"per_2","sessionID":"ses_x","action":"shell","resources":[],"metadata":{"permissionOptions":[
+                {"optionID":"yes","name":"Yes","kind":"allow_once"},
+                {"optionID":"no","name":"No","kind":"reject_once"},
+                {"optionID":"never","name":"Never allow","kind":"reject_always"}
+            ]}}""",
+        )
+        assertEquals(listOf("yes", "never"), withPermanentReject.dockVisibleOptions().map { it.optionID })
+
+        val multipleRejectOnce = cc.linebreak.server.internal.WireJson.decodeFromString<cc.linebreak.server.model.LiNEBREAKPermissionRequest>(
+            """{"id":"per_3","sessionID":"ses_x","action":"shell","resources":[],"metadata":{"permissionOptions":[
+                {"optionID":"yes","name":"Yes","kind":"allow_once"},
+                {"optionID":"no1","name":"Reject once A","kind":"reject_once"},
+                {"optionID":"no2","name":"Reject once B","kind":"reject_once"}
+            ]}}""",
+        )
+        assertEquals(listOf("yes", "no1", "no2"), multipleRejectOnce.dockVisibleOptions().map { it.optionID })
+    }
+
     @get:Rule val isolation = TestIsolationRule()
 
     @Test

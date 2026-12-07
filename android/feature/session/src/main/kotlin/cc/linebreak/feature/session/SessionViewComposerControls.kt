@@ -293,6 +293,18 @@ internal fun SessionComposerEnv.AnswerTrailingControls(bar: RequestBar) {
         if (showsMic) SecondaryMicButton()
         when (bar) {
             is RequestBar.Decline -> ComposerHidden(foldsComposerControls) {
+                val sendsInstruction = bar.verb == RequestBar.Verb.Deny && !s.draftShape.isEmpty
+                val blend = Motion.swap.animation<Color>(MotionPhase.Enter, rememberReduceMotion())
+                val background by animateColorAsState(
+                    if (sendsInstruction) LiNEBREAKTheme.colors.sendButtonBackground else LiNEBREAKTheme.colors.variant.surfaceStrong.color,
+                    blend,
+                    label = "declineBackground",
+                )
+                val foreground by animateColorAsState(
+                    if (sendsInstruction) LiNEBREAKTheme.colors.sendButtonForeground else LiNEBREAKTheme.colors.text,
+                    blend,
+                    label = "declineForeground",
+                )
                 val interactions = remember { MutableInteractionSource() }
                 Box(
                     Modifier
@@ -318,15 +330,32 @@ internal fun SessionComposerEnv.AnswerTrailingControls(bar: RequestBar) {
                             .motionPress(interactions)
                             .widthIn(min = 64.dp)
                             .heightIn(min = 34.dp)
-                            .background(LiNEBREAKTheme.colors.variant.surfaceStrong.color, LiNEBREAKShape.control)
+                            .background(background, LiNEBREAKShape.control)
                             .padding(horizontal = 14.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         MotionSwap(responding) { shown ->
                             if (shown) {
-                                CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                                CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = foreground)
                             } else {
-                                Text(bar.verb.title, style = LiNEBREAKTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), color = LiNEBREAKTheme.colors.text)
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        bar.verb.title,
+                                        style = LiNEBREAKTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold),
+                                        color = foreground,
+                                    )
+                                    if (sendsInstruction) {
+                                        LiNEBREAKIcon(
+                                            symbol = SFSymbol.ArrowUp,
+                                            contentDescription = null,
+                                            size = 14.dp,
+                                            tint = foreground,
+                                        )
+                                    }
+                                }
                             }
                         }
                     }

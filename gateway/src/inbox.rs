@@ -89,6 +89,45 @@ pub async fn enqueue(
     kick(g, sid);
     Ok(StatusCode::NO_CONTENT)
 }
+/// Enqueues a synthetic steer follow-up message (for example, the reason typed when rejecting a
+/// permission request) within the caller's SQLite transaction. Skips read-only sessions.
+pub fn enqueue_followup(
+    tx: &Transaction,
+    out: &mut Vec<Value>,
+    e: &Entry,
+    sid: &str,
+    text: String,
+) -> Api<bool> {
+    let s = owned(tx, e, sid)?;
+    if s["readOnly"] == true {
+        return Ok(false);
+    }
+    let p = Prompt {
+        delivery: Some("steer".into()),
+        dispatched: false,
+        id: id("msg"),
+        text,
+        metadata: None,
+        files: None,
+        agents: None,
+        skills: None,
+    };
+    let payload = serde_json::to_value(&p)?;
+    if tx.execute(
+        "INSERT INTO inbox(sid,id,delivery,body) VALUES(?,?,?,?) ON CONFLICT DO NOTHING",
+        params![sid, p.id, "steer", payload.to_string()],
+    )? > 0
+    {
+        out.push(event(
+            "session.inbox.enqueued",
+            &e.id,
+            sid,
+            json!({"inboxID":p.id,"item":item(&p.id,"steer",payload)}),
+        ));
+        return Ok(true);
+    }
+    Ok(false)
+}
 pub fn materialize(
     tx: &Transaction,
     out: &mut Vec<Value>,
@@ -164,7 +203,7 @@ fn claim(
         if head.delivery != "steer" || head.superseded {
             return Ok(None);
         }
-        if let Some(w) = crate::acp::routes::steering_worker(&e, sid) {
+        if let Some(w) = crate::acp::routes::steering_worker(c, &e, sid) {
             c.db.execute(
                 "UPDATE inbox SET status='steering' WHERE sid=? AND id=?",
                 params![sid, head.id],
