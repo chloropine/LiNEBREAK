@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -54,6 +55,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,6 +64,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -70,8 +74,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -91,6 +99,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.text.Normalizer
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /** The shipped defaults (developer tuning isn't ported). */
@@ -457,28 +466,104 @@ fun ProjectPickerSheet(
         if (imeVisible && sheetState.isVisible) sheetState.expand()
     }
     LiNEBREAKBottomSheet(onDismissRequest = onCancel, sheetState = sheetState, modifier = Modifier.imePadding()) {
-        val routes = folderBrowser?.let { browser -> browser.collectState().value.routes }.orEmpty()
-        BackHandler(enabled = routes.isNotEmpty()) {
-            folderBrowser?.send(FolderBrowserFeature.Action.RoutesChanged(routes.dropLast(1)))
-        }
-        AnimatedContent(
-            targetState = routes,
-            transitionSpec = {
-                val forward = targetState.size >= initialState.size
-                (slideInHorizontally { if (forward) it else -it / 3 } + fadeIn()) togetherWith
-                    (slideOutHorizontally { if (forward) -it / 3 else it } + fadeOut())
-            },
-            contentKey = { it.size to it.lastOrNull() },
-            label = "projectPickerStack",
-        ) { stack ->
-            val route = stack.lastOrNull()
-            if (route == null || folderBrowser == null) {
-                ProjectList(projects, draftProject, projectFilter, onProjectFilterChange, onProjectPicked, onCancel, folderBrowser, onProjectDeleteRequested)
-            } else {
-                // A climb exposes the earlier folder and clears the departing folder’s search.
-                FolderBrowserView(folderBrowser, route)
+        SheetVisibleViewport(sheetState = sheetState) {
+            val routes = folderBrowser?.let { browser -> browser.collectState().value.routes }.orEmpty()
+            BackHandler(enabled = routes.isNotEmpty()) {
+                folderBrowser?.send(FolderBrowserFeature.Action.RoutesChanged(routes.dropLast(1)))
+            }
+            AnimatedContent(
+                targetState = routes,
+                modifier = Modifier.fillMaxSize(),
+                transitionSpec = {
+                    val forward = targetState.size >= initialState.size
+                    (slideInHorizontally { if (forward) it else -it / 3 } + fadeIn()) togetherWith
+                        (slideOutHorizontally { if (forward) -it / 3 else it } + fadeOut())
+                },
+                contentKey = { it.size to it.lastOrNull() },
+                label = "projectPickerStack",
+            ) { stack ->
+                val route = stack.lastOrNull()
+                if (route == null || folderBrowser == null) {
+                    ProjectList(projects, draftProject, projectFilter, onProjectFilterChange, onProjectPicked, onCancel, folderBrowser, onProjectDeleteRequested)
+                } else {
+                    // A climb exposes the earlier folder and clears the departing folder’s search.
+                    FolderBrowserView(folderBrowser, route)
+                }
             }
         }
+    }
+}
+
+/**
+ * Bounds a partially expanded sheet's content viewport above bottom system/IME insets so
+ * scrollable lists clip and stop above the navigation bar while Material3's detents stay anchored.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SheetVisibleViewport(
+    sheetState: SheetState,
+    content: @Composable () -> Unit,
+) {
+    val windowHeight = LocalWindowInfo.current.containerSize.height
+    val density = LocalDensity.current
+    val bottomInset = WindowInsets.safeDrawing.getBottom(density)
+    val minUncompressedPx = with(density) { 180.dp.roundToPx() }
+    var rootHeight by remember { mutableIntStateOf(0) }
+    var headerInSheet by remember { mutableFloatStateOf(Float.NaN) }
+    var placedTopInRoot by remember { mutableFloatStateOf(Float.NaN) }
+    val fullRef = remember { IntArray(1) }
+
+    Layout(
+        content = {
+            Box(Modifier.clipToBounds()) {
+                Layout(content = content) { measurables, constraints ->
+                    val w = constraints.maxWidth
+                    val clipHeight = constraints.maxHeight
+                    val maxAllowed = fullRef[0].coerceAtLeast(clipHeight)
+                    val measureHeight = clipHeight.coerceAtLeast(minUncompressedPx.coerceAtMost(maxAllowed))
+                    val childConstraints = Constraints.fixed(w, measureHeight)
+                    val placeables = measurables.map { it.measure(childConstraints) }
+                    layout(w, clipHeight) {
+                        placeables.forEach { it.place(0, 0) }
+                    }
+                }
+            }
+        },
+        modifier = Modifier
+            .fillMaxSize()
+            .onPlaced { coordinates ->
+                val measuredRootHeight = coordinates.findRootCoordinates().size.height
+                if (measuredRootHeight > 0 && measuredRootHeight != rootHeight) {
+                    rootHeight = measuredRootHeight
+                }
+                val top = coordinates.positionInRoot().y
+                if (placedTopInRoot.isNaN() || abs(top - placedTopInRoot) > 0.5f) {
+                    placedTopInRoot = top
+                }
+                val offset = runCatching { sheetState.requireOffset() }.getOrNull() ?: return@onPlaced
+                val header = (top - offset).coerceAtLeast(0f)
+                if (headerInSheet.isNaN() || abs(header - headerInSheet) > 0.5f) {
+                    headerInSheet = header
+                }
+            },
+    ) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val full = constraints.maxHeight
+        fullRef[0] = full
+        val containerHeight = if (rootHeight > 0) rootHeight else windowHeight
+        val offset = runCatching { sheetState.requireOffset() }.getOrNull()
+        val contentTop = when {
+            offset != null && !headerInSheet.isNaN() -> offset + headerInSheet
+            !placedTopInRoot.isNaN() -> placedTopInRoot
+            else -> Float.NaN
+        }
+        val visible = if (containerHeight <= 0 || contentTop.isNaN()) {
+            full
+        } else {
+            (containerHeight - bottomInset - contentTop).roundToInt().coerceIn(0, full)
+        }
+        val viewport = measurables.single().measure(Constraints.fixed(width, visible))
+        layout(width, full) { viewport.place(0, 0) }
     }
 }
 
@@ -493,15 +578,15 @@ private fun ProjectList(
     folderBrowser: StoreOf<FolderBrowserFeature.State, FolderBrowserFeature.Action>?,
     onProjectDeleteRequested: ((LiNEBREAKProject) -> Unit)?,
 ) {
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxSize()) {
         SheetTitleBar(
             title = stringResource(R.string.session_project_picker_title),
             leading = { TextButton(onClick = onCancel) { Text(stringResource(CoreR.string.common_cancel)) } },
         )
         SearchField(projectFilter, onProjectFilterChange)
-        Box(Modifier.fillMaxWidth().weight(1f, fill = false)) {
+        Box(Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(
-                Modifier.fillMaxWidth().padding(top = ProjectPickerTunables.searchGap),
+                Modifier.fillMaxSize().padding(top = ProjectPickerTunables.searchGap).testTag("project-picker-list"),
                 contentPadding = PaddingValues(bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp),
             ) {
@@ -582,7 +667,7 @@ fun FolderBrowserView(store: StoreOf<FolderBrowserFeature.State, FolderBrowserFe
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(route) { store.send(FolderBrowserFeature.Action.FolderAppeared(route)) }
     state.creation?.takeIf { it.route == route }?.let { CreateProjectDialog(it, store::send) }
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxSize()) {
         var menuOpen by remember { mutableStateOf(false) }
         SheetTitleBar(
             title = directory?.let(FolderBrowserFeature::name) ?: stringResource(R.string.session_folder_title),
@@ -647,10 +732,10 @@ fun FolderBrowserView(store: StoreOf<FolderBrowserFeature.State, FolderBrowserFe
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().heightIn(min = 240.dp).weight(1f, fill = false)) {
+        Box(Modifier.fillMaxWidth().weight(1f)) {
             val loaded = (listing as? FolderBrowserFeature.Listing.Loaded)?.listing
             val folders = loaded?.folders?.let { visibleFolders(it, filter) }.orEmpty()
-            LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(bottom = 12.dp)) {
+            LazyColumn(Modifier.fillMaxSize().testTag("folder-browser-list"), contentPadding = PaddingValues(bottom = 12.dp)) {
                 items(folders, key = { it }) { folder ->
                     Row(
                         Modifier
