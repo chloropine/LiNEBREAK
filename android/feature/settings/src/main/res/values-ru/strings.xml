@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Внешний вид</string>
+    <string name="settings_appearance_mode_header">Режим</string>
+    <string name="settings_appearance_theme">Тема</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Темы</string>
+    <string name="settings_themes_preview_description">Предпросмотр переписки</string>
+    <string name="settings_themes_preview_user_message">Помоги улучшить экран сессии. Покажи, что найдёшь, и объясни изменения.</string>
+    <string name="settings_themes_preview_reply">Проблема с вёрсткой нашлась в %1$s. Переписка и поле ввода делят доступную высоту, поэтому клавиатура помогает проверить вёрстку под нагрузкой.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Язык</string>
+    <string name="settings_language_system_default">Системная</string>
+    <string name="settings_language_search_placeholder">Поиск языков</string>
+    <string name="settings_language_suggested_header">Предложено</string>
+    <string name="settings_language_all_header">Все языки</string>
+    <string name="settings_language_no_matches">Подходящих языков нет</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Модели</string>
+    <string name="settings_models_mode_hide">Скрыть</string>
+    <string name="settings_models_mode_only_show">Показать только</string>
+    <string name="settings_models_mode_hide_footer">Выключите модели, которыми не пользуетесь.</string>
+    <string name="settings_models_mode_only_show_footer">Включите только те модели, которыми пользуетесь.</string>
+    <string name="settings_models_providers_header">Провайдеры</string>
+    <string name="settings_models_stale_header">Больше не доступны</string>
+    <string name="settings_models_forget_unavailable">Забыть недоступные модели</string>
+    <string name="settings_models_show_every_model">Показать все модели</string>
+    <string name="settings_models_load_failed_title">Не удалось загрузить модели</string>
+    <string name="settings_models_summary_hidden">Скрыты</string>
+    <string name="settings_models_summary_all">Все</string>
+    <string name="settings_models_summary_count">%1$d из %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Поиск моделей</string>
+    <string name="settings_models_show_provider">Показать %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Уведомления</string>
+    <string name="settings_notifications_notify_about">О чём уведомлять</string>
+    <string name="settings_notifications_level_all">Всё</string>
+    <string name="settings_notifications_level_attention">Только когда требуется внимание</string>
+    <string name="settings_notifications_off_footer">Получайте уведомления, когда сессия завершится, задаст вопрос или запросит разрешение.</string>
+    <string name="settings_notifications_blocked_footer">Уведомления для LiNEBREAK отключены в настройках Android.</string>
+    <string name="settings_notifications_unsupported_footer">Этот сервер не поддерживает уведомления. Обновите LiNEBREAK на компьютере.</string>
+    <string name="settings_notifications_open_android_settings">Открыть настройки Android</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Сессии</string>
+    <string name="settings_sessions_composer_header">Поле ввода</string>
+    <string name="settings_sessions_return_key_sends">Отправка клавишей Enter</string>
+    <string name="settings_sessions_dictation">Диктовка</string>
+    <string name="settings_sessions_transcript_header">Переписка</string>
+    <string name="settings_sessions_verbosity">Подробность</string>
+    <string name="settings_sessions_verbosity_low">Низкая</string>
+    <string name="settings_sessions_verbosity_medium">Средняя</string>
+    <string name="settings_sessions_verbosity_high">Высокая</string>
+    <string name="settings_sessions_verbosity_low_summary">Вызовы инструментов сворачиваются в одну строку.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Каждый вызов инструмента занимает отдельную строку.</string>
+    <string name="settings_sessions_verbosity_high_summary">Для команд оболочки, правок и мыслей также показываются подробности.</string>
+    <string name="settings_sessions_show_thinking">Показывать размышление</string>
+    <string name="settings_sessions_new_sessions_header">Новые сессии</string>
+    <string name="settings_sessions_server_default">По умолчанию на сервере</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Включено</string>
+    <string name="settings_value_off">Выключено</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Громкость</string>
+    <string name="settings_sound_effects_volume_description">Громкость звуковых эффектов</string>
+    <string name="settings_sound_effects_send_sound">Звук отправки</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Что нового</string>
+    <string name="settings_developer_title">Для разработчиков</string>
+    <string name="settings_app_version">Версия %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Версия %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Показать сервер</string>
+    <string name="settings_connection_milliseconds">%1$d мс</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Подключено</string>
+    <string name="settings_connection_status_slow">Медленное соединение</string>
+    <string name="settings_connection_status_unstable">Нестабильное соединение</string>
+    <string name="settings_connection_status_reconnecting">Повторное подключение</string>
+    <string name="settings_connection_status_offline">Не в сети</string>
+    <string name="settings_connection_status_sign_in_failed">Не удалось войти</string>
+    <string name="settings_connection_status_switching">Переключение</string>
+    <string name="settings_connection_status_switching_to">Переключение на %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d миллисекунда</item>
+        <item quantity="few">%1$s, %2$d миллисекунды</item>
+        <item quantity="many">%1$s, %2$d миллисекунд</item>
+        <item quantity="other">%1$s, %2$d миллисекунды</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Сервер</string>
+    <string name="settings_server_address">Адрес</string>
+    <string name="settings_server_connection">Подключение</string>
+    <string name="settings_server_version">Версия</string>
+    <string name="settings_server_edit_server">Редактировать сервер…</string>
+    <string name="settings_server_rename_server_ellipsis">Переименовать сервер…</string>
+    <string name="settings_server_rename_title">Переименовать сервер</string>
+    <string name="settings_server_rename_message">Имя используется только на этом устройстве: %1$s. Оставьте поле пустым, чтобы использовать «%2$s».</string>
+    <string name="settings_server_status">Статус</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Серверы</string>
+    <string name="settings_servers_edit_server">Редактировать %1$s…</string>
+    <string name="settings_servers_rename_message">Имя используется только на этом устройстве: %1$s. Оставьте поле пустым, чтобы использовать имя компьютера.</string>
+    <string name="settings_servers_remove_title">Удалить %1$s?</string>
+    <string name="settings_servers_remove_message">Адрес и пароль будут удалены с этого устройства: %1$s. Сессии на сервере сохранятся.</string>
+    <string name="settings_servers_remove_server">Удалить сервер</string>
+    <string name="settings_servers_current_server_state">Текущий сервер, %1$s</string>
+    <string name="settings_servers_switch_label">Переключиться на этот сервер</string>
+    <string name="settings_servers_options_description">Параметры %1$s</string>
+    <string name="settings_servers_rename_menu">Переименовать…</string>
+    <string name="settings_servers_edit_menu">Редактировать…</string>
+    <string name="settings_servers_remove_menu">Удалить…</string>
+    <string name="settings_servers_add_server">Добавить сервер</string>
+    <string name="settings_servers_scan_pairing_code">Сканировать код сопряжения</string>
+    <string name="settings_servers_enter_address">Ввести адрес</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Вставить</string>
+    <string name="settings_pairing_no_camera_title">Камера недоступна</string>
+    <string name="settings_pairing_no_camera_message">Скопируйте ссылку, которую выводит `linebreak pair` на компьютере, и вставьте её сюда.</string>
+    <string name="settings_pairing_camera_off_title">Нет доступа к камере</string>
+    <string name="settings_pairing_camera_off_message">Разрешите доступ к камере в настройках, чтобы отсканировать QR-код, или вставьте ссылку, которую выводит `linebreak pair`.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Нечего вставлять</string>
+    <string name="settings_pairing_nothing_to_paste_message">В буфере обмена нет ссылки для сопряжения. Скопируйте ссылку, которую выводит linebreak pair, и попробуйте снова.</string>
+    <string name="settings_pairing_point_camera">Наведите камеру на QR-код</string>
+    <string name="settings_pairing_paste_link">Вставить ссылку сопряжения</string>
+    <string name="settings_pairing_computer_hint">Выполните %1$s в терминале на вашем шлюзе.</string>
+    <string name="settings_server_details_title">Сведения о сервере</string>
+    <string name="settings_server_details_no_harnesses">Кодинг-агенты не найдены</string>
+    <string name="settings_server_details_harness_ready">Готов</string>
+    <string name="settings_server_details_harness_auth_required">Требуется вход</string>
+    <string name="settings_server_details_harness_unavailable">Недоступен</string>
+    <string name="settings_server_details_load_error">Не удалось загрузить сведения о кодинг-агенте</string>
+    <string name="settings_server_details_mcp">Серверы MCP</string>
+    <string name="settings_server_details_mcp_count">Подключено %1$d из %2$d</string>
+    <string name="settings_server_details_accounts">Аккаунты и интеграции</string>
+    <string name="settings_server_details_skills">Навыки</string>
+    <string name="settings_server_details_account_counts">Аккаунты: %1$d · Интеграции: %2$d</string>
+    <string name="settings_server_details_load_server_error">Не удалось загрузить сведения о сервере</string>
+    <string name="settings_server_details_paste_code">Вставьте код</string>
+    <string name="settings_server_details_code">Код</string>
+    <string name="settings_server_details_sign_in">Войти</string>
+    <string name="settings_server_details_no_mcp">Нет серверов MCP</string>
+    <string name="settings_server_details_accounts_only">Аккаунты</string>
+    <string name="settings_server_details_no_accounts">Нет аккаунтов</string>
+    <string name="settings_server_details_server_removed">Сервер удалён</string>
+    <string name="settings_server_details_mcp_sign_in_help">Войдите, чтобы использовать эти инструменты. %1$s откроется в браузере.</string>
+    <string name="settings_server_details_config_name">Название конфигурации</string>
+    <string name="settings_server_details_connecting">Подключение…</string>
+    <string name="settings_server_details_disconnect">Отключить</string>
+    <string name="settings_server_details_connect">Подключить</string>
+    <string name="settings_server_details_connection_failed">Не удалось подключиться</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Нужен вход</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">Для %1$s нужен вход</string>
+    <string name="settings_server_details_connection_failed_named">Не удалось подключиться к %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Не удалось войти в %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Не удалось изменить %1$s</string>
+    <string name="settings_server_details_api_key">Ключ API</string>
+    <string name="settings_server_details_external">Внешний</string>
+    <string name="settings_server_details_environment">Среда</string>
+    <string name="settings_server_details_key_from_environment">Ключ из %1$s</string>
+    <string name="settings_server_details_search_skills">Поиск навыков</string>
+    <string name="settings_server_details_no_skills">Нет навыков</string>
+    <string name="settings_server_details_no_results">Нет результатов</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d навык</item>
+        <item quantity="few">%1$d навыка</item>
+        <item quantity="many">%1$d навыков</item>
+        <item quantity="other">%1$d навыка</item>
+    </plurals>
+    <string name="settings_general_title">Основные</string>
+    <string name="settings_download_location">Папка загрузок</string>
+    <string name="settings_download_default">Системная папка «Загрузки»</string>
+    <string name="settings_download_reset">Использовать системную папку «Загрузки»</string>
+    <string name="settings_download_choose_folder">Выбрать папку</string>
+    <string name="settings_download_folder_failed">Не удалось открыть папку. Выберите папку, в которую можно сохранять файлы.</string>
+    <string name="settings_download_folder_unavailable">Эта папка недоступна. Файлы будут сохраняться в папку «Загрузки».</string>
+</resources>

@@ -1,0 +1,51 @@
+# Hand-authored starter, not a measured/generated profile. Replace with a captured
+# non-debuggable, non-minified release journey (connect, open, stream, type, drawer).
+# Compose supplies its own library profile; these rules add the app's entry paths.
+# Class rules aid class loading; H/S/P are method flags, not class-rule prefixes.
+
+Lcc/linebreak/app/LiNEBREAKApplication;
+HSPLcc/linebreak/app/LiNEBREAKApplication;->onCreate()V
+Lcc/linebreak/app/MainActivity;
+HSPLcc/linebreak/app/MainActivity;->onCreate(Landroid/os/Bundle;)V
+Lcc/linebreak/app/AppViewKt**;
+HSPLcc/linebreak/app/AppViewKt**;->**(**)**
+
+# Home/session composition and drawer interaction (including generated lambdas).
+Lcc/linebreak/feature/drawer/HomeViewKt**;
+HPLcc/linebreak/feature/drawer/HomeViewKt**;->**(**)**
+Lcc/linebreak/feature/drawer/HomeViewDrawerKt**;
+HPLcc/linebreak/feature/drawer/HomeViewDrawerKt**;->**(**)**
+Lcc/linebreak/feature/drawer/container/SessionDrawerContainerKt**;
+HPLcc/linebreak/feature/drawer/container/SessionDrawerContainerKt**;->**(**)**
+Lcc/linebreak/feature/drawer/container/SessionDrawerController;
+HPLcc/linebreak/feature/drawer/container/SessionDrawerController;->**(**)**
+Lcc/linebreak/feature/drawer/list/DrawerListViewKt**;
+HPLcc/linebreak/feature/drawer/list/DrawerListViewKt**;->**(**)**
+Lcc/linebreak/feature/session/SessionViewKt**;
+HPLcc/linebreak/feature/session/SessionViewKt**;->**(**)**
+Lcc/linebreak/feature/session/SessionTranscriptViewKt**;
+HPLcc/linebreak/feature/session/SessionTranscriptViewKt**;->**(**)**
+
+# Transcript list, row composition and streamed markdown presentation.
+Lcc/linebreak/feature/transcript/TranscriptViewKt**;
+HPLcc/linebreak/feature/transcript/TranscriptViewKt**;->**(**)**
+Lcc/linebreak/feature/transcript/list/TranscriptListKt**;
+HPLcc/linebreak/feature/transcript/list/TranscriptListKt**;->**(**)**
+Lcc/linebreak/feature/transcript/rows/TranscriptEntryViewKt**;
+HPLcc/linebreak/feature/transcript/rows/TranscriptEntryViewKt**;->**(**)**
+Lcc/linebreak/feature/transcript/user/TranscriptMessageRowKt**;
+HPLcc/linebreak/feature/transcript/user/TranscriptMessageRowKt**;->**(**)**
+Lcc/linebreak/feature/transcript/markdown/ui/MarkdownBlocksViewKt**;
+HPLcc/linebreak/feature/transcript/markdown/ui/MarkdownBlocksViewKt**;->**(**)**
+Lcc/linebreak/feature/transcript/markdown/ui/MarkdownBlockViewKt**;
+HPLcc/linebreak/feature/transcript/markdown/ui/MarkdownBlockViewKt**;->**(**)**
+
+# Session-owned composer is the live input path; ComposerView is also used alone.
+Lcc/linebreak/feature/session/SessionViewComposerKt**;
+HPLcc/linebreak/feature/session/SessionViewComposerKt**;->**(**)**
+Lcc/linebreak/feature/session/SessionViewComposerControlsKt**;
+HPLcc/linebreak/feature/session/SessionViewComposerControlsKt**;->**(**)**
+Lcc/linebreak/feature/composer/ComposerViewKt**;
+HPLcc/linebreak/feature/composer/ComposerViewKt**;->**(**)**
+Lcc/linebreak/feature/composer/ComposerTextInputKt**;
+HPLcc/linebreak/feature/composer/ComposerTextInputKt**;->**(**)**

@@ -1,0 +1,91 @@
+package cc.linebreak.app
+
+import cc.linebreak.core.sharing.shared
+import cc.linebreak.core.testing.TestIsolationRule
+import cc.linebreak.feature.drawer.HomeFeature
+import cc.linebreak.feature.session.isDraft
+import cc.linebreak.feature.session.pendingAttachments
+import cc.linebreak.feature.system.share.ReceivedShare
+import cc.linebreak.feature.system.share.ShareHandoff
+import cc.linebreak.feature.system.share.ShareInboxClient
+import cc.linebreak.server.CachedHomeSnapshot
+import cc.linebreak.server.LiNEBREAKClient
+import cc.linebreak.server.LiNEBREAKServer
+import cc.linebreak.server.ServerSharedKeys
+import cc.linebreak.server.model.LiNEBREAKHomeSnapshot
+import cc.linebreak.server.model.LiNEBREAKProject
+import cc.linebreak.server.model.LiNEBREAKSession
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import java.time.Instant
+import java.util.UUID
+
+/** The `AppFeature` part. */
+class ShareHandoffTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    private val shared = AppTestShared()
+
+    private val server = LiNEBREAKServer(url = "http://localhost:4096", username = "kit", password = "secret")
+    private val project = LiNEBREAKProject(id = "proj", name = "Work", directory = "/work")
+    private val other = LiNEBREAKProject(id = "proj_other", name = "Other", directory = "/other")
+    private val current = LiNEBREAKSession(id = "ses_current", serverTitle = "Current", projectID = "proj", directory = "/work", updatedAt = Instant.ofEpochSecond(30))
+    private val target = LiNEBREAKSession(id = "ses_target", serverTitle = "Target", projectID = "proj_other", directory = "/other", updatedAt = Instant.ofEpochSecond(20))
+    private val screenshot = ReceivedShare.Image(id = UUID(0, 1), data = byteArrayOf(0xFF.toByte(), 0xD8.toByte()), mime = "image/jpeg")
+
+    private fun share(target: ShareHandoff.Target, text: String, images: List<ReceivedShare.Image> = emptyList(), at: Long, serverID: String = server.persistenceID) =
+        ReceivedShare(
+            handoff = ShareHandoff(
+                id = UUID.randomUUID(), createdAt = Instant.ofEpochSecond(at), serverID = serverID,
+                target = target, text = text,
+                images = images.map { ShareHandoff.Image(id = it.id, fileName = "x.jpg", mime = it.mime) },
+            ),
+            images = images,
+        )
+
+    @Test
+    fun appConsumesSharesOnActivationAndRoutesThemToTheOpenServer() = runTest {
+        val snapshot = LiNEBREAKHomeSnapshot(projects = listOf(project, other), sessions = listOf(current, target), activeSessionIDs = emptySet())
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(server)
+            shared(ServerSharedKeys.savedServers).set(listOf(server))
+            shared(ServerSharedKeys.cachedHomeSnapshots).set(mapOf(server.persistenceID to CachedHomeSnapshot(serverID = server.persistenceID, snapshot = snapshot)))
+        }
+        val pending = share(ShareHandoff.Target.NewSession(projectID = project.id), text = "from Photos", images = listOf(screenshot), at = 100)
+        val foreign = share(ShareHandoff.Target.NewSession(projectID = null), text = "elsewhere", at = 90, serverID = "forgotten-server")
+        val shares = listOf(foreign, pending)
+        val effects = detachedScope(coroutineContext)
+        val store = shared.appStore(shared.appState(), effects) {
+            this[ShareInboxClient] = ShareInboxClient.testValue.let { base ->
+                ShareInboxClient(
+                    consume = { shares },
+                    publishTargets = base.publishTargets,
+                    publishCredentials = base.publishCredentials,
+                    removeTargets = base.removeTargets,
+                )
+            }
+            this[LiNEBREAKClient] = LiNEBREAKClient.testValue.copy(
+                health = {},
+                homeSnapshot = { snapshot },
+                homeAttention = { _, _, _ -> emptySet() },
+                events = { emptyFlow() },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(AppFeature.Action.PendingSharesRequested)
+        store.receiveCase<AppFeature.Action.SharesReceived>()
+        store.receive({ (it as? AppFeature.Action.Home)?.action is HomeFeature.Action.SharesReceived }, "home.sharesReceived")
+        assertNotNull(store.state.shareError)
+        assertTrue(store.state.pendingShares.isEmpty())
+        assertEquals(true, store.state.home?.sessionDetail?.isDraft)
+        assertEquals("from Photos", store.state.home?.sessionDetail?.draft)
+        assertEquals(listOf(screenshot.id.toString()), store.state.home?.sessionDetail?.pendingAttachments?.map { it.id })
+        store.finish()
+    }
+}

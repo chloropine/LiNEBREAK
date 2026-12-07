@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- impeccable-disable overused-font: Inter is the Android client's UI font. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Pair with LiNEBREAK</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js" defer></script>
+  <script src="/pair/pair.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand-home" href="/">
+        <img class="brand-mark brand-mark-light" src="/mark-dark.svg" width="34" height="34" alt="" aria-hidden="true">
+        <img class="brand-mark brand-mark-dark" src="/mark-light.svg" width="34" height="34" alt="" aria-hidden="true">
+        <span>LiNEBREAK</span>
+      </a>
+      <span aria-hidden="true"></span>
+      <div class="theme-switch" role="group" aria-label="Color theme" hidden>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell utility-stage">
+    <div class="utility panel">
+      <div class="utility-top">
+        <div class="utility-emblem" aria-hidden="true">
+          <img class="emblem-mark emblem-mark-light" src="/mark-light.svg" width="28" height="28" alt="">
+          <img class="emblem-mark emblem-mark-dark" src="/mark-dark.svg" width="28" height="28" alt="">
+        </div>
+        <span class="dot-accent" aria-hidden="true"></span>
+      </div>
+
+      <h1>Pair with LiNEBREAK</h1>
+
+      <section id="valid" aria-label="Pairing actions" hidden>
+        <p class="utility-lead">Open the app to review the pairing request<span id="named-server" hidden> from <bdi id="server-name"></bdi></span>.</p>
+        <div class="actions">
+          <a id="open-app" class="button primary">Open in LiNEBREAK</a>
+          <button id="copy-link" class="button" type="button">Copy pairing link</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+        <div class="utility-foot">
+          <p class="install">Need the Android app? <a href="https://github.com/chloropine/LiNEBREAK/releases/latest">Install LiNEBREAK</a>.</p>
+          <p class="utility-privacy">Pairing codes stay in your URL fragment and are never sent to linebreak.cc.</p>
+        </div>
+      </section>
+
+      <section id="missing" aria-label="Missing pairing link" hidden>
+        <p class="utility-lead">Open the pairing link printed by the <code>linebreak</code> CLI on your Linux machine.</p>
+        <div class="utility-command">
+          <span class="terminal-prompt" aria-hidden="true">$</span>
+          <code>linebreak pair</code>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="/">Back to LiNEBREAK</a>
+        </div>
+      </section>
+
+      <section id="invalid" aria-label="Invalid pairing link" hidden>
+        <div class="utility-alert">
+          <p>This pairing link is invalid. Generate a new one with the <code>linebreak</code> CLI.</p>
+        </div>
+        <div class="utility-command">
+          <span class="terminal-prompt" aria-hidden="true">$</span>
+          <code>linebreak pair</code>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="/">Back to LiNEBREAK</a>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="utility-lead">Open or paste the pairing link printed by the <code>linebreak</code> CLI in the Android app.</p>
+        <div class="actions">
+          <a class="button primary" href="/">Back to LiNEBREAK</a>
+        </div>
+      </noscript>
+    </div>
+  </main>
+</body>
+</html>

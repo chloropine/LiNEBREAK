@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcuts, App Actions and direct-share targets. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- iOS UIApplicationShortcutItems: New Session, shown before first launch. -->
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ms_edit_square"
+        android:shortcutId="new-session"
+        android:shortcutLongLabel="@string/system_new_session"
+        android:shortcutShortLabel="@string/system_new_session">
+        <intent
+            android:action="cc.linebreak.app.SYSTEM_ACTION"
+            android:targetClass="cc.linebreak.feature.system.intents.SystemActionActivity"
+            android:targetPackage="${applicationId}">
+            <extra android:name="quickAction" android:value="cc.linebreak.app.new-session" />
+        </intent>
+    </shortcut>
+
+    <!-- Ask LiNEBREAK (“Ask LiNEBREAK”, “Send a message to LiNEBREAK”, “Tell LiNEBREAK”). -->
+    <capability android:name="actions.intent.CREATE_MESSAGE">
+        <intent
+            android:targetClass="cc.linebreak.feature.system.intents.AskLiNEBREAKActivity"
+            android:targetPackage="${applicationId}">
+            <parameter android:name="message.text" android:key="android.intent.extra.TEXT" />
+        </intent>
+    </capability>
+
+    <!-- New Session, Open Session (by feature name). -->
+    <capability android:name="actions.intent.OPEN_APP_FEATURE">
+        <intent
+            android:action="cc.linebreak.app.SYSTEM_ACTION"
+            android:targetClass="cc.linebreak.feature.system.intents.AppActionActivity"
+            android:targetPackage="${applicationId}">
+            <parameter android:name="feature" android:key="appFeature" />
+        </intent>
+    </capability>
+
+    <!-- The share sheet's suggestions: sessions published as sharing shortcuts (ShareSuggestion). -->
+    <share-target android:targetClass="cc.linebreak.feature.system.share.ShareActivity">
+        <data android:mimeType="text/*" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="audio/*" />
+        <data android:mimeType="application/*" />
+        <category android:name="cc.linebreak.app.category.SHARE_SESSION" />
+    </share-target>
+</shortcuts>

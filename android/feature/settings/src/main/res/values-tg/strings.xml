@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Намуди зоҳирӣ</string>
+    <string name="settings_appearance_mode_header">Реҷа</string>
+    <string name="settings_appearance_theme">Мавзӯъ</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Мавзӯъҳо</string>
+    <string name="settings_themes_preview_description">Пешнамоиши матни суҳбат</string>
+    <string name="settings_themes_preview_user_message">Барои беҳтар кардани экрани сессия кӯмак кунед. Чизи ёфтаатонро нишон диҳед ва тағйиротро шарҳ диҳед.</string>
+    <string name="settings_themes_preview_reply">Мушкили ҷойгиршавиро дар %1$s ёфтам. Матни суҳбат ва майдони паём баландии дастрасро байни худ тақсим мекунанд, бинобар ин клавиатура барои санҷидани маҳдудиятҳо муфид аст.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Забон</string>
+    <string name="settings_language_system_default">Пешфарзи система</string>
+    <string name="settings_language_search_placeholder">Ҷустуҷӯи забонҳо</string>
+    <string name="settings_language_suggested_header">Тавсия дода мешавад</string>
+    <string name="settings_language_all_header">Ҳамаи забонҳо</string>
+    <string name="settings_language_no_matches">Забони мувофиқ нест</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Моделҳо</string>
+    <string name="settings_models_mode_hide">Пинҳон кардан</string>
+    <string name="settings_models_mode_only_show">Танҳо нишон додан</string>
+    <string name="settings_models_mode_hide_footer">Моделҳои истифоданашавандаро хомӯш кунед.</string>
+    <string name="settings_models_mode_only_show_footer">Танҳо моделҳои истифодашавандаро фаъол кунед.</string>
+    <string name="settings_models_providers_header">Таъминкунандагон</string>
+    <string name="settings_models_stale_header">Дигар пешниҳод намешаванд</string>
+    <string name="settings_models_forget_unavailable">Моделҳои дастнорасро фаромӯш кунед</string>
+    <string name="settings_models_show_every_model">Ҳамаи моделҳоро нишон диҳед</string>
+    <string name="settings_models_load_failed_title">Моделҳо бор нашуданд</string>
+    <string name="settings_models_summary_hidden">Пинҳоншуда</string>
+    <string name="settings_models_summary_all">Ҳама</string>
+    <string name="settings_models_summary_count">%1$d аз %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Ҷустуҷӯи моделҳо</string>
+    <string name="settings_models_show_provider">%1$s-ро нишон диҳед</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Огоҳиҳо</string>
+    <string name="settings_notifications_notify_about">Огоҳ кардан дар бораи</string>
+    <string name="settings_notifications_level_all">Ҳама чиз</string>
+    <string name="settings_notifications_level_attention">Танҳо вақте ба ман ниёз дорад</string>
+    <string name="settings_notifications_off_footer">Вақте сессия анҷом меёбад, савол медиҳад ё ба иҷозат ниёз дорад, огоҳӣ гиред.</string>
+    <string name="settings_notifications_blocked_footer">Огоҳиҳо барои LiNEBREAK дар танзимоти Android хомӯш карда шудаанд.</string>
+    <string name="settings_notifications_unsupported_footer">Ин сервер огоҳиҳоро дастгирӣ намекунад. LiNEBREAK-ро дар компютери худ навсозӣ кунед.</string>
+    <string name="settings_notifications_open_android_settings">Танзимоти Android-ро кушоед</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Сеансхо</string>
+    <string name="settings_sessions_composer_header">Майдони паём</string>
+    <string name="settings_sessions_return_key_sends">Фиристодан бо тугмаи Return</string>
+    <string name="settings_sessions_dictation">Дикта</string>
+    <string name="settings_sessions_transcript_header">Матни суҳбат</string>
+    <string name="settings_sessions_verbosity">Сатҳи тафсилот</string>
+    <string name="settings_sessions_verbosity_low">Паст</string>
+    <string name="settings_sessions_verbosity_medium">Миёна</string>
+    <string name="settings_sessions_verbosity_high">Баланд</string>
+    <string name="settings_sessions_verbosity_low_summary">Даъватҳои абзор дар як сатр ҷамъ мешаванд.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Ҳар даъвати абзор сатри алоҳида мегирад.</string>
+    <string name="settings_sessions_verbosity_high_summary">Фармонҳои shell, таҳрирҳо ва андешаҳо низ бо тафсилот нишон дода мешаванд.</string>
+    <string name="settings_sessions_show_thinking">Андешарониро нишон диҳед</string>
+    <string name="settings_sessions_new_sessions_header">Сессияҳои нав</string>
+    <string name="settings_sessions_server_default">Пешфарзи сервер</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Фаъол</string>
+    <string name="settings_value_off">Хомӯш</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Баландии садо</string>
+    <string name="settings_sound_effects_volume_description">Баландии таъсири садо</string>
+    <string name="settings_sound_effects_send_sound">Садои фиристодан</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Чӣ нав аст</string>
+    <string name="settings_developer_title">Таҳиягар</string>
+    <string name="settings_app_version">Нусхаи %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Нусхаи %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Серверро нишон диҳед</string>
+    <string name="settings_connection_milliseconds">%1$d мс</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Пайваст шуд</string>
+    <string name="settings_connection_status_slow">Суст</string>
+    <string name="settings_connection_status_unstable">Ноустувор</string>
+    <string name="settings_connection_status_reconnecting">Аз нав пайваст шуда истодааст</string>
+    <string name="settings_connection_status_offline">Офлайн</string>
+    <string name="settings_connection_status_sign_in_failed">Воридшавӣ ноком шуд</string>
+    <string name="settings_connection_status_switching">Иваз шуда истодааст</string>
+    <string name="settings_connection_status_switching_to">Гузариш ба %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d миллисония</item>
+        <item quantity="other">%1$s, %2$d миллисония</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Сервер</string>
+    <string name="settings_server_address">Суроға</string>
+    <string name="settings_server_connection">Пайвастшавӣ</string>
+    <string name="settings_server_version">Версия</string>
+    <string name="settings_server_edit_server">Серверро таҳрир кунед…</string>
+    <string name="settings_server_rename_server_ellipsis">Номи серверро иваз кунед…</string>
+    <string name="settings_server_rename_title">Номи серверро иваз кунед</string>
+    <string name="settings_server_rename_message">Ин ном танҳо дар ҳамин %1$s истифода мешавад. Барои истифодаи «%2$s» холӣ монед.</string>
+    <string name="settings_server_status">Ҳолат</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Серверҳо</string>
+    <string name="settings_servers_edit_server">%1$s-ро таҳрир кунед…</string>
+    <string name="settings_servers_rename_message">Ин ном танҳо дар ҳамин %1$s истифода мешавад. Барои истифодаи номи компютер холӣ монед.</string>
+    <string name="settings_servers_remove_title">%1$s-ро хориҷ мекунед?</string>
+    <string name="settings_servers_remove_message">Суроға ва парол аз ҳамин %1$s пок мешаванд. Сессияҳои сервер бетағйир мемонанд.</string>
+    <string name="settings_servers_remove_server">Серверро хориҷ кунед</string>
+    <string name="settings_servers_current_server_state">Сервери ҷорӣ, %1$s</string>
+    <string name="settings_servers_switch_label">Ба ин сервер гузаред</string>
+    <string name="settings_servers_options_description">Имконоти %1$s</string>
+    <string name="settings_servers_rename_menu">Номи дигар…</string>
+    <string name="settings_servers_edit_menu">Таҳрир…</string>
+    <string name="settings_servers_remove_menu">Хориҷ кардан…</string>
+    <string name="settings_servers_add_server">Илова кардани сервер</string>
+    <string name="settings_servers_scan_pairing_code">Рамзи ҷуфткуниро скан кунед</string>
+    <string name="settings_servers_enter_address">Суроғаро ворид кунед</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Часбонед</string>
+    <string name="settings_pairing_no_camera_title">Камера дастрас нест</string>
+    <string name="settings_pairing_no_camera_message">Истинодеро, ки `linebreak pair` дар компютер нишон медиҳад, нусхабардорӣ карда, ин ҷо часбонед.</string>
+    <string name="settings_pairing_camera_off_title">Дастрасӣ ба камера хомӯш аст</string>
+    <string name="settings_pairing_camera_off_message">Барои скани рамзи QR дар Танзимотҳо ба камера дастрасӣ диҳед ё истинодеро, ки `linebreak pair` нишон медиҳад, часбонед.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Чизе барои часбондан нест</string>
+    <string name="settings_pairing_nothing_to_paste_message">Дар буфер истиноди ҷуфткунӣ нест. Истинодеро, ки linebreak pair нишон медиҳад, нусхабардорӣ карда, аз нав кӯшиш кунед.</string>
+    <string name="settings_pairing_point_camera">Камераро ба рамзи QR равона кунед</string>
+    <string name="settings_pairing_paste_link">Истиноди ҷуфткуниро часбонед</string>
+    <string name="settings_pairing_computer_hint">Дар терминали шлюзи худ %1$s-ро иҷро кунед.</string>
+    <string name="settings_server_details_title">Тафсилоти сервер</string>
+    <string name="settings_server_details_no_harnesses">Агенти коднависӣ ёфт нашуд</string>
+    <string name="settings_server_details_harness_ready">Омода</string>
+    <string name="settings_server_details_harness_auth_required">Воридшавӣ лозим</string>
+    <string name="settings_server_details_harness_unavailable">Дастнорас</string>
+    <string name="settings_server_details_load_error">Тафсилоти агенти коднависӣ бор нашуд</string>
+    <string name="settings_server_details_mcp">Серверҳои MCP</string>
+    <string name="settings_server_details_mcp_count">%1$d аз %2$d пайваст</string>
+    <string name="settings_server_details_accounts">Ҳисобҳо ва интегратсияҳо</string>
+    <string name="settings_server_details_skills">Малакаҳо</string>
+    <string name="settings_server_details_account_counts">Ҳисобҳо: %1$d · Интегратсияҳо: %2$d</string>
+    <string name="settings_server_details_load_server_error">Тафсилоти сервер бор нашуд</string>
+    <string name="settings_server_details_paste_code">Кодро часбонед</string>
+    <string name="settings_server_details_code">Код</string>
+    <string name="settings_server_details_sign_in">Ворид шудан</string>
+    <string name="settings_server_details_no_mcp">Сервери MCP нест</string>
+    <string name="settings_server_details_accounts_only">Ҳисобҳо</string>
+    <string name="settings_server_details_no_accounts">Ҳисоб нест</string>
+    <string name="settings_server_details_server_removed">Сервер хориҷ карда шуд</string>
+    <string name="settings_server_details_mcp_sign_in_help">Барои истифодаи ин абзорҳо ворид шавед. Ин %1$s-ро дар браузери шумо мекушояд.</string>
+    <string name="settings_server_details_config_name">Номи конфигуратсия</string>
+    <string name="settings_server_details_connecting">Пайвастшавӣ…</string>
+    <string name="settings_server_details_disconnect">Қатъ кунед</string>
+    <string name="settings_server_details_connect">Пайваст кунед</string>
+    <string name="settings_server_details_connection_failed">Пайваст нашуд</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Воридшавӣ лозим</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">Барои %1$s воридшавии шумо лозим аст</string>
+    <string name="settings_server_details_connection_failed_named">Ба %1$s пайваст нашуд</string>
+    <string name="settings_server_details_sign_in_failed">Ба %1$s ворид шуда нашуд</string>
+    <string name="settings_server_details_mcp_change_failed">%1$s тағйир дода нашуд</string>
+    <string name="settings_server_details_api_key">API калид</string>
+    <string name="settings_server_details_external">Берунӣ</string>
+    <string name="settings_server_details_environment">Муҳит</string>
+    <string name="settings_server_details_key_from_environment">Калид аз %1$s</string>
+    <string name="settings_server_details_search_skills">Ҷустуҷӯи малакаҳо</string>
+    <string name="settings_server_details_no_skills">Малака нест</string>
+    <string name="settings_server_details_no_results">Натиҷа нест</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d малака</item>
+        <item quantity="other">%1$d малака</item>
+    </plurals>
+    <string name="settings_general_title">Умумӣ</string>
+    <string name="settings_download_location">Ҷойи боргириҳо</string>
+    <string name="settings_download_default">Ҷузвдони боргириҳои система</string>
+    <string name="settings_download_reset">Ҷузвдони боргириҳои системаро истифода баред</string>
+    <string name="settings_download_choose_folder">Ҷузвдонро интихоб кунед</string>
+    <string name="settings_download_folder_failed">Ҷузвдон кушода нашуд. Ҷузвдонеро интихоб кунед, ки дар он файлҳоро захира карда метавонед.</string>
+    <string name="settings_download_folder_unavailable">Ин ҷузвдон дастнорас аст. Файлҳо дар ҷузвдони «Боргириҳо» захира мешаванд.</string>
+</resources>

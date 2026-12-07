@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Aparência</string>
+    <string name="settings_appearance_mode_header">Modo</string>
+    <string name="settings_appearance_theme">Tema</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Temas</string>
+    <string name="settings_themes_preview_description">Prévia da transcrição</string>
+    <string name="settings_themes_preview_user_message">Me ajude a melhorar a tela da sessão. Mostre o que encontrar e explique as mudanças.</string>
+    <string name="settings_themes_preview_reply">Encontrei o problema de layout em %1$s. A transcrição e o editor de mensagens dividem a altura disponível, então o teclado é um bom teste de limite.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_system_default">Padrão do sistema</string>
+    <string name="settings_language_search_placeholder">Buscar idiomas</string>
+    <string name="settings_language_suggested_header">Sugerido</string>
+    <string name="settings_language_all_header">Todos os idiomas</string>
+    <string name="settings_language_no_matches">Nenhum idioma correspondente</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Modelos</string>
+    <string name="settings_models_mode_hide">Esconder</string>
+    <string name="settings_models_mode_only_show">Mostrar apenas</string>
+    <string name="settings_models_mode_hide_footer">Desative os modelos que você não usa.</string>
+    <string name="settings_models_mode_only_show_footer">Ative apenas os modelos que você usa.</string>
+    <string name="settings_models_providers_header">Provedores</string>
+    <string name="settings_models_stale_header">Não mais oferecidos</string>
+    <string name="settings_models_forget_unavailable">Esquecer modelos indisponíveis</string>
+    <string name="settings_models_show_every_model">Mostrar todos os modelos</string>
+    <string name="settings_models_load_failed_title">Não foi possível carregar os modelos</string>
+    <string name="settings_models_summary_hidden">Escondidos</string>
+    <string name="settings_models_summary_all">Todos</string>
+    <string name="settings_models_summary_count">%1$d de %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Buscar modelos</string>
+    <string name="settings_models_show_provider">Mostrar %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Notificações</string>
+    <string name="settings_notifications_notify_about">Notificar sobre</string>
+    <string name="settings_notifications_level_all">Tudo</string>
+    <string name="settings_notifications_level_attention">Só quando precisar de mim</string>
+    <string name="settings_notifications_off_footer">Receba uma notificação quando uma sessão terminar, fizer uma pergunta ou precisar de permissão.</string>
+    <string name="settings_notifications_blocked_footer">As notificações do LiNEBREAK estão desativadas nas configurações do Android.</string>
+    <string name="settings_notifications_unsupported_footer">Este servidor não tem suporte a notificações. Atualize o LiNEBREAK no seu computador.</string>
+    <string name="settings_notifications_open_android_settings">Abrir configurações do Android</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Sessões</string>
+    <string name="settings_sessions_composer_header">Editor de mensagens</string>
+    <string name="settings_sessions_return_key_sends">Enviar com a tecla Enter</string>
+    <string name="settings_sessions_dictation">Ditado</string>
+    <string name="settings_sessions_transcript_header">Transcrição</string>
+    <string name="settings_sessions_verbosity">Detalhamento</string>
+    <string name="settings_sessions_verbosity_low">Baixo</string>
+    <string name="settings_sessions_verbosity_medium">Médio</string>
+    <string name="settings_sessions_verbosity_high">Alto</string>
+    <string name="settings_sessions_verbosity_low_summary">Chamadas de ferramenta são agrupadas em uma linha.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Cada chamada de ferramenta tem sua própria linha.</string>
+    <string name="settings_sessions_verbosity_high_summary">Comandos do shell, edições e pensamentos também mostram os detalhes.</string>
+    <string name="settings_sessions_show_thinking">Mostrar raciocínio</string>
+    <string name="settings_sessions_new_sessions_header">Novas sessões</string>
+    <string name="settings_sessions_server_default">Padrão do servidor</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Ativado</string>
+    <string name="settings_value_off">Desativado</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Volume</string>
+    <string name="settings_sound_effects_volume_description">Volume dos efeitos sonoros</string>
+    <string name="settings_sound_effects_send_sound">Som de envio</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Novidades</string>
+    <string name="settings_developer_title">Desenvolvedor</string>
+    <string name="settings_app_version">Versão %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Versão %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Mostrar o servidor</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Conectado</string>
+    <string name="settings_connection_status_slow">Lento</string>
+    <string name="settings_connection_status_unstable">Instável</string>
+    <string name="settings_connection_status_reconnecting">Reconectando</string>
+    <string name="settings_connection_status_offline">Sem conexão</string>
+    <string name="settings_connection_status_sign_in_failed">Falha ao entrar</string>
+    <string name="settings_connection_status_switching">Alternando</string>
+    <string name="settings_connection_status_switching_to">Alternando para %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d milissegundo</item>
+        <item quantity="many">%1$s, %2$d milissegundos</item>
+        <item quantity="other">%1$s, %2$d milissegundos</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Servidor</string>
+    <string name="settings_server_address">Endereço</string>
+    <string name="settings_server_connection">Conexão</string>
+    <string name="settings_server_version">Versão</string>
+    <string name="settings_server_edit_server">Editar servidor…</string>
+    <string name="settings_server_rename_server_ellipsis">Renomear servidor…</string>
+    <string name="settings_server_rename_title">Renomear servidor</string>
+    <string name="settings_server_rename_message">Só este %1$s usa o nome. Deixe em branco para usar “%2$s”.</string>
+    <string name="settings_server_status">Status</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Servidores</string>
+    <string name="settings_servers_edit_server">Editar %1$s…</string>
+    <string name="settings_servers_rename_message">Só este %1$s usa o nome. Deixe em branco para usar o nome do computador.</string>
+    <string name="settings_servers_remove_title">Remover %1$s?</string>
+    <string name="settings_servers_remove_message">Isso apaga o endereço e a senha neste %1$s. As sessões no servidor não são afetadas.</string>
+    <string name="settings_servers_remove_server">Remover servidor</string>
+    <string name="settings_servers_current_server_state">Servidor atual, %1$s</string>
+    <string name="settings_servers_switch_label">Alternar para este servidor</string>
+    <string name="settings_servers_options_description">Opções de %1$s</string>
+    <string name="settings_servers_rename_menu">Renomear…</string>
+    <string name="settings_servers_edit_menu">Editar…</string>
+    <string name="settings_servers_remove_menu">Remover…</string>
+    <string name="settings_servers_add_server">Adicionar servidor</string>
+    <string name="settings_servers_scan_pairing_code">Digitalizar código de emparelhamento</string>
+    <string name="settings_servers_enter_address">Digitar endereço</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Colar</string>
+    <string name="settings_pairing_no_camera_title">Nenhuma câmera disponível</string>
+    <string name="settings_pairing_no_camera_message">Copie o link que `linebreak pair` exibe no computador e cole aqui.</string>
+    <string name="settings_pairing_camera_off_title">Acesso à câmera desativado</string>
+    <string name="settings_pairing_camera_off_message">Permita o acesso à câmera nas configurações para digitalizar o código QR ou cole o link que `linebreak pair` exibe.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Nada para colar</string>
+    <string name="settings_pairing_nothing_to_paste_message">Não há link de emparelhamento na área de transferência. Copie o link que linebreak pair exibe e tente novamente.</string>
+    <string name="settings_pairing_point_camera">Aponte a câmera para o código QR</string>
+    <string name="settings_pairing_paste_link">Colar link de emparelhamento</string>
+    <string name="settings_pairing_computer_hint">Execute %1$s em um terminal no seu gateway.</string>
+    <string name="settings_server_details_title">Detalhes do servidor</string>
+    <string name="settings_server_details_no_harnesses">Nenhum agente de código encontrado</string>
+    <string name="settings_server_details_harness_ready">Pronto</string>
+    <string name="settings_server_details_harness_auth_required">Login necessário</string>
+    <string name="settings_server_details_harness_unavailable">Indisponível</string>
+    <string name="settings_server_details_load_error">Não foi possível carregar os detalhes do agente de código</string>
+    <string name="settings_server_details_mcp">Servidores MCP</string>
+    <string name="settings_server_details_mcp_count">%1$d de %2$d conectados</string>
+    <string name="settings_server_details_accounts">Contas e integrações</string>
+    <string name="settings_server_details_skills">Habilidades</string>
+    <string name="settings_server_details_account_counts">Contas: %1$d · Integrações: %2$d</string>
+    <string name="settings_server_details_load_server_error">Não foi possível carregar os detalhes do servidor</string>
+    <string name="settings_server_details_paste_code">Colar o código</string>
+    <string name="settings_server_details_code">Código</string>
+    <string name="settings_server_details_sign_in">Fazer login</string>
+    <string name="settings_server_details_no_mcp">Nenhum servidor MCP</string>
+    <string name="settings_server_details_accounts_only">Contas</string>
+    <string name="settings_server_details_no_accounts">Nenhuma conta</string>
+    <string name="settings_server_details_server_removed">Servidor removido</string>
+    <string name="settings_server_details_mcp_sign_in_help">Faça login para usar estas ferramentas. Isso abre %1$s no seu navegador.</string>
+    <string name="settings_server_details_config_name">Nome da configuração</string>
+    <string name="settings_server_details_connecting">Conectando…</string>
+    <string name="settings_server_details_disconnect">Desconectar</string>
+    <string name="settings_server_details_connect">Conectar</string>
+    <string name="settings_server_details_connection_failed">Não foi possível conectar</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Requer login</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s precisa que você faça login</string>
+    <string name="settings_server_details_connection_failed_named">Não foi possível conectar a %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Não foi possível fazer login em %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Não foi possível alterar %1$s</string>
+    <string name="settings_server_details_api_key">Chave de API</string>
+    <string name="settings_server_details_external">Externo</string>
+    <string name="settings_server_details_environment">Ambiente</string>
+    <string name="settings_server_details_key_from_environment">Chave de %1$s</string>
+    <string name="settings_server_details_search_skills">Buscar habilidades</string>
+    <string name="settings_server_details_no_skills">Nenhuma habilidade</string>
+    <string name="settings_server_details_no_results">Nenhum resultado</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d habilidade</item>
+        <item quantity="many">%1$d habilidades</item>
+        <item quantity="other">%1$d habilidades</item>
+    </plurals>
+    <string name="settings_general_title">Geral</string>
+    <string name="settings_download_location">Local dos downloads</string>
+    <string name="settings_download_default">Pasta de downloads do sistema</string>
+    <string name="settings_download_reset">Usar a pasta de downloads do sistema</string>
+    <string name="settings_download_choose_folder">Escolher uma pasta</string>
+    <string name="settings_download_folder_failed">Não foi possível abrir a pasta. Escolha uma pasta onde você possa salvar arquivos.</string>
+    <string name="settings_download_folder_unavailable">Esta pasta não está disponível. Os arquivos serão salvos em Downloads.</string>
+</resources>

@@ -1,0 +1,13 @@
+ALTER TABLE sessions ADD COLUMN native TEXT;
+ALTER TABLE sessions ADD COLUMN read_only INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE sessions ADD COLUMN catalog TEXT NOT NULL DEFAULT '{}';
+ALTER TABLE sessions ADD COLUMN native_parent TEXT;
+ALTER TABLE sessions ADD COLUMN history INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE sessions ADD COLUMN local_title INTEGER NOT NULL DEFAULT 0;
+CREATE UNIQUE INDEX native_session ON sessions(harness_id,native);
+ALTER TABLE messages ADD COLUMN native TEXT;
+ALTER TABLE messages ADD COLUMN imported INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE tombstones(harness_id TEXT NOT NULL,native TEXT NOT NULL,PRIMARY KEY(harness_id,native));
+CREATE TABLE admissions(id TEXT PRIMARY KEY,harness_id TEXT NOT NULL,directory TEXT NOT NULL);
+ALTER TABLE harnesses ADD COLUMN negotiated TEXT;
+PRAGMA user_version=2;

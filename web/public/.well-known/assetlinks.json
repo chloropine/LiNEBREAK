@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cc.linebreak.app",
+      "sha256_cert_fingerprints": [
+        "CF:16:16:E1:FD:B2:D0:7E:DD:26:BF:04:63:79:C1:A2:CC:2D:60:4E:8F:92:38:21:83:4F:94:02:FC:2D:17:A5"
+      ]
+    }
+  }
+]

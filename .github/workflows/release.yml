@@ -1,0 +1,160 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag, such as v0.1.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.verify.outputs.version }}
+      tag: ${{ steps.verify.outputs.tag }}
+      commit: ${{ steps.verify.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+      - name: Verify the release version
+        id: verify
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import tomllib
+
+          version = Path("VERSION").read_text().strip()
+          tag = os.environ["TAG"]
+          if not version or tag != f"v{version}":
+              raise SystemExit("The release tag must match v<VERSION>")
+          package = tomllib.loads(Path("gateway/Cargo.toml").read_text())["package"]
+          if package["version"] != version:
+              raise SystemExit("The gateway package version must match VERSION")
+          commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"version={version}\ntag={tag}\ncommit={commit}", file=out)
+          PY
+
+  linux:
+    needs: version
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.version.outputs.commit }}
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --no-self-update
+      - run: cargo +stable build --release --locked
+        working-directory: gateway
+      - name: Package Linux binary
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          [[ "$(uname -m)" == "$ARCH" ]] || { echo "Unexpected Linux architecture" >&2; exit 1; }
+          mkdir release
+          archive="linebreak-linux-$ARCH.tar.gz"
+          tar -czf "release/$archive" -C gateway/target/release linebreak
+          cd release
+          sha256sum "$archive" > "$archive.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-linux-${{ matrix.arch }}
+          path: release/
+          if-no-files-found: error
+
+  android:
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.version.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Build and verify signed APK
+        working-directory: android
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON_BASE64 }}
+          LINEBREAK_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          LINEBREAK_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          LINEBREAK_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          : "${ANDROID_KEYSTORE_BASE64:?Set the ANDROID_KEYSTORE_BASE64 GitHub secret}"
+          umask 077
+          export LINEBREAK_KEYSTORE_PATH
+          LINEBREAK_KEYSTORE_PATH=$(mktemp "$RUNNER_TEMP/linebreak-release.XXXXXX.jks")
+          firebase_config="$PWD/app/google-services.json"
+          trap 'rm -f -- "$LINEBREAK_KEYSTORE_PATH" "$firebase_config"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$LINEBREAK_KEYSTORE_PATH"
+          if [[ -n "$ANDROID_GOOGLE_SERVICES_JSON_BASE64" ]]; then
+            printf '%s' "$ANDROID_GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > "$firebase_config"
+          fi
+          unset ANDROID_KEYSTORE_BASE64 ANDROID_GOOGLE_SERVICES_JSON_BASE64
+          ./gradlew --no-configuration-cache assembleRelease
+          apk=app/build/outputs/apk/release/app-release.apk
+          apksigner=$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -name apksigner -type f | sort -V | tail -n 1)
+          [[ -x "$apksigner" ]] || { echo "apksigner not found under $ANDROID_HOME/build-tools" >&2; exit 1; }
+          "$apksigner" verify "$apk"
+          mkdir ../release
+          cp "$apk" "../release/LiNEBREAK-$VERSION.apk"
+          cd ../release
+          sha256sum "LiNEBREAK-$VERSION.apk" > "LiNEBREAK-$VERSION.apk.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-android
+          path: release/
+          if-no-files-found: error
+
+  publish:
+    needs: [version, linux, android]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: release/
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+          COMMIT: ${{ needs.version.outputs.commit }}
+        run: |
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)
+          [[ "$actual" == "$COMMIT" ]] || { echo "The release tag moved during the build" >&2; exit 1; }
+          gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

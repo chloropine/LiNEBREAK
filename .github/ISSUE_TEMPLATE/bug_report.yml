@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible problem with LiNEBREAK.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For authentication, pairing, filesystem access, or push cryptography vulnerabilities, [send a private report](https://github.com/chloropine/LiNEBREAK/security/advisories/new).
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Gateway (Linux)
+        - Android
+        - Relay
+        - Website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Include the gateway version, Android version, or commit if known.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Remove credentials, tokens, pairing links, and private paths before pasting logs.
+      render: text

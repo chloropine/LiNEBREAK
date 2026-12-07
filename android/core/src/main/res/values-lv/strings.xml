@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The language this file is written in, as a language code: en, de, ja, pt-BR. Dates and
+         numbers are written in it, so they match the text around them. -->
+    <string name="core_language_tag">lv</string>
+
+    <!-- Alert text fields -->
+    <string name="core_alert_text_field_clear_description">Notīrīt tekstu</string>
+
+    <!-- Text field -->
+    <string name="core_text_field_invalid_input_description">Nederīga ievade</string>
+    <!-- Session list grouping -->
+    <!-- Experimental features -->
+    <string name="core_agent_selection_title">Aģenta izvēle</string>
+    <string name="core_hide_unused_models">Slēpt neizmantotos modeļus</string>
+    <string name="core_sound_effects">Skaņas efekti</string>
+    <string name="core_in_app_browser">Lietotnes pārlūkprogramma</string>
+
+    <!-- Themes and appearance -->
+    <string name="core_theme_system_title">Sistēma</string>
+    <string name="core_appearance_color_scheme_system_title">Sistēma</string>
+    <string name="core_appearance_color_scheme_light_title">Gaišs</string>
+    <string name="core_appearance_color_scheme_dark_title">Tumšs</string>
+
+    <!-- Attachment file types and sizes -->
+    <string name="core_attachment_file_label">Fails</string>
+    <!-- %1$s is the file type, such as "PDF"; %2$s is its size, such as "12 KB". -->
+    <string name="core_attachment_subtitle">%1$s · %2$s</string>
+    <string name="core_byte_count_zero">0 KB</string>
+    <plurals name="core_byte_count_bytes">
+        <item quantity="zero">%1$s baitu</item>
+        <item quantity="one">%1$s baits</item>
+        <item quantity="other">%1$s baiti</item>
+    </plurals>
+    <string name="core_byte_count_kilobytes">%1$s KB</string>
+    <string name="core_byte_count_megabytes">%1$s MB</string>
+    <string name="core_byte_count_gigabytes">%1$s GB</string>
+    <string name="core_byte_count_terabytes">%1$s TB</string>
+    <string name="core_byte_count_petabytes">%1$s PB</string>
+
+    <!-- Composer file staging -->
+    <string name="core_file_too_large">Fails ir pārāk liels</string>
+    <string name="core_staging_folder_create_failed">Neizdevās izveidot sagatavošanas mapi</string>
+
+    <!-- Clipboard item labels -->
+    <string name="core_clipboard_url_label">URL</string>
+    <string name="core_clipboard_text_label">Teksts</string>
+
+    <!-- This device, as it appears inside sentences: “this phone”, “your tablet”. -->
+    <string name="core_this_device_name_phone">tālrunis</string>
+    <string name="core_this_device_name_tablet">planšetdators</string>
+    <string name="core_this_device_casual_name_phone">tālrunis</string>
+    <string name="core_this_device_casual_name_tablet">planšetdators</string>
+</resources>

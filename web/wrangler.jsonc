@@ -1,0 +1,14 @@
+{
+  "name": "linebreak-site",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "linebreak.cc", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

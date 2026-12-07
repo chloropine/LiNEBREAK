@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Vzhled</string>
+    <string name="settings_appearance_mode_header">Režim</string>
+    <string name="settings_appearance_theme">Téma</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Témata</string>
+    <string name="settings_themes_preview_description">Náhled přepisu</string>
+    <string name="settings_themes_preview_user_message">Pomoz mi vylepšit obrazovku relace. Ukaž mi, co najdeš, a vysvětli změny.</string>
+    <string name="settings_themes_preview_reply">Našel jsem problém s rozložením v %1$s. Přepis a editor zpráv sdílejí dostupnou výšku, takže klávesnice dobře prověří, jak rozložení funguje.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Jazyk</string>
+    <string name="settings_language_system_default">Výchozí v systému</string>
+    <string name="settings_language_search_placeholder">Hledat jazyky</string>
+    <string name="settings_language_suggested_header">Doporučeno</string>
+    <string name="settings_language_all_header">Všechny jazyky</string>
+    <string name="settings_language_no_matches">Žádné odpovídající jazyky</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Modely</string>
+    <string name="settings_models_mode_hide">Skrýt</string>
+    <string name="settings_models_mode_only_show">Zobrazit jen</string>
+    <string name="settings_models_mode_hide_footer">Vypněte modely, které nepoužíváte.</string>
+    <string name="settings_models_mode_only_show_footer">Zapněte jen modely, které používáte.</string>
+    <string name="settings_models_providers_header">Poskytovatelé</string>
+    <string name="settings_models_stale_header">Již nejsou v nabídce</string>
+    <string name="settings_models_forget_unavailable">Zapomenout nedostupné modely</string>
+    <string name="settings_models_show_every_model">Zobrazit všechny modely</string>
+    <string name="settings_models_load_failed_title">Nepodařilo se načíst modely</string>
+    <string name="settings_models_summary_hidden">Skryté</string>
+    <string name="settings_models_summary_all">Všechny</string>
+    <string name="settings_models_summary_count">%1$d z %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Hledat modely</string>
+    <string name="settings_models_show_provider">Zobrazit %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Oznámení</string>
+    <string name="settings_notifications_notify_about">Oznamovat</string>
+    <string name="settings_notifications_level_all">Všechno</string>
+    <string name="settings_notifications_level_attention">Jen když mě potřebuje</string>
+    <string name="settings_notifications_off_footer">Dostanete oznámení, když relace skončí, položí otázku nebo vyžaduje oprávnění.</string>
+    <string name="settings_notifications_blocked_footer">Oznámení pro LiNEBREAK jsou v nastavení Androidu vypnutá.</string>
+    <string name="settings_notifications_unsupported_footer">Tento server nepodporuje oznámení. Aktualizujte LiNEBREAK na svém počítači.</string>
+    <string name="settings_notifications_open_android_settings">Otevřít nastavení Androidu</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Relace</string>
+    <string name="settings_sessions_composer_header">Editor zpráv</string>
+    <string name="settings_sessions_return_key_sends">Odesílat klávesou Enter</string>
+    <string name="settings_sessions_dictation">Diktování</string>
+    <string name="settings_sessions_transcript_header">Přepis</string>
+    <string name="settings_sessions_verbosity">Podrobnost</string>
+    <string name="settings_sessions_verbosity_low">Nízká</string>
+    <string name="settings_sessions_verbosity_medium">Střední</string>
+    <string name="settings_sessions_verbosity_high">Vysoká</string>
+    <string name="settings_sessions_verbosity_low_summary">Volání nástrojů se sbalí do jednoho řádku.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Každé volání nástroje má vlastní řádek.</string>
+    <string name="settings_sessions_verbosity_high_summary">U příkazů shellu, úprav a myšlenek se zobrazují i podrobnosti.</string>
+    <string name="settings_sessions_show_thinking">Zobrazit myšlení</string>
+    <string name="settings_sessions_new_sessions_header">Nové relace</string>
+    <string name="settings_sessions_server_default">Výchozí na serveru</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Zapnuto</string>
+    <string name="settings_value_off">Vypnuto</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Hlasitost</string>
+    <string name="settings_sound_effects_volume_description">Hlasitost zvukových efektů</string>
+    <string name="settings_sound_effects_send_sound">Zvuk odeslání</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Co je nového</string>
+    <string name="settings_developer_title">Pro vývojáře</string>
+    <string name="settings_app_version">Verze %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Verze %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Zobrazit server</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Připojeno</string>
+    <string name="settings_connection_status_slow">Pomalé</string>
+    <string name="settings_connection_status_unstable">Nestabilní</string>
+    <string name="settings_connection_status_reconnecting">Opětovné připojování</string>
+    <string name="settings_connection_status_offline">Bez připojení</string>
+    <string name="settings_connection_status_sign_in_failed">Přihlášení se nezdařilo</string>
+    <string name="settings_connection_status_switching">Přepínání</string>
+    <string name="settings_connection_status_switching_to">Přepínání na %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d milisekunda</item>
+        <item quantity="few">%1$s, %2$d milisekundy</item>
+        <item quantity="many">%1$s, %2$d milisekundy</item>
+        <item quantity="other">%1$s, %2$d milisekund</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Server</string>
+    <string name="settings_server_address">Adresa</string>
+    <string name="settings_server_connection">Připojení</string>
+    <string name="settings_server_version">Verze</string>
+    <string name="settings_server_edit_server">Upravit server…</string>
+    <string name="settings_server_rename_server_ellipsis">Přejmenovat server…</string>
+    <string name="settings_server_rename_title">Přejmenovat server</string>
+    <string name="settings_server_rename_message">Název platí jen na tomto zařízení (%1$s). Pro „%2$s“ nechte pole prázdné.</string>
+    <string name="settings_server_status">Stav</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Servery</string>
+    <string name="settings_servers_edit_server">Upravit %1$s…</string>
+    <string name="settings_servers_rename_message">Název platí jen na tomto zařízení (%1$s). Pro název počítače nechte pole prázdné.</string>
+    <string name="settings_servers_remove_title">Odebrat %1$s?</string>
+    <string name="settings_servers_remove_message">Z tohoto zařízení (%1$s) se odstraní adresa a heslo. Relace na serveru zůstanou beze změny.</string>
+    <string name="settings_servers_remove_server">Odebrat server</string>
+    <string name="settings_servers_current_server_state">Aktuální server, %1$s</string>
+    <string name="settings_servers_switch_label">Přepnout na tento server</string>
+    <string name="settings_servers_options_description">Možnosti serveru %1$s</string>
+    <string name="settings_servers_rename_menu">Přejmenovat…</string>
+    <string name="settings_servers_edit_menu">Upravit…</string>
+    <string name="settings_servers_remove_menu">Odebrat…</string>
+    <string name="settings_servers_add_server">Přidat server</string>
+    <string name="settings_servers_scan_pairing_code">Naskenovat párovací kód</string>
+    <string name="settings_servers_enter_address">Zadat adresu</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Vložit</string>
+    <string name="settings_pairing_no_camera_title">Fotoaparát není dostupný</string>
+    <string name="settings_pairing_no_camera_message">Zkopírujte odkaz, který na počítači vypíše `linebreak pair`, a vložte ho sem.</string>
+    <string name="settings_pairing_camera_off_title">Přístup k fotoaparátu je vypnutý</string>
+    <string name="settings_pairing_camera_off_message">Pro naskenování QR kódu povolte v nastavení přístup k fotoaparátu, nebo vložte odkaz, který vypíše `linebreak pair`.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Není co vložit</string>
+    <string name="settings_pairing_nothing_to_paste_message">Ve schránce není párovací odkaz. Zkopírujte odkaz, který vypíše linebreak pair, a zkuste to znovu.</string>
+    <string name="settings_pairing_point_camera">Namiřte fotoaparát na QR kód</string>
+    <string name="settings_pairing_paste_link">Vložit párovací odkaz</string>
+    <string name="settings_pairing_computer_hint">Spusťte %1$s v terminálu na své bráně.</string>
+    <string name="settings_server_details_title">Podrobnosti serveru</string>
+    <string name="settings_server_details_no_harnesses">Nebyli nalezeni žádní programovací agenti</string>
+    <string name="settings_server_details_harness_ready">Připraveno</string>
+    <string name="settings_server_details_harness_auth_required">Vyžaduje přihlášení</string>
+    <string name="settings_server_details_harness_unavailable">Nedostupné</string>
+    <string name="settings_server_details_load_error">Nepodařilo se načíst podrobnosti programovacího agenta</string>
+    <string name="settings_server_details_mcp">MCP servery</string>
+    <string name="settings_server_details_mcp_count">Připojeno %1$d z %2$d</string>
+    <string name="settings_server_details_accounts">Účty a integrace</string>
+    <string name="settings_server_details_skills">Dovednosti</string>
+    <string name="settings_server_details_account_counts">Účty: %1$d · Integrace: %2$d</string>
+    <string name="settings_server_details_load_server_error">Nepodařilo se načíst podrobnosti serveru</string>
+    <string name="settings_server_details_paste_code">Vložte kód</string>
+    <string name="settings_server_details_code">Kód</string>
+    <string name="settings_server_details_sign_in">Přihlásit se</string>
+    <string name="settings_server_details_no_mcp">Žádné MCP servery</string>
+    <string name="settings_server_details_accounts_only">Účty</string>
+    <string name="settings_server_details_no_accounts">Žádné účty</string>
+    <string name="settings_server_details_server_removed">Server odebrán</string>
+    <string name="settings_server_details_mcp_sign_in_help">Pro používání těchto nástrojů se přihlaste. V prohlížeči se otevře %1$s.</string>
+    <string name="settings_server_details_config_name">Název konfigurace</string>
+    <string name="settings_server_details_connecting">Připojování…</string>
+    <string name="settings_server_details_disconnect">Odpojit</string>
+    <string name="settings_server_details_connect">Připojit</string>
+    <string name="settings_server_details_connection_failed">Nepodařilo se připojit</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Vyžaduje přihlášení</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s vyžaduje přihlášení</string>
+    <string name="settings_server_details_connection_failed_named">Nepodařilo se připojit k %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Nepodařilo se přihlásit k %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Nepodařilo se změnit %1$s</string>
+    <string name="settings_server_details_api_key">API klíč</string>
+    <string name="settings_server_details_external">Externí</string>
+    <string name="settings_server_details_environment">Prostředí</string>
+    <string name="settings_server_details_key_from_environment">Klíč z %1$s</string>
+    <string name="settings_server_details_search_skills">Hledat dovednosti</string>
+    <string name="settings_server_details_no_skills">Žádné dovednosti</string>
+    <string name="settings_server_details_no_results">Žádné výsledky</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d dovednost</item>
+        <item quantity="few">%1$d dovednosti</item>
+        <item quantity="many">%1$d dovednosti</item>
+        <item quantity="other">%1$d dovedností</item>
+    </plurals>
+    <string name="settings_general_title">Obecné</string>
+    <string name="settings_download_location">Umístění stažených souborů</string>
+    <string name="settings_download_default">Systémová složka Stažené soubory</string>
+    <string name="settings_download_reset">Použít systémovou složku Stažené soubory</string>
+    <string name="settings_download_choose_folder">Vybrat složku</string>
+    <string name="settings_download_folder_failed">Složku se nepodařilo otevřít. Vyberte složku, do které můžete ukládat soubory.</string>
+    <string name="settings_download_folder_unavailable">Tato složka není dostupná. Soubory se uloží do složky Stažené soubory.</string>
+</resources>

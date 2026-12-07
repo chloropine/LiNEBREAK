@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Útlit</string>
+    <string name="settings_appearance_mode_header">Hamur</string>
+    <string name="settings_appearance_theme">Þema</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Þemu</string>
+    <string name="settings_themes_preview_description">Forskoðun samtalsskrár</string>
+    <string name="settings_themes_preview_user_message">Hjálpaðu mér að bæta setuskjáinn. Sýndu mér hvað þú finnur og útskýrðu breytingarnar.</string>
+    <string name="settings_themes_preview_reply">Ég fann vandann í uppsetningunni í %1$s. Samtalsskráin og innslátturinn deila tiltækri hæð, svo lyklaborðið er góð leið til að reyna á uppsetninguna.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Tungumál</string>
+    <string name="settings_language_system_default">Sjálfgefið í kerfi</string>
+    <string name="settings_language_search_placeholder">Leita að tungumálum</string>
+    <string name="settings_language_suggested_header">Tillögur</string>
+    <string name="settings_language_all_header">Öll tungumál</string>
+    <string name="settings_language_no_matches">Engin samsvarandi tungumál</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Fyrirmyndir</string>
+    <string name="settings_models_mode_hide">Fela</string>
+    <string name="settings_models_mode_only_show">Sýna aðeins</string>
+    <string name="settings_models_mode_hide_footer">Slökktu á fyrirmyndum sem þú notar ekki.</string>
+    <string name="settings_models_mode_only_show_footer">Kveiktu aðeins á fyrirmyndum sem þú notar.</string>
+    <string name="settings_models_providers_header">Veitendur</string>
+    <string name="settings_models_stale_header">Ekki lengur í boði</string>
+    <string name="settings_models_forget_unavailable">Gleyma ótiltækum fyrirmyndum</string>
+    <string name="settings_models_show_every_model">Sýna allar fyrirmyndir</string>
+    <string name="settings_models_load_failed_title">Ekki tókst að hlaða fyrirmyndum</string>
+    <string name="settings_models_summary_hidden">Faldar</string>
+    <string name="settings_models_summary_all">Allar</string>
+    <string name="settings_models_summary_count">%1$d af %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Leitaðu að gerðum</string>
+    <string name="settings_models_show_provider">Sýna %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Tilkynningar</string>
+    <string name="settings_notifications_notify_about">Tilkynna um</string>
+    <string name="settings_notifications_level_all">Allt</string>
+    <string name="settings_notifications_level_attention">Aðeins þegar mín er þörf</string>
+    <string name="settings_notifications_off_footer">Fáðu tilkynningu þegar setu lýkur, hún spyr spurningar eða þarf heimild.</string>
+    <string name="settings_notifications_blocked_footer">Slökkt er á tilkynningum fyrir LiNEBREAK í stillingum Android.</string>
+    <string name="settings_notifications_unsupported_footer">Þessi netþjónn styður ekki tilkynningar. Uppfærðu LiNEBREAK á tölvunni þinni.</string>
+    <string name="settings_notifications_open_android_settings">Opna Android-stillingar</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Fundir</string>
+    <string name="settings_sessions_composer_header">Innsláttur</string>
+    <string name="settings_sessions_return_key_sends">Enter-takki sendir</string>
+    <string name="settings_sessions_dictation">Raddinnsláttur</string>
+    <string name="settings_sessions_transcript_header">Samtalsskrá</string>
+    <string name="settings_sessions_verbosity">Ítarleiki</string>
+    <string name="settings_sessions_verbosity_low">Lítill</string>
+    <string name="settings_sessions_verbosity_medium">Miðlungs</string>
+    <string name="settings_sessions_verbosity_high">Mikill</string>
+    <string name="settings_sessions_verbosity_low_summary">Verkfæraköll dragast saman í eina línu.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hvert verkfærakall fær sína eigin línu.</string>
+    <string name="settings_sessions_verbosity_high_summary">Skeljarskipanir, breytingar og hugleiðingar sýna einnig nánari upplýsingar.</string>
+    <string name="settings_sessions_show_thinking">Sýna hugsun</string>
+    <string name="settings_sessions_new_sessions_header">Nýjar setur</string>
+    <string name="settings_sessions_server_default">Sjálfgefið á netþjóni</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Kveikt</string>
+    <string name="settings_value_off">Slökkt</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Hljóðstyrkur</string>
+    <string name="settings_sound_effects_volume_description">Hljóðstyrkur hljóðbrellna</string>
+    <string name="settings_sound_effects_send_sound">Sendingarhljóð</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Hvað er nýtt</string>
+    <string name="settings_developer_title">Þróun</string>
+    <string name="settings_app_version">Útgáfa %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Útgáfa %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Sýna netþjóninn</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Tengt</string>
+    <string name="settings_connection_status_slow">Hæg</string>
+    <string name="settings_connection_status_unstable">Óstöðug</string>
+    <string name="settings_connection_status_reconnecting">Tengist aftur</string>
+    <string name="settings_connection_status_offline">Ótengdur</string>
+    <string name="settings_connection_status_sign_in_failed">Innskráning mistókst</string>
+    <string name="settings_connection_status_switching">Skiptir yfir</string>
+    <string name="settings_connection_status_switching_to">Skiptir yfir í %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d millisekúnda</item>
+        <item quantity="other">%1$s, %2$d millisekúndur</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Netþjónn</string>
+    <string name="settings_server_address">Heimilisfang</string>
+    <string name="settings_server_connection">Tenging</string>
+    <string name="settings_server_version">Útgáfa</string>
+    <string name="settings_server_edit_server">Breyta miðlara…</string>
+    <string name="settings_server_rename_server_ellipsis">Endurnefna netþjón…</string>
+    <string name="settings_server_rename_title">Endurnefna netþjón</string>
+    <string name="settings_server_rename_message">Aðeins þetta %1$s notar nafnið. Hafðu reitinn auðan til að nota „%2$s“.</string>
+    <string name="settings_server_status">Staða</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Netþjónar</string>
+    <string name="settings_servers_edit_server">Breyta %1$s…</string>
+    <string name="settings_servers_rename_message">Aðeins þetta %1$s notar nafnið. Hafðu reitinn auðan til að nota nafn tölvunnar.</string>
+    <string name="settings_servers_remove_title">Fjarlægja %1$s?</string>
+    <string name="settings_servers_remove_message">Þetta eyðir vistuðu heimilisfangi og lykilorði á þessu %1$s. Setur á netþjóninum verða óbreyttar.</string>
+    <string name="settings_servers_remove_server">Fjarlægja netþjón</string>
+    <string name="settings_servers_current_server_state">Núverandi netþjónn, %1$s</string>
+    <string name="settings_servers_switch_label">Skipta yfir á þennan netþjón</string>
+    <string name="settings_servers_options_description">Valkostir fyrir %1$s</string>
+    <string name="settings_servers_rename_menu">Endurnefna…</string>
+    <string name="settings_servers_edit_menu">Breyta…</string>
+    <string name="settings_servers_remove_menu">Fjarlægja…</string>
+    <string name="settings_servers_add_server">Bæta við netþjóni</string>
+    <string name="settings_servers_scan_pairing_code">Skanna pörunarkóða</string>
+    <string name="settings_servers_enter_address">Slá inn heimilisfang</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Líma</string>
+    <string name="settings_pairing_no_camera_title">Engin myndavél tiltæk</string>
+    <string name="settings_pairing_no_camera_message">Afritaðu tengilinn sem `linebreak pair` birtir á tölvunni þinni og límdu hann hér.</string>
+    <string name="settings_pairing_camera_off_title">Aðgangur að myndavél óvirkur</string>
+    <string name="settings_pairing_camera_off_message">Leyfðu aðgang að myndavél í stillingum til að skanna QR kóðann eða límdu tengilinn sem `linebreak pair` birtir.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Ekkert til að líma</string>
+    <string name="settings_pairing_nothing_to_paste_message">Enginn pörunartengill er á klemmuspjaldinu. Afritaðu tengilinn sem linebreak pair birtir og reyndu aftur.</string>
+    <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
+    <string name="settings_pairing_paste_link">Líma pörunartengil</string>
+    <string name="settings_pairing_computer_hint">Keyrðu %1$s í skel á gáttinni þinni.</string>
+    <string name="settings_server_details_title">Upplýsingar um netþjón</string>
+    <string name="settings_server_details_no_harnesses">Engir kóðunarfulltrúar fundust</string>
+    <string name="settings_server_details_harness_ready">Tilbúið</string>
+    <string name="settings_server_details_harness_auth_required">Innskráning áskilin</string>
+    <string name="settings_server_details_harness_unavailable">Ekki tiltækt</string>
+    <string name="settings_server_details_load_error">Ekki tókst að hlaða upplýsingum um kóðunarfulltrúa</string>
+    <string name="settings_server_details_mcp">MCP-netþjónar</string>
+    <string name="settings_server_details_mcp_count">%1$d af %2$d tengdir</string>
+    <string name="settings_server_details_accounts">Reikningar og samþættingar</string>
+    <string name="settings_server_details_skills">Færni</string>
+    <string name="settings_server_details_account_counts">Reikningar: %1$d · Samþættingar: %2$d</string>
+    <string name="settings_server_details_load_server_error">Ekki tókst að hlaða upplýsingum um netþjón</string>
+    <string name="settings_server_details_paste_code">Líma kóðann</string>
+    <string name="settings_server_details_code">Kóði</string>
+    <string name="settings_server_details_sign_in">Skrá inn</string>
+    <string name="settings_server_details_no_mcp">Engir MCP-netþjónar</string>
+    <string name="settings_server_details_accounts_only">Reikningar</string>
+    <string name="settings_server_details_no_accounts">Engir reikningar</string>
+    <string name="settings_server_details_server_removed">Netþjónn fjarlægður</string>
+    <string name="settings_server_details_mcp_sign_in_help">Skráðu þig inn til að nota þessi verkfæri. Þetta opnar %1$s í vafranum þínum.</string>
+    <string name="settings_server_details_config_name">Heiti uppsetningar</string>
+    <string name="settings_server_details_connecting">Tengist…</string>
+    <string name="settings_server_details_disconnect">Aftengjast</string>
+    <string name="settings_server_details_connect">Tengja</string>
+    <string name="settings_server_details_connection_failed">Ekki tókst að tengjast</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Þarf innskráningu</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">Þú þarft að skrá þig inn í %1$s</string>
+    <string name="settings_server_details_connection_failed_named">Ekki tókst að tengjast %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Ekki tókst að skrá inn í %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Ekki tókst að breyta %1$s</string>
+    <string name="settings_server_details_api_key">API lykill</string>
+    <string name="settings_server_details_external">Utanaðkomandi</string>
+    <string name="settings_server_details_environment">Umhverfi</string>
+    <string name="settings_server_details_key_from_environment">Lykill úr %1$s</string>
+    <string name="settings_server_details_search_skills">Leita að færni</string>
+    <string name="settings_server_details_no_skills">Engin færni</string>
+    <string name="settings_server_details_no_results">Engar niðurstöður</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d færni</item>
+        <item quantity="other">%1$d færni</item>
+    </plurals>
+    <string name="settings_general_title">Almennt</string>
+    <string name="settings_download_location">Staðsetning niðurhals</string>
+    <string name="settings_download_default">Niðurhalsmappa kerfisins</string>
+    <string name="settings_download_reset">Nota niðurhalsmöppu kerfisins</string>
+    <string name="settings_download_choose_folder">Velja möppu</string>
+    <string name="settings_download_folder_failed">Ekki tókst að opna möppuna. Veldu möppu þar sem þú getur vistað skrár.</string>
+    <string name="settings_download_folder_unavailable">Þessi mappa er ekki tiltæk. Skrár verða vistaðar í Niðurhal.</string>
+</resources>

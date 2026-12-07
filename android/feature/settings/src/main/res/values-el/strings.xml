@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Εμφάνιση</string>
+    <string name="settings_appearance_mode_header">Λειτουργία</string>
+    <string name="settings_appearance_theme">Θέμα</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Θέματα</string>
+    <string name="settings_themes_preview_description">Προεπισκόπηση καταγραφής συνομιλίας</string>
+    <string name="settings_themes_preview_user_message">Βοήθησέ με να βελτιώσω την οθόνη της συνεδρίας. Δείξε μου τι βρίσκεις και εξήγησε τις αλλαγές.</string>
+    <string name="settings_themes_preview_reply">Βρήκα το πρόβλημα διάταξης στο %1$s. Η καταγραφή συνομιλίας και η σύνταξη μοιράζονται το διαθέσιμο ύψος, οπότε το πληκτρολόγιο είναι μια καλή δοκιμή αντοχής.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Γλώσσα</string>
+    <string name="settings_language_system_default">Προεπιλογή συστήματος</string>
+    <string name="settings_language_search_placeholder">Αναζήτηση γλωσσών</string>
+    <string name="settings_language_suggested_header">Προτεινόμενο</string>
+    <string name="settings_language_all_header">Όλες οι γλώσσες</string>
+    <string name="settings_language_no_matches">Δεν βρέθηκαν αντίστοιχες γλώσσες</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Μοντέλα</string>
+    <string name="settings_models_mode_hide">Απόκρυψη</string>
+    <string name="settings_models_mode_only_show">Εμφάνιση μόνο</string>
+    <string name="settings_models_mode_hide_footer">Απενεργοποιήστε τα μοντέλα που δεν χρησιμοποιείτε.</string>
+    <string name="settings_models_mode_only_show_footer">Ενεργοποιήστε μόνο τα μοντέλα που χρησιμοποιείτε.</string>
+    <string name="settings_models_providers_header">Παρόχοι</string>
+    <string name="settings_models_stale_header">Δεν διατίθενται πλέον</string>
+    <string name="settings_models_forget_unavailable">Διαγραφή μη διαθέσιμων μοντέλων</string>
+    <string name="settings_models_show_every_model">Εμφάνιση όλων των μοντέλων</string>
+    <string name="settings_models_load_failed_title">Αδυναμία φόρτωσης μοντέλων</string>
+    <string name="settings_models_summary_hidden">Κρυφά</string>
+    <string name="settings_models_summary_all">Όλα</string>
+    <string name="settings_models_summary_count">%1$d από %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Αναζήτηση μοντέλων</string>
+    <string name="settings_models_show_provider">Εμφάνιση %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Ειδοποιήσεις</string>
+    <string name="settings_notifications_notify_about">Ειδοποίηση για</string>
+    <string name="settings_notifications_level_all">Τα πάντα</string>
+    <string name="settings_notifications_level_attention">Μόνο όταν με χρειάζεται</string>
+    <string name="settings_notifications_off_footer">Λάβετε ειδοποίηση όταν μια συνεδρία ολοκληρωθεί, κάνει μια ερώτηση ή χρειαστεί άδεια.</string>
+    <string name="settings_notifications_blocked_footer">Οι ειδοποιήσεις για το LiNEBREAK είναι απενεργοποιημένες στις ρυθμίσεις του Android.</string>
+    <string name="settings_notifications_unsupported_footer">Αυτός ο διακομιστής δεν υποστηρίζει ειδοποιήσεις. Ενημερώστε το LiNEBREAK στον υπολογιστή σας.</string>
+    <string name="settings_notifications_open_android_settings">Άνοιγμα ρυθμίσεων Android</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Συνεδρίες</string>
+    <string name="settings_sessions_composer_header">Σύνταξη</string>
+    <string name="settings_sessions_return_key_sends">Αποστολή με Enter</string>
+    <string name="settings_sessions_dictation">Υπαγόρευση</string>
+    <string name="settings_sessions_transcript_header">Καταγραφή συνομιλίας</string>
+    <string name="settings_sessions_verbosity">Επίπεδο λεπτομέρειας</string>
+    <string name="settings_sessions_verbosity_low">Χαμηλό</string>
+    <string name="settings_sessions_verbosity_medium">Μεσαίο</string>
+    <string name="settings_sessions_verbosity_high">Υψηλό</string>
+    <string name="settings_sessions_verbosity_low_summary">Οι κλήσεις εργαλείων συμπτύσσονται σε μία γραμμή.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Κάθε κλήση εργαλείου έχει τη δική της γραμμή.</string>
+    <string name="settings_sessions_verbosity_high_summary">Εμφανίζονται επίσης λεπτομέρειες για εντολές κελύφους, επεξεργασίες και σκέψεις.</string>
+    <string name="settings_sessions_show_thinking">Εμφάνιση σκέψης</string>
+    <string name="settings_sessions_new_sessions_header">Νέες συνεδρίες</string>
+    <string name="settings_sessions_server_default">Προεπιλογή διακομιστή</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Ενεργό</string>
+    <string name="settings_value_off">Ανενεργό</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Ένταση</string>
+    <string name="settings_sound_effects_volume_description">Ένταση ηχητικών εφέ</string>
+    <string name="settings_sound_effects_send_sound">Ήχος αποστολής</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Τι νέο υπάρχει</string>
+    <string name="settings_developer_title">Προγραμματιστής</string>
+    <string name="settings_app_version">Έκδοση %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Έκδοση %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Εμφάνιση διακομιστή</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Σε σύνδεση</string>
+    <string name="settings_connection_status_slow">Αργή</string>
+    <string name="settings_connection_status_unstable">Ασταθής</string>
+    <string name="settings_connection_status_reconnecting">Επανασύνδεση</string>
+    <string name="settings_connection_status_offline">Εκτός σύνδεσης</string>
+    <string name="settings_connection_status_sign_in_failed">Η είσοδος απέτυχε</string>
+    <string name="settings_connection_status_switching">Αλλαγή</string>
+    <string name="settings_connection_status_switching_to">Αλλαγή σε %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d χιλιοστό του δευτερολέπτου</item>
+        <item quantity="other">%1$s, %2$d χιλιοστά του δευτερολέπτου</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Διακομιστής</string>
+    <string name="settings_server_address">Διεύθυνση</string>
+    <string name="settings_server_connection">Σύνδεση</string>
+    <string name="settings_server_version">Έκδοση</string>
+    <string name="settings_server_edit_server">Επεξεργασία διακομιστή…</string>
+    <string name="settings_server_rename_server_ellipsis">Μετονομασία διακομιστή…</string>
+    <string name="settings_server_rename_title">Μετονομασία διακομιστή</string>
+    <string name="settings_server_rename_message">Το όνομα χρησιμοποιείται μόνο σε αυτό το %1$s. Αφήστε το κενό για «%2$s».</string>
+    <string name="settings_server_status">Κατάσταση</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Διακομιστές</string>
+    <string name="settings_servers_edit_server">Επεξεργασία %1$s…</string>
+    <string name="settings_servers_rename_message">Το όνομα χρησιμοποιείται μόνο σε αυτό το %1$s. Αφήστε το κενό για το όνομα του υπολογιστή.</string>
+    <string name="settings_servers_remove_title">Αφαίρεση %1$s;</string>
+    <string name="settings_servers_remove_message">Η διεύθυνση και ο κωδικός πρόσβασης διαγράφονται από αυτό το %1$s. Οι συνεδρίες στον διακομιστή δεν επηρεάζονται.</string>
+    <string name="settings_servers_remove_server">Αφαίρεση διακομιστή</string>
+    <string name="settings_servers_current_server_state">Τρέχων διακομιστής, %1$s</string>
+    <string name="settings_servers_switch_label">Αλλαγή σε αυτόν τον διακομιστή</string>
+    <string name="settings_servers_options_description">Επιλογές %1$s</string>
+    <string name="settings_servers_rename_menu">Μετονομασία…</string>
+    <string name="settings_servers_edit_menu">Επεξεργασία…</string>
+    <string name="settings_servers_remove_menu">Αφαίρεση…</string>
+    <string name="settings_servers_add_server">Προσθήκη διακομιστή</string>
+    <string name="settings_servers_scan_pairing_code">Σάρωση κωδικού ζευγοποίησης</string>
+    <string name="settings_servers_enter_address">Εισαγωγή διεύθυνσης</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Επικόλληση</string>
+    <string name="settings_pairing_no_camera_title">Δεν υπάρχει διαθέσιμη κάμερα</string>
+    <string name="settings_pairing_no_camera_message">Αντιγράψτε τον σύνδεσμο που εμφανίζει η εντολή `linebreak pair` στον υπολογιστή σας και επικολλήστε τον εδώ.</string>
+    <string name="settings_pairing_camera_off_title">Η πρόσβαση στην κάμερα είναι ανενεργή</string>
+    <string name="settings_pairing_camera_off_message">Επιτρέψτε την πρόσβαση στην κάμερα από τις Ρυθμίσεις για σάρωση του κωδικού QR ή επικολλήστε τον σύνδεσμο που εμφανίζει η εντολή `linebreak pair`.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Δεν υπάρχει κάτι για επικόλληση</string>
+    <string name="settings_pairing_nothing_to_paste_message">Το πρόχειρο δεν περιέχει σύνδεσμο ζευγοποίησης. Αντιγράψτε τον σύνδεσμο που εμφανίζει η εντολή linebreak pair και δοκιμάστε ξανά.</string>
+    <string name="settings_pairing_point_camera">Στρέψτε την κάμερα στον κωδικό QR</string>
+    <string name="settings_pairing_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
+    <string name="settings_pairing_computer_hint">Εκτελέστε την εντολή %1$s σε ένα τερματικό στην πύλη σας.</string>
+    <string name="settings_server_details_title">Λεπτομέρειες διακομιστή</string>
+    <string name="settings_server_details_no_harnesses">Δεν βρέθηκαν πράκτορες κώδικα</string>
+    <string name="settings_server_details_harness_ready">Έτοιμο</string>
+    <string name="settings_server_details_harness_auth_required">Απαιτείται σύνδεση</string>
+    <string name="settings_server_details_harness_unavailable">Μη διαθέσιμο</string>
+    <string name="settings_server_details_load_error">Αδυναμία φόρτωσης λεπτομερειών πράκτορα κώδικα</string>
+    <string name="settings_server_details_mcp">Διακομιστές MCP</string>
+    <string name="settings_server_details_mcp_count">%1$d από %2$d συνδεδεμένοι</string>
+    <string name="settings_server_details_accounts">Λογαριασμοί και ενσωματώσεις</string>
+    <string name="settings_server_details_skills">Δεξιότητες</string>
+    <string name="settings_server_details_account_counts">Λογαριασμοί: %1$d · Ενσωματώσεις: %2$d</string>
+    <string name="settings_server_details_load_server_error">Αδυναμία φόρτωσης λεπτομερειών διακομιστή</string>
+    <string name="settings_server_details_paste_code">Επικόλληση του κωδικού</string>
+    <string name="settings_server_details_code">Κωδικός</string>
+    <string name="settings_server_details_sign_in">Σύνδεση</string>
+    <string name="settings_server_details_no_mcp">Δεν υπάρχουν διακομιστές MCP</string>
+    <string name="settings_server_details_accounts_only">Λογαριασμοί</string>
+    <string name="settings_server_details_no_accounts">Δεν υπάρχουν λογαριασμοί</string>
+    <string name="settings_server_details_server_removed">Ο διακομιστής καταργήθηκε</string>
+    <string name="settings_server_details_mcp_sign_in_help">Συνδεθείτε για να χρησιμοποιήσετε αυτά τα εργαλεία. Αυτό ανοίγει το %1$s στο πρόγραμμα περιήγησής σας.</string>
+    <string name="settings_server_details_config_name">Όνομα ρύθμισης</string>
+    <string name="settings_server_details_connecting">Σύνδεση…</string>
+    <string name="settings_server_details_disconnect">Αποσύνδεση</string>
+    <string name="settings_server_details_connect">Σύνδεση</string>
+    <string name="settings_server_details_connection_failed">Αδυναμία σύνδεσης</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Χρειάζεται σύνδεση</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">Χρειάζεται να συνδεθείτε στο %1$s</string>
+    <string name="settings_server_details_connection_failed_named">Αδυναμία σύνδεσης με το %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Αδυναμία σύνδεσης στο %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Αδυναμία αλλαγής του %1$s</string>
+    <string name="settings_server_details_api_key">API κλειδί</string>
+    <string name="settings_server_details_external">Εξωτερικό</string>
+    <string name="settings_server_details_environment">Περιβάλλον</string>
+    <string name="settings_server_details_key_from_environment">Κλειδί από %1$s</string>
+    <string name="settings_server_details_search_skills">Αναζήτηση δεξιοτήτων</string>
+    <string name="settings_server_details_no_skills">Δεν υπάρχουν δεξιότητες</string>
+    <string name="settings_server_details_no_results">Δεν υπάρχουν αποτελέσματα</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d δεξιότητα</item>
+        <item quantity="other">%1$d δεξιότητες</item>
+    </plurals>
+    <string name="settings_general_title">Γενικά</string>
+    <string name="settings_download_location">Τοποθεσία λήψεων</string>
+    <string name="settings_download_default">Φάκελος λήψεων συστήματος</string>
+    <string name="settings_download_reset">Χρήση φακέλου λήψεων συστήματος</string>
+    <string name="settings_download_choose_folder">Επιλογή φακέλου</string>
+    <string name="settings_download_folder_failed">Δεν ήταν δυνατό το άνοιγμα του φακέλου. Επιλέξτε έναν φάκελο όπου μπορείτε να αποθηκεύετε αρχεία.</string>
+    <string name="settings_download_folder_unavailable">Ο φάκελος δεν είναι διαθέσιμος. Τα αρχεία θα αποθηκεύονται στις Λήψεις.</string>
+</resources>

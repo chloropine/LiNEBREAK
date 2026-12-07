@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">모양</string>
+    <string name="settings_appearance_mode_header">모드</string>
+    <string name="settings_appearance_theme">테마</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">테마</string>
+    <string name="settings_themes_preview_description">대화 기록 미리보기</string>
+    <string name="settings_themes_preview_user_message">세션 화면을 개선해 줘. 발견한 문제와 변경 사항을 설명해 줘.</string>
+    <string name="settings_themes_preview_reply">%1$s에서 레이아웃 문제를 찾았어요. 대화 기록과 입력창이 화면 높이를 나눠 쓰므로, 키보드를 띄워 보면 문제를 확인하기 좋아요.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_system_default">시스템 기본값</string>
+    <string name="settings_language_search_placeholder">언어 검색</string>
+    <string name="settings_language_suggested_header">추천</string>
+    <string name="settings_language_all_header">모든 언어</string>
+    <string name="settings_language_no_matches">일치하는 언어 없음</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">모델</string>
+    <string name="settings_models_mode_hide">숨기기</string>
+    <string name="settings_models_mode_only_show">선택 항목만 표시</string>
+    <string name="settings_models_mode_hide_footer">쓰지 않는 모델을 꺼 주세요.</string>
+    <string name="settings_models_mode_only_show_footer">쓰는 모델만 켜 주세요.</string>
+    <string name="settings_models_providers_header">공급자</string>
+    <string name="settings_models_stale_header">제공 중단</string>
+    <string name="settings_models_forget_unavailable">사용 불가 모델 목록 지우기</string>
+    <string name="settings_models_show_every_model">모든 모델 표시</string>
+    <string name="settings_models_load_failed_title">모델을 불러올 수 없어요</string>
+    <string name="settings_models_summary_hidden">숨김</string>
+    <string name="settings_models_summary_all">전체</string>
+    <string name="settings_models_summary_count">%2$d개 중 %1$d개</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">모델 검색</string>
+    <string name="settings_models_show_provider">%1$s 표시</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">알림</string>
+    <string name="settings_notifications_notify_about">알림 항목</string>
+    <string name="settings_notifications_level_all">모든 것</string>
+    <string name="settings_notifications_level_attention">확인이 필요할 때만</string>
+    <string name="settings_notifications_off_footer">세션이 완료되거나, 질문이 있거나, 권한이 필요할 때 알림을 받아요.</string>
+    <string name="settings_notifications_blocked_footer">Android 설정에서 LiNEBREAK 알림이 꺼져 있어요.</string>
+    <string name="settings_notifications_unsupported_footer">이 서버는 알림을 지원하지 않아요. 컴퓨터에서 LiNEBREAK를 업데이트해 주세요.</string>
+    <string name="settings_notifications_open_android_settings">Android 설정 열기</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">세션</string>
+    <string name="settings_sessions_composer_header">입력창</string>
+    <string name="settings_sessions_return_key_sends">엔터 키로 보내기</string>
+    <string name="settings_sessions_dictation">음성 입력</string>
+    <string name="settings_sessions_transcript_header">대화 기록</string>
+    <string name="settings_sessions_verbosity">상세 수준</string>
+    <string name="settings_sessions_verbosity_low">낮음</string>
+    <string name="settings_sessions_verbosity_medium">보통</string>
+    <string name="settings_sessions_verbosity_high">높음</string>
+    <string name="settings_sessions_verbosity_low_summary">도구 호출이 한 줄로 접혀요.</string>
+    <string name="settings_sessions_verbosity_medium_summary">각 도구 호출이 한 줄씩 표시돼요.</string>
+    <string name="settings_sessions_verbosity_high_summary">셸 명령어, 편집, 생각의 세부 정보도 표시돼요.</string>
+    <string name="settings_sessions_show_thinking">생각 과정 표시</string>
+    <string name="settings_sessions_new_sessions_header">새 세션</string>
+    <string name="settings_sessions_server_default">서버 기본값</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">켜기</string>
+    <string name="settings_value_off">끄기</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">음량</string>
+    <string name="settings_sound_effects_volume_description">효과음 음량</string>
+    <string name="settings_sound_effects_send_sound">전송 소리</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">새로운 소식</string>
+    <string name="settings_developer_title">개발자</string>
+    <string name="settings_app_version">버전 %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">버전 %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">서버 보기</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">연결됨</string>
+    <string name="settings_connection_status_slow">느림</string>
+    <string name="settings_connection_status_unstable">불안정</string>
+    <string name="settings_connection_status_reconnecting">다시 연결 중</string>
+    <string name="settings_connection_status_offline">오프라인</string>
+    <string name="settings_connection_status_sign_in_failed">로그인 실패</string>
+    <string name="settings_connection_status_switching">전환 중</string>
+    <string name="settings_connection_status_switching_to">%1$s 서버로 전환 중</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="other">%1$s, %2$d밀리초</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">서버</string>
+    <string name="settings_server_address">주소</string>
+    <string name="settings_server_connection">연결</string>
+    <string name="settings_server_version">버전</string>
+    <string name="settings_server_edit_server">서버 편집…</string>
+    <string name="settings_server_rename_server_ellipsis">서버 이름 바꾸기…</string>
+    <string name="settings_server_rename_title">서버 이름 바꾸기</string>
+    <string name="settings_server_rename_message">이 이름은 이 %1$s에서만 사용해요. 비워 두면 “%2$s” 이름을 사용해요.</string>
+    <string name="settings_server_status">상태</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">서버</string>
+    <string name="settings_servers_edit_server">%1$s 편집…</string>
+    <string name="settings_servers_rename_message">이 이름은 이 %1$s에서만 사용해요. 비워 두면 컴퓨터의 이름을 사용해요.</string>
+    <string name="settings_servers_remove_title">%1$s 서버를 제거할까요?</string>
+    <string name="settings_servers_remove_message">이 %1$s에 저장된 주소와 비밀번호를 삭제해요. 서버의 세션에는 영향이 없어요.</string>
+    <string name="settings_servers_remove_server">서버 제거</string>
+    <string name="settings_servers_current_server_state">현재 서버, %1$s</string>
+    <string name="settings_servers_switch_label">이 서버로 전환</string>
+    <string name="settings_servers_options_description">%1$s 옵션</string>
+    <string name="settings_servers_rename_menu">이름 바꾸기…</string>
+    <string name="settings_servers_edit_menu">편집…</string>
+    <string name="settings_servers_remove_menu">제거…</string>
+    <string name="settings_servers_add_server">서버 추가</string>
+    <string name="settings_servers_scan_pairing_code">페어링 코드 스캔</string>
+    <string name="settings_servers_enter_address">주소 입력</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">붙여넣기</string>
+    <string name="settings_pairing_no_camera_title">사용 가능한 카메라 없음</string>
+    <string name="settings_pairing_no_camera_message">컴퓨터에서 `linebreak pair`가 출력한 링크를 복사해 여기에 붙여넣으세요.</string>
+    <string name="settings_pairing_camera_off_title">카메라 접근 꺼짐</string>
+    <string name="settings_pairing_camera_off_message">설정에서 카메라 접근을 허용해 QR 코드를 스캔하거나, `linebreak pair`가 출력한 링크를 붙여넣으세요.</string>
+    <string name="settings_pairing_nothing_to_paste_title">붙여넣을 내용 없음</string>
+    <string name="settings_pairing_nothing_to_paste_message">클립보드에 페어링 링크가 없어요. linebreak pair가 출력한 링크를 복사한 뒤 다시 시도하세요.</string>
+    <string name="settings_pairing_point_camera">카메라로 QR 코드를 비추세요</string>
+    <string name="settings_pairing_paste_link">페어링 링크 붙여넣기</string>
+    <string name="settings_pairing_computer_hint">게이트웨이의 터미널에서 %1$s 명령어를 실행하세요.</string>
+    <string name="settings_server_details_title">서버 상세 정보</string>
+    <string name="settings_server_details_no_harnesses">코딩 에이전트를 찾을 수 없어요</string>
+    <string name="settings_server_details_harness_ready">준비됨</string>
+    <string name="settings_server_details_harness_auth_required">로그인 필요</string>
+    <string name="settings_server_details_harness_unavailable">사용 불가</string>
+    <string name="settings_server_details_load_error">코딩 에이전트 상세 정보를 불러올 수 없어요</string>
+    <string name="settings_server_details_mcp">MCP 서버</string>
+    <string name="settings_server_details_mcp_count">%2$d개 중 %1$d개 연결됨</string>
+    <string name="settings_server_details_accounts">계정 및 연동</string>
+    <string name="settings_server_details_skills">스킬</string>
+    <string name="settings_server_details_account_counts">계정: %1$d · 연동: %2$d</string>
+    <string name="settings_server_details_load_server_error">서버 상세 정보를 불러올 수 없어요</string>
+    <string name="settings_server_details_paste_code">코드 붙여넣기</string>
+    <string name="settings_server_details_code">코드</string>
+    <string name="settings_server_details_sign_in">로그인</string>
+    <string name="settings_server_details_no_mcp">MCP 서버 없음</string>
+    <string name="settings_server_details_accounts_only">계정</string>
+    <string name="settings_server_details_no_accounts">계정 없음</string>
+    <string name="settings_server_details_server_removed">서버 제거됨</string>
+    <string name="settings_server_details_mcp_sign_in_help">이 도구를 사용하려면 로그인하세요. 브라우저에서 %1$s 페이지가 열려요.</string>
+    <string name="settings_server_details_config_name">설정 이름</string>
+    <string name="settings_server_details_connecting">연결 중…</string>
+    <string name="settings_server_details_disconnect">연결 해제</string>
+    <string name="settings_server_details_connect">연결</string>
+    <string name="settings_server_details_connection_failed">연결할 수 없어요</string>
+    <string name="settings_server_details_mcp_needs_sign_in">로그인 필요</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s에 로그인이 필요해요</string>
+    <string name="settings_server_details_connection_failed_named">%1$s에 연결할 수 없어요</string>
+    <string name="settings_server_details_sign_in_failed">%1$s에 로그인할 수 없어요</string>
+    <string name="settings_server_details_mcp_change_failed">%1$s 설정을 변경할 수 없어요</string>
+    <string name="settings_server_details_api_key">API 키</string>
+    <string name="settings_server_details_external">외부</string>
+    <string name="settings_server_details_environment">환경</string>
+    <string name="settings_server_details_key_from_environment">%1$s에서 가져온 키</string>
+    <string name="settings_server_details_search_skills">스킬 검색</string>
+    <string name="settings_server_details_no_skills">스킬 없음</string>
+    <string name="settings_server_details_no_results">결과 없음</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="other">스킬 %1$d개</item>
+    </plurals>
+    <string name="settings_general_title">일반</string>
+    <string name="settings_download_location">다운로드 위치</string>
+    <string name="settings_download_default">시스템 다운로드 폴더</string>
+    <string name="settings_download_reset">시스템 다운로드 폴더 사용</string>
+    <string name="settings_download_choose_folder">폴더 선택</string>
+    <string name="settings_download_folder_failed">폴더를 열 수 없습니다. 파일을 저장할 수 있는 폴더를 선택하세요.</string>
+    <string name="settings_download_folder_unavailable">이 폴더를 사용할 수 없습니다. 파일은 다운로드 폴더에 저장됩니다.</string>
+</resources>

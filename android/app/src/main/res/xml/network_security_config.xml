@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain HTTP is allowed here because this config can't name address ranges: Gateway servers on
+     a LAN or tailnet may use plain HTTP. cc.linebreak.server.TransportSecurity restricts
+     plain HTTP to local addresses and private network hosts. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

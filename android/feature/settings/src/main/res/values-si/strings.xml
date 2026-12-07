@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">පෙනුම</string>
+    <string name="settings_appearance_mode_header">ප්‍රකාරය</string>
+    <string name="settings_appearance_theme">තේමාව</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">තේමා</string>
+    <string name="settings_themes_preview_description">සංවාද පිටපතේ පෙරදසුන</string>
+    <string name="settings_themes_preview_user_message">සැසි තිරය වැඩිදියුණු කරන්න මට උදව් කරන්න. හමු වන දේ පෙන්වා වෙනස්කම් පැහැදිලි කරන්න.</string>
+    <string name="settings_themes_preview_reply">%1$s තුළ පිරිසැලසුමේ ගැටලුව හමු වුණා. සංවාද පිටපත සහ පණිවිඩ සකසනය තිබෙන උස බෙදාගන්නා නිසා, යතුරුපුවරුවෙන් එහි සීමා පරීක්ෂා කළ හැකියි.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">භාෂාව</string>
+    <string name="settings_language_system_default">පද්ධති පෙරනිමිය</string>
+    <string name="settings_language_search_placeholder">භාෂා සොයන්න</string>
+    <string name="settings_language_suggested_header">යෝජනා කර ඇත</string>
+    <string name="settings_language_all_header">සියලු භාෂා</string>
+    <string name="settings_language_no_matches">ගැළපෙන භාෂා නැත</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">ආකෘති</string>
+    <string name="settings_models_mode_hide">සඟවන්න</string>
+    <string name="settings_models_mode_only_show">පමණක් පෙන්වන්න</string>
+    <string name="settings_models_mode_hide_footer">ඔබ භාවිත නොකරන ආකෘති අක්‍රිය කරන්න.</string>
+    <string name="settings_models_mode_only_show_footer">ඔබ භාවිත කරන ආකෘති පමණක් සක්‍රිය කරන්න.</string>
+    <string name="settings_models_providers_header">සපයන්නන්</string>
+    <string name="settings_models_stale_header">තවදුරටත් ලබා නොදෙන</string>
+    <string name="settings_models_forget_unavailable">නොමැති ආකෘති අමතක කරන්න</string>
+    <string name="settings_models_show_every_model">සියලු ආකෘති පෙන්වන්න</string>
+    <string name="settings_models_load_failed_title">ආකෘති පූරණය කිරීමට නොහැකි විය</string>
+    <string name="settings_models_summary_hidden">සැඟවූ</string>
+    <string name="settings_models_summary_all">සියල්ල</string>
+    <string name="settings_models_summary_count">%2$dන් %1$dක්</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">සෙවුම් ආකෘති</string>
+    <string name="settings_models_show_provider">%1$s පෙන්වන්න</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">දැනුම්දීම්</string>
+    <string name="settings_notifications_notify_about">දැනුම් දිය යුතු දේ</string>
+    <string name="settings_notifications_level_all">සියල්ල</string>
+    <string name="settings_notifications_level_attention">මගේ අවධානය අවශ්‍ය විට පමණි</string>
+    <string name="settings_notifications_off_footer">සැසියක් අවසන් වූ විට, ප්‍රශ්නයක් ඇසූ විට හෝ අවසරය අවශ්‍ය වූ විට දැනුම්දීමක් ලබාගන්න.</string>
+    <string name="settings_notifications_blocked_footer">Android සැකසීම් තුළ LiNEBREAK සඳහා දැනුම්දීම් අක්‍රිය කර ඇත.</string>
+    <string name="settings_notifications_unsupported_footer">මෙම සේවාදායකය දැනුම්දීම්වලට සහය නොදක්වයි. ඔබේ පරිගණකයේ LiNEBREAK යාවත්කාලීන කරන්න.</string>
+    <string name="settings_notifications_open_android_settings">Android සැකසුම් විවෘත කරන්න</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">සැසි</string>
+    <string name="settings_sessions_composer_header">පණිවිඩ සකසනය</string>
+    <string name="settings_sessions_return_key_sends">Return යතුරෙන් යවන්න</string>
+    <string name="settings_sessions_dictation">හඬින් ලිවීම</string>
+    <string name="settings_sessions_transcript_header">සංවාද පිටපත</string>
+    <string name="settings_sessions_verbosity">විස්තර මට්ටම</string>
+    <string name="settings_sessions_verbosity_low">අඩු</string>
+    <string name="settings_sessions_verbosity_medium">මධ්‍යම</string>
+    <string name="settings_sessions_verbosity_high">ඉහළ</string>
+    <string name="settings_sessions_verbosity_low_summary">මෙවලම් කැඳවීම් එක් පේළියකට හැකිළේ.</string>
+    <string name="settings_sessions_verbosity_medium_summary">සෑම මෙවලම් කැඳවීමකටම වෙනම පේළියක් ලැබේ.</string>
+    <string name="settings_sessions_verbosity_high_summary">ෂෙල් විධාන, සංස්කරණ සහ සිතුවිලිවල විස්තරද පෙන්වයි.</string>
+    <string name="settings_sessions_show_thinking">සිතීම පෙන්වන්න</string>
+    <string name="settings_sessions_new_sessions_header">නව සැසි</string>
+    <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">සක්‍රියයි</string>
+    <string name="settings_value_off">අක්‍රියයි</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">ශබ්ද මට්ටම</string>
+    <string name="settings_sound_effects_volume_description">ශබ්ද ප්රයෝගවල ශබ්ද මට්ටම</string>
+    <string name="settings_sound_effects_send_sound">යවන විට ශබ්දය</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">අලුත් දේ</string>
+    <string name="settings_developer_title">සංවර්ධක</string>
+    <string name="settings_app_version">අනුවාදය %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">අනුවාදය %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">සේවාදායකය පෙන්වන්න</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">සම්බන්ධයි</string>
+    <string name="settings_connection_status_slow">මන්දගාමීයි</string>
+    <string name="settings_connection_status_unstable">අස්ථාවරයි</string>
+    <string name="settings_connection_status_reconnecting">නැවත සම්බන්ධ වෙමින්</string>
+    <string name="settings_connection_status_offline">නොබැඳි</string>
+    <string name="settings_connection_status_sign_in_failed">පිවිසීම අසාර්ථකයි</string>
+    <string name="settings_connection_status_switching">මාරු වෙමින්</string>
+    <string name="settings_connection_status_switching_to">%1$s වෙත මාරු වෙමින්</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, මිලිතත්පර %2$d</item>
+        <item quantity="other">%1$s, මිලිතත්පර %2$d</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">සේවාදායකය</string>
+    <string name="settings_server_address">ලිපිනය</string>
+    <string name="settings_server_connection">සම්බන්ධතාවය</string>
+    <string name="settings_server_version">අනුවාදය</string>
+    <string name="settings_server_edit_server">සේවාදායකය සංස්කරණය කරන්න…</string>
+    <string name="settings_server_rename_server_ellipsis">සේවාදායකය නැවත නම් කරන්න…</string>
+    <string name="settings_server_rename_title">සේවාදායකය නැවත නම් කරන්න</string>
+    <string name="settings_server_rename_message">මෙම නම භාවිත වන්නේ මෙම %1$s තුළ පමණි. “%2$s” සඳහා හිස්ව තබන්න.</string>
+    <string name="settings_server_status">තත්ත්වය</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">සේවාදායකයන්</string>
+    <string name="settings_servers_edit_server">%1$s සංස්කරණය කරන්න…</string>
+    <string name="settings_servers_rename_message">මෙම නම භාවිත වන්නේ මෙම %1$s තුළ පමණි. පරිගණකයේ නම භාවිත කිරීමට හිස්ව තබන්න.</string>
+    <string name="settings_servers_remove_title">%1$s ඉවත් කරන්නද?</string>
+    <string name="settings_servers_remove_message">මෙම %1$s තුළ සුරැකි ලිපිනය සහ මුරපදය ඉවත් වේ. සේවාදායකයේ සැසිවලට බලපෑමක් නැත.</string>
+    <string name="settings_servers_remove_server">සේවාදායකය ඉවත් කරන්න</string>
+    <string name="settings_servers_current_server_state">වත්මන් සේවාදායකය, %1$s</string>
+    <string name="settings_servers_switch_label">මෙම සේවාදායකයට මාරු වන්න</string>
+    <string name="settings_servers_options_description">%1$s විකල්ප</string>
+    <string name="settings_servers_rename_menu">නැවත නම් කරන්න…</string>
+    <string name="settings_servers_edit_menu">සංස්කරණය කරන්න…</string>
+    <string name="settings_servers_remove_menu">ඉවත් කරන්න…</string>
+    <string name="settings_servers_add_server">සේවාදායකය එක් කරන්න</string>
+    <string name="settings_servers_scan_pairing_code">යුගල කිරීමේ කේතය පරිලෝකනය කරන්න</string>
+    <string name="settings_servers_enter_address">ලිපිනය ඇතුළත් කරන්න</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">අලවන්න</string>
+    <string name="settings_pairing_no_camera_title">කැමරාවක් නොමැත</string>
+    <string name="settings_pairing_no_camera_message">ඔබේ පරිගණකයේ `linebreak pair` පෙන්වන සබැඳිය පිටපත් කර මෙහි අලවන්න.</string>
+    <string name="settings_pairing_camera_off_title">කැමරා ප්‍රවේශය අක්‍රියයි</string>
+    <string name="settings_pairing_camera_off_message">QR කේතය පරිලෝකනය කිරීමට සැකසීම් තුළ කැමරා ප්‍රවේශයට ඉඩ දෙන්න, නැතහොත් `linebreak pair` පෙන්වන සබැඳිය අලවන්න.</string>
+    <string name="settings_pairing_nothing_to_paste_title">ඇලවීමට කිසිවක් නැත</string>
+    <string name="settings_pairing_nothing_to_paste_message">පසුරු පුවරුවේ යුගල කිරීමේ සබැඳියක් නැත. linebreak pair පෙන්වන සබැඳිය පිටපත් කර නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_pairing_point_camera">කැමරාව QR කේතය වෙත යොමු කරන්න</string>
+    <string name="settings_pairing_paste_link">යුගල කිරීමේ සබැඳිය අලවන්න</string>
+    <string name="settings_pairing_computer_hint">ඔබේ ගේට්වේ එකේ පර්යන්තයක %1$s ධාවනය කරන්න.</string>
+    <string name="settings_server_details_title">සේවාදායක විස්තර</string>
+    <string name="settings_server_details_no_harnesses">කේතකරණ නියෝජිතයන් හමු නොවීය</string>
+    <string name="settings_server_details_harness_ready">සූදානම්</string>
+    <string name="settings_server_details_harness_auth_required">පුරනය වීම අවශ්‍යයි</string>
+    <string name="settings_server_details_harness_unavailable">ලබා ගත නොහැක</string>
+    <string name="settings_server_details_load_error">කේතකරණ නියෝජිත විස්තර පූරණය කිරීමට නොහැකි විය</string>
+    <string name="settings_server_details_mcp">MCP සේවාදායක</string>
+    <string name="settings_server_details_mcp_count">%2$dන් %1$dක් සම්බන්ධයි</string>
+    <string name="settings_server_details_accounts">ගිණුම් සහ ඒකාබද්ධ කිරීම්</string>
+    <string name="settings_server_details_skills">කුසලතා</string>
+    <string name="settings_server_details_account_counts">ගිණුම්: %1$d · ඒකාබද්ධ කිරීම්: %2$d</string>
+    <string name="settings_server_details_load_server_error">සේවාදායක විස්තර පූරණය කිරීමට නොහැකි විය</string>
+    <string name="settings_server_details_paste_code">කේතය අලවන්න</string>
+    <string name="settings_server_details_code">කේතය</string>
+    <string name="settings_server_details_sign_in">පුරනය වන්න</string>
+    <string name="settings_server_details_no_mcp">MCP සේවාදායක නැත</string>
+    <string name="settings_server_details_accounts_only">ගිණුම්</string>
+    <string name="settings_server_details_no_accounts">ගිණුම් නැත</string>
+    <string name="settings_server_details_server_removed">සේවාදායකය ඉවත් කරන ලදී</string>
+    <string name="settings_server_details_mcp_sign_in_help">මෙම මෙවලම් භාවිත කිරීමට පුරනය වන්න. මෙය ඔබේ බ්‍රවුසරයේ %1$s විවෘත කරයි.</string>
+    <string name="settings_server_details_config_name">වින්‍යාස නම</string>
+    <string name="settings_server_details_connecting">සම්බන්ධ වෙමින්…</string>
+    <string name="settings_server_details_disconnect">විසන්ධි කරන්න</string>
+    <string name="settings_server_details_connect">සම්බන්ධ කරන්න</string>
+    <string name="settings_server_details_connection_failed">සම්බන්ධ වීමට නොහැකි විය</string>
+    <string name="settings_server_details_mcp_needs_sign_in">පුරනය වීම අවශ්‍යයි</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s සඳහා ඔබ පුරනය වීම අවශ්‍යයි</string>
+    <string name="settings_server_details_connection_failed_named">%1$s වෙත සම්බන්ධ වීමට නොහැකි විය</string>
+    <string name="settings_server_details_sign_in_failed">%1$s වෙත පුරනය වීමට නොහැකි විය</string>
+    <string name="settings_server_details_mcp_change_failed">%1$s වෙනස් කිරීමට නොහැකි විය</string>
+    <string name="settings_server_details_api_key">API යතුර</string>
+    <string name="settings_server_details_external">බාහිර</string>
+    <string name="settings_server_details_environment">පරිසරය</string>
+    <string name="settings_server_details_key_from_environment">%1$s වෙතින් යතුර</string>
+    <string name="settings_server_details_search_skills">කුසලතා සොයන්න</string>
+    <string name="settings_server_details_no_skills">කුසලතා නැත</string>
+    <string name="settings_server_details_no_results">ප්‍රතිඵල නැත</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">කුසලතාව %1$d</item>
+        <item quantity="other">කුසලතා %1$d</item>
+    </plurals>
+    <string name="settings_general_title">සාමාන්‍ය</string>
+    <string name="settings_download_location">බාගැනීම් ස්ථානය</string>
+    <string name="settings_download_default">පද්ධතියේ බාගැනීම් ෆෝල්ඩරය</string>
+    <string name="settings_download_reset">පද්ධතියේ බාගැනීම් ෆෝල්ඩරය භාවිත කරන්න</string>
+    <string name="settings_download_choose_folder">ෆෝල්ඩරයක් තෝරන්න</string>
+    <string name="settings_download_folder_failed">ෆෝල්ඩරය විවෘත කළ නොහැකි විය. ගොනු සුරැකිය හැකි ෆෝල්ඩරයක් තෝරන්න.</string>
+    <string name="settings_download_folder_unavailable">මෙම ෆෝල්ඩරය ලබාගත නොහැක. ගොනු බාගැනීම් ෆෝල්ඩරයේ සුරැකෙනු ඇත.</string>
+</resources>

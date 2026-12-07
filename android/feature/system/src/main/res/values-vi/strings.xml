@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_new_session">Phiên mới</string>
+    <string name="system_open_session">Mở phiên</string>
+
+    <!-- Shared across screens -->
+    <string name="system_selected_description">Đã chọn</string>
+    <string name="system_last_viewed_session">Phiên xem gần nhất</string>
+
+    <!-- Quick actions (launcher shortcuts) -->
+    <string name="system_quick_action_session_fallback">Phiên</string>
+    <!-- Long label: the session's title, then its project. -->
+    <string name="system_quick_action_long_label">%1$s · %2$s</string>
+
+    <!-- Shortcuts and Ask LiNEBREAK -->
+    <string name="system_session_type_name">Phiên</string>
+    <string name="system_project_type_name">Dự án</string>
+    <string name="system_intent_open_session_description">Mở một phiên trong LiNEBREAK.</string>
+    <string name="system_intent_new_session_description">Bắt đầu phiên mới trong LiNEBREAK.</string>
+    <string name="system_delivery_type_name">Cách gửi</string>
+    <string name="system_delivery_steer">Điều hướng</string>
+    <string name="system_delivery_queue">Xếp hàng</string>
+    <string name="system_ask_title">Hỏi LiNEBREAK</string>
+    <string name="system_ask_description">Gửi tin nhắn đến một phiên LiNEBREAK mà không mở ứng dụng.</string>
+    <string name="system_ask_message_title">Tin nhắn</string>
+    <string name="system_ask_message_placeholder">Bạn muốn LiNEBREAK làm gì?</string>
+    <string name="system_ask_session_title">Phiên</string>
+    <string name="system_ask_started_new_session">Đã bắt đầu phiên mới trong %1$s</string>
+    <string name="system_ask_queued_for">Đã xếp hàng cho “%1$s”</string>
+    <string name="system_ask_sent_to">Đã gửi đến “%1$s”</string>
+    <string name="system_ask_your_session">phiên của bạn</string>
+    <string name="system_ask_no_server">Hãy mở LiNEBREAK và kết nối với máy chủ trước.</string>
+    <string name="system_ask_no_project">Hãy mở LiNEBREAK và bắt đầu một phiên trước.</string>
+    <string name="system_ask_empty_message">Không có gì để gửi.</string>
+    <!-- The server's error message follows. -->
+    <string name="system_ask_send_failed">Không thể gửi đến LiNEBREAK. %1$s</string>
+
+    <!-- Live Updates: hands-free recording -->
+    <string name="system_recording_active">Đang ghi âm</string>
+    <string name="system_recording_stopped">Đã dừng ghi âm</string>
+    <string name="system_recording_stop">Dừng ghi âm</string>
+    <string name="system_recording_new_session">Phiên mới</string>
+
+    <!-- Live Updates: session run -->
+    <!-- Where the run is (Working), then its current step (a tool name, Thinking or Replying). -->
+
+    <!-- Session notifications -->
+    <string name="system_notification_placeholder_body">Hoạt động mới</string>
+
+    <!-- Notification channels -->
+    <string name="system_channel_recording">Đang ghi âm</string>
+    <string name="system_channel_session_updates">Cập nhật phiên</string>
+    <string name="system_channel_shared_items">Mục được chia sẻ</string>
+    <string name="system_channel_push_attention">Cần bạn</string>
+    <string name="system_channel_push_finished">Đã hoàn tất</string>
+    <string name="system_channel_push_failed">Thất bại</string>
+
+    <!-- Push notifications -->
+    <plurals name="system_push_permission_shell">
+        <item quantity="other">Muốn chạy %1$d lệnh</item>
+    </plurals>
+    <plurals name="system_push_permission_edit">
+        <item quantity="other">Muốn chỉnh sửa %1$d tệp</item>
+    </plurals>
+    <plurals name="system_push_permission_read">
+        <item quantity="other">Muốn đọc %1$d tệp</item>
+    </plurals>
+    <string name="system_push_permission_webfetch">Muốn tìm nạp một trang</string>
+    <string name="system_push_permission_websearch">Muốn tìm kiếm trên web</string>
+    <string name="system_push_permission_external_directory">Muốn dùng thư mục ngoài dự án</string>
+    <string name="system_push_permission_other">Muốn dùng %1$s</string>
+    <!-- %1$s is one of the "Wants to…" lines, %2$s the first command, path or address. -->
+    <string name="system_push_permission_collapsed">%1$s: %2$s</string>
+    <plurals name="system_push_more">
+        <item quantity="other">Thêm %1$d</item>
+    </plurals>
+    <string name="system_push_question_position">Câu hỏi %1$d/%2$d</string>
+    <plurals name="system_push_question_options">
+        <item quantity="other">%1$d lựa chọn</item>
+    </plurals>
+    <plurals name="system_push_question_more_options">
+        <item quantity="other">Thêm %1$d lựa chọn</item>
+    </plurals>
+    <plurals name="system_push_background">
+        <item quantity="other">%1$d tác vụ nền vẫn đang chạy</item>
+    </plurals>
+    <string name="system_push_finished">Đã hoàn tất</string>
+    <string name="system_push_failed">Thất bại</string>
+    <string name="system_push_failed_rate_limit">Bị giới hạn tốc độ</string>
+    <plurals name="system_push_failed_rate_limit_seconds">
+        <item quantity="other">Bị giới hạn tốc độ. Thử lại sau %1$d giây.</item>
+    </plurals>
+    <plurals name="system_push_failed_rate_limit_minutes">
+        <item quantity="other">Bị giới hạn tốc độ. Thử lại sau %1$d phút.</item>
+    </plurals>
+    <string name="system_push_failed_auth">Nhà cung cấp không chấp nhận đăng nhập</string>
+    <string name="system_push_public_permission">Cần cấp quyền</string>
+    <string name="system_push_public_question">Có câu hỏi</string>
+    <string name="system_push_action_allow">Cho phép</string>
+    <string name="system_push_action_always_allow">Cho phép luôn</string>
+    <string name="system_push_action_deny">Từ chối</string>
+    <string name="system_push_action_reply">Trả lời</string>
+    <string name="system_push_action_open">Mở</string>
+    <string name="system_push_hint_answer">Nhập câu trả lời của bạn</string>
+    <string name="system_push_hint_reply">Trả lời LiNEBREAK</string>
+    <string name="system_push_send_failed">Không thể gửi. Chạm để mở phiên.</string>
+
+    <!-- Share sheet: notifications -->
+    <string name="system_share_continue_notification_body">Chạm để tiếp tục trong LiNEBREAK</string>
+
+    <!-- Share sheet -->
+    <string name="system_share_your_server">máy chủ của bạn</string>
+    <string name="system_share_new_session_in_project">Phiên mới · %1$s</string>
+    <string name="system_share_save_failed_message">Thử lại. Nếu vẫn gặp lỗi, hãy giải phóng dung lượng trên thiết bị này.</string>
+    <!-- The session's title, then its project. -->
+    <string name="system_share_session_chip_description">%1$s, %2$s</string>
+    <string name="system_share_problem_unreachable">Không thể kết nối với %1$s</string>
+    <string name="system_share_problem_too_large">Không thể gửi tệp lớn như vậy từ đây</string>
+    <string name="system_share_problem_uploads_unsupported">Không thể tải tệp lên %1$s</string>
+    <string name="system_share_problem_sign_in">Không thể đăng nhập vào %1$s</string>
+    <string name="system_share_problem_send">Không thể gửi đến %1$s</string>
+    <string name="system_share_problem_no_credentials">Mở LiNEBREAK một lần để gửi từ đây</string>
+    <plurals name="system_share_image_count">
+        <item quantity="other">%d hình ảnh</item>
+    </plurals>
+    <plurals name="system_share_file_count">
+        <item quantity="other">%d tệp</item>
+    </plurals>
+    <plurals name="system_share_images_skipped">
+        <item quantity="other">Không thể thêm %d hình ảnh</item>
+    </plurals>
+    <plurals name="system_share_files_skipped">
+        <item quantity="other">Không thể thêm %d tệp</item>
+    </plurals>
+    <string name="system_share_save_failed_title">Không thể lưu cho LiNEBREAK</string>
+    <string name="system_share_continue_description">Tiếp tục trong LiNEBREAK</string>
+    <string name="system_share_no_server_title">Kết nối với máy chủ trước</string>
+    <string name="system_share_no_server_message">Mở LiNEBREAK và kết nối với máy tính của bạn, rồi chia sẻ lại.</string>
+    <string name="system_share_send_later">Gửi sau</string>
+    <string name="system_share_saved_continue">Đã lưu. Mở LiNEBREAK để tiếp tục</string>
+    <string name="system_share_loading_description">Đang tải các mục được chia sẻ</string>
+    <string name="system_share_image_description">Hình ảnh</string>
+    <string name="system_share_image_position_description">Hình ảnh %1$d trên %2$d</string>
+    <string name="system_share_search_sessions_description">Tìm kiếm phiên</string>
+    <string name="system_share_new_session_in_project_description">Phiên mới trong %1$s</string>
+    <string name="system_share_choose_project_description">Chọn dự án cho phiên</string>
+    <string name="system_share_message_placeholder">Tin nhắn</string>
+    <string name="system_share_sent_to">Đã gửi đến %1$s</string>
+    <string name="system_share_sending_description">Đang gửi</string>
+    <string name="system_share_sent_description">Đã gửi</string>
+    <string name="system_share_sessions_title">Phiên</string>
+    <string name="system_share_pinned_header">Đã ghim</string>
+    <string name="system_share_recents_header">Gần đây</string>
+</resources>

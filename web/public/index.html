@@ -1,0 +1,340 @@
+<!doctype html>
+<!-- impeccable-disable overused-font: Inter is the Android client's UI font. -->
+<html lang="en" data-save-theme>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>LiNEBREAK | Android meta-harness for coding agents</title>
+  <meta name="description" content="Start a coding session on Linux and pick it up on Android. Run a Rust gateway using ACP to connect to OpenCode, Google AntiGravity, Codex, or Claude.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <meta property="og:title" content="LiNEBREAK | Android meta-harness for coding agents">
+  <meta property="og:description" content="Start a coding session on Linux and pick it up on Android. Run a Rust gateway using ACP to connect to OpenCode, Google AntiGravity, Codex, or Claude.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://linebreak.cc/">
+  <meta property="og:image" content="https://linebreak.cc/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LiNEBREAK return mark and wordmark">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LiNEBREAK | Android meta-harness for coding agents">
+  <meta name="twitter:description" content="Start a coding session on Linux and pick it up on Android.">
+  <meta name="twitter:image" content="https://linebreak.cc/og-image.png">
+  <meta name="twitter:image:alt" content="LiNEBREAK return mark and wordmark">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js" defer></script>
+  <script src="/copy.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand-home" href="/">
+        <img class="brand-mark brand-mark-light" src="/mark-dark.svg" width="34" height="34" alt="" aria-hidden="true">
+        <img class="brand-mark brand-mark-dark" src="/mark-light.svg" width="34" height="34" alt="" aria-hidden="true">
+        <span>LiNEBREAK</span>
+      </a>
+      <nav class="site-nav" aria-label="On this page">
+        <a href="#preview">Preview</a>
+        <a href="#harnesses">Harnesses</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#config">Config</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Color theme" hidden>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="intro">
+      <h1 id="intro">The Android <span class="nowrap">meta-harness</span> you've been waiting for.</h1>
+      <p class="hero-summary">Run the Rust gateway on Linux to follow live transcripts and handle permission requests or forms from Android. Add the optional push relay for encrypted alerts.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/chloropine/LiNEBREAK/releases/latest">Download for Android</a>
+        <a class="button" href="https://github.com/chloropine/LiNEBREAK">View on GitHub</a>
+      </div>
+      <div class="command terminal-pill">
+        <span class="terminal-prompt" aria-hidden="true">$</span>
+        <pre tabindex="0" aria-label="Linux install command"><code>curl -fsSL https://linebreak.cc/install.sh | sh</code></pre>
+        <button type="button" class="button copy-command" data-copy aria-label="Copy Linux install command" hidden>Copy</button>
+      </div>
+    </section>
+
+    <section class="page-section" id="preview" aria-labelledby="preview-title">
+      <div class="section-head">
+        <div class="section-heading">
+          <h2 id="preview-title">App preview</h2>
+        </div>
+        <span class="dot-accent" aria-hidden="true"></span>
+      </div>
+      <div class="preview-grid" tabindex="0" role="region" aria-labelledby="preview-title">
+        <figure class="preview-card">
+          <div class="preview-stage">
+            <img src="/screenshots/01-pair.webp" width="1080" height="2340" alt="LiNEBREAK Android onboarding screen showing the dot-matrix return arrow, linebreak pair command, and Scan Code action">
+          </div>
+          <figcaption>Pair with your computer</figcaption>
+        </figure>
+        <figure class="preview-card">
+          <div class="preview-stage">
+            <img src="/screenshots/02-harnesses.webp" width="1080" height="2340" loading="lazy" alt="LiNEBREAK Android harness switcher listing AntiGravity, Claude, Codex, and OpenCode as Ready on a connected gateway">
+          </div>
+          <figcaption>Switch harnesses &amp; machines</figcaption>
+        </figure>
+        <figure class="preview-card">
+          <div class="preview-stage">
+            <img src="/screenshots/03-session-details.webp" width="1080" height="2340" loading="lazy" alt="LiNEBREAK Android session sheet displaying Pin, Unread, Mute, Export, active model, context usage, and Media links">
+          </div>
+          <figcaption>Session controls &amp; context</figcaption>
+        </figure>
+        <figure class="preview-card">
+          <div class="preview-stage">
+            <img src="/screenshots/04-models.webp" width="1080" height="2340" loading="lazy" alt="LiNEBREAK Android model and reasoning effort picker sheet with model search">
+          </div>
+          <figcaption>Model &amp; effort picker</figcaption>
+        </figure>
+        <figure class="preview-card">
+          <div class="preview-stage">
+            <img src="/screenshots/05-code-viewer.webp" width="1080" height="2340" loading="lazy" alt="LiNEBREAK Android syntax-highlighted TypeScript file and code viewer with download and share actions">
+          </div>
+          <figcaption>File &amp; code viewer</figcaption>
+        </figure>
+        <figure class="preview-card">
+          <div class="preview-stage">
+            <img src="/screenshots/06-catch-up.webp" width="1080" height="2340" loading="lazy" alt="LiNEBREAK Android Catch Up sheet showing sessions needing attention across connected harnesses and hosts">
+          </div>
+          <figcaption>Cross-harness Catch Up</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="page-section" id="harnesses" aria-labelledby="harnesses-title">
+      <div class="section-head">
+        <div class="section-heading">
+          <h2 id="harnesses-title">Supported harnesses</h2>
+          <p>One Rust gateway, four ACP coding agents.</p>
+        </div>
+        <span class="dot-accent" aria-hidden="true"></span>
+      </div>
+      <div class="harness-grid">
+        <article class="panel harness-card">
+          <div class="harness-icon" aria-hidden="true">
+            <span class="harness-glyph harness-glyph--opencode"></span>
+          </div>
+          <div class="harness-body">
+            <div class="harness-top">
+              <h3>OpenCode</h3>
+              <span class="harness-badge">Built-in ACP</span>
+            </div>
+            <p>Built into the <a href="https://opencode.ai/docs/cli/acp/">OpenCode CLI</a>. Put <code>opencode</code> on <code>PATH</code> so the gateway can start it.</p>
+            <code class="harness-command">opencode acp</code>
+          </div>
+        </article>
+
+        <article class="panel harness-card">
+          <div class="harness-icon" aria-hidden="true">
+            <span class="harness-glyph harness-glyph--antigravity"></span>
+          </div>
+          <div class="harness-body">
+            <div class="harness-top">
+              <h3>Google AntiGravity</h3>
+              <span class="harness-badge">Built-in ACP</span>
+            </div>
+            <p>Built into the <a href="https://antigravity.google/docs/cli/acp">AntiGravity CLI</a>. Put <code>agy</code> on <code>PATH</code> so the gateway can start it.</p>
+            <code class="harness-command">agy acp</code>
+          </div>
+        </article>
+
+        <article class="panel harness-card">
+          <div class="harness-icon" aria-hidden="true">
+            <span class="harness-glyph harness-glyph--codex"></span>
+          </div>
+          <div class="harness-body">
+            <div class="harness-top">
+              <h3>Codex</h3>
+              <span class="harness-badge">ACP adapter</span>
+            </div>
+            <p>Install with <code>npm install -g @agentclientprotocol/<wbr>codex-acp</code> or download a <a href="https://github.com/agentclientprotocol/codex-acp/releases">standalone release</a>.</p>
+            <code class="harness-command">codex-acp</code>
+          </div>
+        </article>
+
+        <article class="panel harness-card">
+          <div class="harness-icon" aria-hidden="true">
+            <span class="harness-glyph harness-glyph--claude"></span>
+          </div>
+          <div class="harness-body">
+            <div class="harness-top">
+              <h3>Claude</h3>
+              <span class="harness-badge">ACP adapter</span>
+            </div>
+            <p>Install with <code>npm install -g @agentclientprotocol/<wbr>claude-agent-acp</code> or download a <a href="https://github.com/agentclientprotocol/claude-agent-acp/releases">standalone Linux release</a>.</p>
+            <code class="harness-command">claude-agent-acp</code>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="section-head">
+        <div class="section-heading">
+          <h2 id="quickstart-title">Quickstart</h2>
+        </div>
+        <span class="dot-accent" aria-hidden="true"></span>
+      </div>
+      <ol class="quickstart-steps">
+        <li class="panel step-card command">
+          <div class="step-head">
+            <div class="step-title">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Install CLI</h3>
+            </div>
+            <button type="button" class="button copy-command" data-copy aria-label="Copy install command" hidden>Copy</button>
+          </div>
+          <div class="step-well">
+            <span class="terminal-prompt" aria-hidden="true">$</span>
+            <pre tabindex="0" aria-label="Install CLI command"><code>curl -fsSL https://linebreak.cc/install.sh | sh</code></pre>
+          </div>
+          <p class="step-note">The installer checks the release SHA-256 checksum and puts <code>linebreak</code> in <code>~/.local/bin</code> on x86_64 or aarch64 Linux.</p>
+        </li>
+
+        <li class="panel step-card command">
+          <div class="step-head">
+            <div class="step-title">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Configure and start</h3>
+            </div>
+            <button type="button" class="button copy-command" data-copy aria-label="Copy configure and start commands" hidden>Copy</button>
+          </div>
+          <div class="step-well">
+            <span class="terminal-prompt" aria-hidden="true">$</span>
+            <pre tabindex="0" aria-label="Configure and start commands"><code>linebreak config check
+linebreak service install &amp;&amp; linebreak service start</code></pre>
+          </div>
+          <p class="step-note">Write <a href="#config"><code>~/.linebreak/config.toml</code></a> and <code>~/.linebreak/env</code> (mode <code>600</code>) before starting the user unit.</p>
+        </li>
+
+        <li class="panel step-card command">
+          <div class="step-head">
+            <div class="step-title">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Pair your phone</h3>
+            </div>
+            <button type="button" class="button copy-command" data-copy aria-label="Copy pair command" hidden>Copy</button>
+          </div>
+          <div class="step-well">
+            <span class="terminal-prompt" aria-hidden="true">$</span>
+            <pre tabindex="0" aria-label="Pair command"><code>linebreak pair</code></pre>
+          </div>
+          <p class="step-note">Scan the printed QR code in LiNEBREAK or open the single-use <code>https://linebreak.cc/pair#…</code> link on Android.</p>
+        </li>
+      </ol>
+
+      <div class="panel command update-bar">
+        <div class="update-summary">
+          <strong>CLI updates</strong>
+          <code class="update-command">linebreak update</code>
+          <span class="update-flags">Checks SHA-256 and replaces the binary in place. Use <code>--check</code> to check only, or <code>--no-restart</code> to skip restarting.</span>
+        </div>
+        <button type="button" class="button copy-command" data-copy aria-label="Copy update command" hidden>Copy</button>
+      </div>
+
+      <details class="uninstall">
+        <summary>Uninstall</summary>
+        <div class="uninstall-body">
+          <p>This removes the local binary and systemd user service. Your configuration and data stay in <code>~/.linebreak</code>.</p>
+          <div class="command uninstall-terminal">
+            <span class="terminal-prompt" aria-hidden="true">$</span>
+            <pre tabindex="0" aria-label="Uninstall command"><code>curl -fsSL https://linebreak.cc/install.sh | sh -s -- --uninstall</code></pre>
+            <button type="button" class="button copy-command" data-copy aria-label="Copy uninstall command" hidden>Copy</button>
+          </div>
+        </div>
+      </details>
+
+      <p id="command-status" class="visually-hidden" role="status"></p>
+    </section>
+
+    <section class="page-section" id="config" aria-labelledby="configuration">
+      <div class="section-head">
+        <div class="section-heading">
+          <h2 id="configuration">Gateway configuration</h2>
+        </div>
+        <span class="dot-accent" aria-hidden="true"></span>
+      </div>
+      <div class="config-grid">
+        <div class="config-notes">
+          <p>Save your configuration to <code>~/.linebreak/config.toml</code> and replace the workspace path with an existing directory. Put secrets in <code>~/.linebreak/env</code> as <code>KEY=value</code> with file mode <code>600</code>.</p>
+          <dl class="config-options">
+            <div>
+              <dt><code>[server]</code></dt>
+              <dd><code>listen</code> binds the local HTTP server (default <code>127.0.0.1:4096</code>). <code>urls</code> sets the origins sent in pairing links.</dd>
+            </div>
+            <div>
+              <dt><code>workspace_roots</code></dt>
+              <dd>Existing directories your phone can browse across harnesses unless overridden per harness.</dd>
+            </div>
+            <div>
+              <dt><code>[auth.basic]</code> / <code>[auth.bearer]</code></dt>
+              <dd>Name the environment variable holding your Basic password (<code>LINEBREAK_BASIC_PASSWORD</code>) or Bearer token (<code>LINEBREAK_BEARER_TOKEN</code>).</dd>
+            </div>
+            <div>
+              <dt><code>[push]</code></dt>
+              <dd>Set <code>relay_origin = "https://relay.linebreak.cc"</code> to enable end-to-end encrypted push alerts.</dd>
+            </div>
+            <div>
+              <dt><code>[harnesses.&lt;id&gt;]</code></dt>
+              <dd>Override the command, <code>args</code>, per-harness <code>workspace_roots</code>, <code>skill_dirs</code>, or a read-only session scanner.</dd>
+            </div>
+          </dl>
+          <p><a href="https://github.com/chloropine/LiNEBREAK#gateway-configuration">Full configuration reference on GitHub</a></p>
+        </div>
+
+        <div class="panel command config-card">
+          <div class="command-header">
+            <span id="gateway-config-file">~/.linebreak/config.toml</span>
+            <button type="button" class="button copy-command" data-copy aria-label="Copy gateway configuration" hidden>Copy</button>
+          </div>
+          <pre tabindex="0" aria-labelledby="gateway-config-file"><code><span class="toml-section">[server]</span>
+listen = <span class="toml-string">"127.0.0.1:4096"</span>
+urls = [<span class="toml-string">"https://gateway.home.arpa"</span>]
+workspace_roots = [<span class="toml-string">"/home/alex/projects"</span>]
+<span class="toml-comment"># default_harness = "opencode"
+# data_dir = "/home/alex/.linebreak"
+# upload_dir = "/home/alex/.linebreak/uploads"</span>
+
+<span class="toml-section">[auth.basic]</span>
+username = <span class="toml-string">"mobile"</span>
+password_env = <span class="toml-string">"LINEBREAK_BASIC_PASSWORD"</span>
+
+<span class="toml-comment"># [auth.bearer]
+# token_env = "LINEBREAK_BEARER_TOKEN"
+
+# [push]
+# relay_origin = "https://relay.linebreak.cc"</span>
+
+<span class="toml-section">[harnesses.opencode]</span>
+command = <span class="toml-string">"opencode"</span>
+args = [<span class="toml-string">"acp"</span>]
+workspace_roots = [<span class="toml-string">"/home/alex/projects"</span>]
+<span class="toml-comment"># scanner = { format = "json_index", path = ".linebreak/sessions.json" }</span></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <p class="credits">Built on the <a href="https://opencode.ai">OpenCode</a> Android client and V2 wire contract, with adapters from the <a href="https://agentclientprotocol.com">ACP</a> community.</p>
+    <nav aria-label="Links">
+      <a href="https://github.com/chloropine/LiNEBREAK">GitHub</a>
+      <a href="https://github.com/chloropine/LiNEBREAK/releases/latest">Latest release</a>
+      <a href="https://www.reddit.com/r/LiNEB/">r/LiNEB</a>
+    </nav>
+  </footer>
+</body>
+</html>

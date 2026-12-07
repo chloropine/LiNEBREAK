@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Útsjónd</string>
+    <string name="settings_appearance_mode_header">Støða</string>
+    <string name="settings_appearance_theme">Tema</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Temu</string>
+    <string name="settings_themes_preview_description">Forskoðan av samrøðuteksti</string>
+    <string name="settings_themes_preview_user_message">Hjálp mær at bøta um setuskíggjan. Vís mær, hvat tú finnur, og greið frá broytingunum.</string>
+    <string name="settings_themes_preview_reply">Eg fann trupulleikan við uppsetingini í %1$s. Samrøðuteksturin og skriviteigurin deilast um tøku hæddina, so knappaborðið er ein góð roynd undir trýsti.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Mál</string>
+    <string name="settings_language_system_default">Forsett hjá skipanini</string>
+    <string name="settings_language_search_placeholder">Leita eftir málum</string>
+    <string name="settings_language_suggested_header">Tillagað</string>
+    <string name="settings_language_all_header">Øll mál</string>
+    <string name="settings_language_no_matches">Eingi samsvarandi mál</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Fyrimyndir</string>
+    <string name="settings_models_mode_hide">Goym</string>
+    <string name="settings_models_mode_only_show">Vís bert</string>
+    <string name="settings_models_mode_hide_footer">Sløkk fyri modellunum, tú ikki brúkar.</string>
+    <string name="settings_models_mode_only_show_footer">Tendra bert fyri modellunum, tú brúkar.</string>
+    <string name="settings_models_providers_header">Veitarar</string>
+    <string name="settings_models_stale_header">Ikki longur tøk</string>
+    <string name="settings_models_forget_unavailable">Gloym ótøk modell</string>
+    <string name="settings_models_show_every_model">Vís øll modell</string>
+    <string name="settings_models_load_failed_title">Kundi ikki heinta modell</string>
+    <string name="settings_models_summary_hidden">Goymd</string>
+    <string name="settings_models_summary_all">Øll</string>
+    <string name="settings_models_summary_count">%1$d av %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Leitimodell</string>
+    <string name="settings_models_show_provider">Vís %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Fráboðanir</string>
+    <string name="settings_notifications_notify_about">Boða frá um</string>
+    <string name="settings_notifications_level_all">Alt</string>
+    <string name="settings_notifications_level_attention">Bert tá ið brúk er fyri mær</string>
+    <string name="settings_notifications_off_footer">Fá eina fráboðan, tá ið ein seta endar, setir ein spurning ella krevur loyvi.</string>
+    <string name="settings_notifications_blocked_footer">Fráboðanir eru sløktar fyri LiNEBREAK í Android-innstillingunum.</string>
+    <string name="settings_notifications_unsupported_footer">Hesin ambætarin stuðlar ikki fráboðanum. Dagfør LiNEBREAK á tíni teldu.</string>
+    <string name="settings_notifications_open_android_settings">Opna Android-innstillingar</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Setur</string>
+    <string name="settings_sessions_composer_header">Skriviteigur</string>
+    <string name="settings_sessions_return_key_sends">Enter sendir</string>
+    <string name="settings_sessions_dictation">Taluinnsláttur</string>
+    <string name="settings_sessions_transcript_header">Samrøðutekstur</string>
+    <string name="settings_sessions_verbosity">Smálutastig</string>
+    <string name="settings_sessions_verbosity_low">Lágt</string>
+    <string name="settings_sessions_verbosity_medium">Miðal</string>
+    <string name="settings_sessions_verbosity_high">Høgt</string>
+    <string name="settings_sessions_verbosity_low_summary">Tólkøll verða løgd saman á eina linju.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hvørt tólkall fær sína egnu linju.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell-skipanir, rættingar og tankar vísa eisini smálutirnar.</string>
+    <string name="settings_sessions_show_thinking">Vís hugsan</string>
+    <string name="settings_sessions_new_sessions_header">Nýggjar setur</string>
+    <string name="settings_sessions_server_default">Forsett hjá ambætara</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Tendrað</string>
+    <string name="settings_value_off">Sløkt</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Ljóðstyrki</string>
+    <string name="settings_sound_effects_volume_description">Ljóðstyrki á ljóðeffektum</string>
+    <string name="settings_sound_effects_send_sound">Ljóð við sending</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Hvat er nýtt</string>
+    <string name="settings_developer_title">Mennari</string>
+    <string name="settings_app_version">Útgáva %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Útgáva %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Vís ambætaran</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Samband fingið</string>
+    <string name="settings_connection_status_slow">Seint</string>
+    <string name="settings_connection_status_unstable">Óstøðugt</string>
+    <string name="settings_connection_status_reconnecting">Fær samband aftur</string>
+    <string name="settings_connection_status_offline">Uttan samband</string>
+    <string name="settings_connection_status_sign_in_failed">Innritan miseydnaðist</string>
+    <string name="settings_connection_status_switching">Skiftir</string>
+    <string name="settings_connection_status_switching_to">Skiftir til %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d millisekund</item>
+        <item quantity="other">%1$s, %2$d millisekund</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Ambætari</string>
+    <string name="settings_server_address">Adressa</string>
+    <string name="settings_server_connection">Samband</string>
+    <string name="settings_server_version">Útgáva</string>
+    <string name="settings_server_edit_server">Rætta ambætara…</string>
+    <string name="settings_server_rename_server_ellipsis">Umnevna ambætara…</string>
+    <string name="settings_server_rename_title">Umnevna ambætara</string>
+    <string name="settings_server_rename_message">Bert hesin %1$s brúkar navnið. Lat standa tómt fyri at brúka „%2$s“.</string>
+    <string name="settings_server_status">Støða</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Ambætarar</string>
+    <string name="settings_servers_edit_server">Rætta %1$s…</string>
+    <string name="settings_servers_rename_message">Bert hesin %1$s brúkar navnið. Lat standa tómt fyri at brúka navnið á telduni.</string>
+    <string name="settings_servers_remove_title">Tak %1$s burtur?</string>
+    <string name="settings_servers_remove_message">Hetta strikar adressuna og loyniorðið á hesum %1$s. Seturnar á ambætaranum verða ikki ávirkaðar.</string>
+    <string name="settings_servers_remove_server">Tak ambætara burtur</string>
+    <string name="settings_servers_current_server_state">Núverandi ambætari, %1$s</string>
+    <string name="settings_servers_switch_label">Skift til henda ambætaran</string>
+    <string name="settings_servers_options_description">Møguleikar fyri %1$s</string>
+    <string name="settings_servers_rename_menu">Umnevna…</string>
+    <string name="settings_servers_edit_menu">Rætta…</string>
+    <string name="settings_servers_remove_menu">Tak burtur…</string>
+    <string name="settings_servers_add_server">Legg ambætara til</string>
+    <string name="settings_servers_scan_pairing_code">Skanna paringarkotu</string>
+    <string name="settings_servers_enter_address">Skriva adressu</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Set inn</string>
+    <string name="settings_pairing_no_camera_title">Einki myndatól tøkt</string>
+    <string name="settings_pairing_no_camera_message">Avrita leinkjuna, sum `linebreak pair` vísir á telduni, og set hana inn her.</string>
+    <string name="settings_pairing_camera_off_title">Atgongd til myndatólið er sløkt</string>
+    <string name="settings_pairing_camera_off_message">Loyv atgongd til myndatólið í innstillingunum fyri at skanna QR-kotuna, ella set inn leinkjuna, sum `linebreak pair` vísir.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Einki at seta inn</string>
+    <string name="settings_pairing_nothing_to_paste_message">Eingin paringarleinkja er á klippiborðinum. Avrita leinkjuna, sum linebreak pair vísir, og royn aftur.</string>
+    <string name="settings_pairing_point_camera">Vend myndatólinum móti QR-kotuni</string>
+    <string name="settings_pairing_paste_link">Set paringarleinkju inn</string>
+    <string name="settings_pairing_computer_hint">Koyr %1$s í einari farstøð á tíni gátt.</string>
+    <string name="settings_server_details_title">Smálutir um ambætara</string>
+    <string name="settings_server_details_no_harnesses">Eingir kotuagentar funnir</string>
+    <string name="settings_server_details_harness_ready">Til reiðar</string>
+    <string name="settings_server_details_harness_auth_required">Innritan kravd</string>
+    <string name="settings_server_details_harness_unavailable">Ikki tøkur</string>
+    <string name="settings_server_details_load_error">Kundi ikki heinta smálutir um kotuagentin</string>
+    <string name="settings_server_details_mcp">MCP-ambætarar</string>
+    <string name="settings_server_details_mcp_count">%1$d av %2$d tengdir</string>
+    <string name="settings_server_details_accounts">Kontur og integratiónir</string>
+    <string name="settings_server_details_skills">Førleikar</string>
+    <string name="settings_server_details_account_counts">Kontur: %1$d · Integratiónir: %2$d</string>
+    <string name="settings_server_details_load_server_error">Kundi ikki heinta smálutir um ambætaran</string>
+    <string name="settings_server_details_paste_code">Set kotuna inn</string>
+    <string name="settings_server_details_code">Kota</string>
+    <string name="settings_server_details_sign_in">Rita inn</string>
+    <string name="settings_server_details_no_mcp">Eingir MCP-ambætarar</string>
+    <string name="settings_server_details_accounts_only">Kontur</string>
+    <string name="settings_server_details_no_accounts">Ongar kontur</string>
+    <string name="settings_server_details_server_removed">Ambætari fjernaður</string>
+    <string name="settings_server_details_mcp_sign_in_help">Rita inn fyri at brúka hesi tólini. Hetta letur %1$s upp í tínum kaga.</string>
+    <string name="settings_server_details_config_name">Uppsetingarnavn</string>
+    <string name="settings_server_details_connecting">Setir samband…</string>
+    <string name="settings_server_details_disconnect">Kopla sambandið frá</string>
+    <string name="settings_server_details_connect">Set samband</string>
+    <string name="settings_server_details_connection_failed">Kundi ikki seta samband</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Krevur innritan</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s krevur, at tú ritar inn</string>
+    <string name="settings_server_details_connection_failed_named">Kundi ikki seta samband við %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Kundi ikki rita inn á %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Kundi ikki broyta %1$s</string>
+    <string name="settings_server_details_api_key">API lykil</string>
+    <string name="settings_server_details_external">Uttanhýsis</string>
+    <string name="settings_server_details_environment">Umhvørvi</string>
+    <string name="settings_server_details_key_from_environment">Lykil frá %1$s</string>
+    <string name="settings_server_details_search_skills">Leita eftir førleikum</string>
+    <string name="settings_server_details_no_skills">Eingir førleikar</string>
+    <string name="settings_server_details_no_results">Eingi úrslit</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d førleiki</item>
+        <item quantity="other">%1$d førleikar</item>
+    </plurals>
+    <string name="settings_general_title">Alment</string>
+    <string name="settings_download_location">Staðseting av niðurtøkum</string>
+    <string name="settings_download_default">Niðurtøkumappan hjá kervinum</string>
+    <string name="settings_download_reset">Brúka niðurtøkumappuna hjá kervinum</string>
+    <string name="settings_download_choose_folder">Vel eina mappu</string>
+    <string name="settings_download_folder_failed">Mappan kundi ikki latast upp. Vel eina mappu, har tú kanst goyma fílur.</string>
+    <string name="settings_download_folder_unavailable">Mappan er ikki tøk. Fílur verða goymdar í Niðurtøkur.</string>
+</resources>

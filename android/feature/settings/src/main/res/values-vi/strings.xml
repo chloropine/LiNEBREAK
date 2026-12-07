@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Giao diện</string>
+    <string name="settings_appearance_mode_header">Chế độ</string>
+    <string name="settings_appearance_theme">Chủ đề</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Chủ đề</string>
+    <string name="settings_themes_preview_description">Xem trước bản chép lời</string>
+    <string name="settings_themes_preview_user_message">Giúp tôi cải thiện màn hình phiên. Cho tôi xem những gì bạn tìm thấy và giải thích các thay đổi.</string>
+    <string name="settings_themes_preview_reply">Tôi tìm thấy lỗi bố cục trong %1$s. Bản chép lời và phần soạn thảo dùng chung chiều cao có sẵn, nên bật bàn phím là cách hữu ích để kiểm tra khi không gian bị thu hẹp.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Ngôn ngữ</string>
+    <string name="settings_language_system_default">Mặc định của hệ thống</string>
+    <string name="settings_language_search_placeholder">Tìm kiếm ngôn ngữ</string>
+    <string name="settings_language_suggested_header">Đề xuất</string>
+    <string name="settings_language_all_header">Tất cả ngôn ngữ</string>
+    <string name="settings_language_no_matches">Không có ngôn ngữ phù hợp</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Mô hình</string>
+    <string name="settings_models_mode_hide">Ẩn</string>
+    <string name="settings_models_mode_only_show">Chỉ hiện</string>
+    <string name="settings_models_mode_hide_footer">Tắt các mô hình bạn không dùng.</string>
+    <string name="settings_models_mode_only_show_footer">Chỉ bật các mô hình bạn dùng.</string>
+    <string name="settings_models_providers_header">Nhà cung cấp</string>
+    <string name="settings_models_stale_header">Không còn được cung cấp</string>
+    <string name="settings_models_forget_unavailable">Quên mô hình không còn có sẵn</string>
+    <string name="settings_models_show_every_model">Hiển thị tất cả mô hình</string>
+    <string name="settings_models_load_failed_title">Không thể tải mô hình</string>
+    <string name="settings_models_summary_hidden">Đã ẩn</string>
+    <string name="settings_models_summary_all">Tất cả</string>
+    <string name="settings_models_summary_count">%1$d trên %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Tìm kiếm mô hình</string>
+    <string name="settings_models_show_provider">Hiện %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Thông báo</string>
+    <string name="settings_notifications_notify_about">Thông báo về</string>
+    <string name="settings_notifications_level_all">Mọi thứ</string>
+    <string name="settings_notifications_level_attention">Chỉ khi cần tôi</string>
+    <string name="settings_notifications_off_footer">Nhận thông báo khi phiên hoàn tất, đặt câu hỏi hoặc cần cấp quyền.</string>
+    <string name="settings_notifications_blocked_footer">Thông báo cho LiNEBREAK đang tắt trong cài đặt Android.</string>
+    <string name="settings_notifications_unsupported_footer">Máy chủ này không hỗ trợ thông báo. Hãy cập nhật LiNEBREAK trên máy tính của bạn.</string>
+    <string name="settings_notifications_open_android_settings">Mở cài đặt Android</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Phiên</string>
+    <string name="settings_sessions_composer_header">Soạn thảo</string>
+    <string name="settings_sessions_return_key_sends">Nhấn Enter để gửi</string>
+    <string name="settings_sessions_dictation">Nhập bằng giọng nói</string>
+    <string name="settings_sessions_transcript_header">Bản chép lời</string>
+    <string name="settings_sessions_verbosity">Mức độ chi tiết</string>
+    <string name="settings_sessions_verbosity_low">Thấp</string>
+    <string name="settings_sessions_verbosity_medium">Trung bình</string>
+    <string name="settings_sessions_verbosity_high">Cao</string>
+    <string name="settings_sessions_verbosity_low_summary">Các lần gọi công cụ được thu gọn thành một dòng.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Mỗi lần gọi công cụ nằm trên một dòng riêng.</string>
+    <string name="settings_sessions_verbosity_high_summary">Lệnh shell, chỉnh sửa và suy nghĩ cũng hiển thị chi tiết.</string>
+    <string name="settings_sessions_show_thinking">Hiện suy luận</string>
+    <string name="settings_sessions_new_sessions_header">Phiên mới</string>
+    <string name="settings_sessions_server_default">Mặc định của máy chủ</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Bật</string>
+    <string name="settings_value_off">Tắt</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Âm lượng</string>
+    <string name="settings_sound_effects_volume_description">Âm lượng hiệu ứng âm thanh</string>
+    <string name="settings_sound_effects_send_sound">Âm thanh khi gửi</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Có gì mới</string>
+    <string name="settings_developer_title">Nhà phát triển</string>
+    <string name="settings_app_version">Phiên bản %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Phiên bản %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Hiện máy chủ</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Đã kết nối</string>
+    <string name="settings_connection_status_slow">Chậm</string>
+    <string name="settings_connection_status_unstable">Không ổn định</string>
+    <string name="settings_connection_status_reconnecting">Đang kết nối lại</string>
+    <string name="settings_connection_status_offline">Ngoại tuyến</string>
+    <string name="settings_connection_status_sign_in_failed">Đăng nhập thất bại</string>
+    <string name="settings_connection_status_switching">Đang chuyển</string>
+    <string name="settings_connection_status_switching_to">Đang chuyển sang %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="other">%1$s, %2$d mili giây</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Máy chủ</string>
+    <string name="settings_server_address">Địa chỉ</string>
+    <string name="settings_server_connection">Kết nối</string>
+    <string name="settings_server_version">Phiên bản</string>
+    <string name="settings_server_edit_server">Chỉnh sửa máy chủ…</string>
+    <string name="settings_server_rename_server_ellipsis">Đổi tên máy chủ…</string>
+    <string name="settings_server_rename_title">Đổi tên máy chủ</string>
+    <string name="settings_server_rename_message">Tên này chỉ dùng trên %1$s này. Để trống để dùng “%2$s”.</string>
+    <string name="settings_server_status">Trạng thái</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Máy chủ</string>
+    <string name="settings_servers_edit_server">Chỉnh sửa %1$s…</string>
+    <string name="settings_servers_rename_message">Tên này chỉ dùng trên %1$s này. Để trống để dùng tên của máy tính.</string>
+    <string name="settings_servers_remove_title">Xóa %1$s?</string>
+    <string name="settings_servers_remove_message">Thao tác này xóa địa chỉ và mật khẩu đã lưu trên %1$s này. Các phiên trên máy chủ không bị ảnh hưởng.</string>
+    <string name="settings_servers_remove_server">Xóa máy chủ</string>
+    <string name="settings_servers_current_server_state">Máy chủ hiện tại, %1$s</string>
+    <string name="settings_servers_switch_label">Chuyển sang máy chủ này</string>
+    <string name="settings_servers_options_description">Tùy chọn cho %1$s</string>
+    <string name="settings_servers_rename_menu">Đổi tên…</string>
+    <string name="settings_servers_edit_menu">Chỉnh sửa…</string>
+    <string name="settings_servers_remove_menu">Xóa…</string>
+    <string name="settings_servers_add_server">Thêm máy chủ</string>
+    <string name="settings_servers_scan_pairing_code">Quét mã ghép cặp</string>
+    <string name="settings_servers_enter_address">Nhập địa chỉ</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Dán</string>
+    <string name="settings_pairing_no_camera_title">Không có camera</string>
+    <string name="settings_pairing_no_camera_message">Sao chép liên kết mà `linebreak pair` hiển thị trên máy tính, rồi dán vào đây.</string>
+    <string name="settings_pairing_camera_off_title">Quyền truy cập camera đang tắt</string>
+    <string name="settings_pairing_camera_off_message">Cho phép truy cập camera trong Cài đặt để quét mã QR, hoặc dán liên kết mà `linebreak pair` hiển thị.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Không có gì để dán</string>
+    <string name="settings_pairing_nothing_to_paste_message">Bảng tạm không có liên kết ghép cặp. Sao chép liên kết mà linebreak pair hiển thị, rồi thử lại.</string>
+    <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
+    <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
+    <string name="settings_pairing_computer_hint">Chạy %1$s trong terminal trên gateway của bạn.</string>
+    <string name="settings_server_details_title">Chi tiết máy chủ</string>
+    <string name="settings_server_details_no_harnesses">Không tìm thấy tác nhân lập trình nào</string>
+    <string name="settings_server_details_harness_ready">Sẵn sàng</string>
+    <string name="settings_server_details_harness_auth_required">Cần đăng nhập</string>
+    <string name="settings_server_details_harness_unavailable">Không khả dụng</string>
+    <string name="settings_server_details_load_error">Không thể tải chi tiết tác nhân lập trình</string>
+    <string name="settings_server_details_mcp">Máy chủ MCP</string>
+    <string name="settings_server_details_mcp_count">Đã kết nối %1$d/%2$d</string>
+    <string name="settings_server_details_accounts">Tài khoản và tích hợp</string>
+    <string name="settings_server_details_skills">Kỹ năng</string>
+    <string name="settings_server_details_account_counts">Tài khoản: %1$d · Tích hợp: %2$d</string>
+    <string name="settings_server_details_load_server_error">Không thể tải chi tiết máy chủ</string>
+    <string name="settings_server_details_paste_code">Dán mã</string>
+    <string name="settings_server_details_code">Mã</string>
+    <string name="settings_server_details_sign_in">Đăng nhập</string>
+    <string name="settings_server_details_no_mcp">Chưa có máy chủ MCP</string>
+    <string name="settings_server_details_accounts_only">Tài khoản</string>
+    <string name="settings_server_details_no_accounts">Chưa có tài khoản</string>
+    <string name="settings_server_details_server_removed">Đã xóa máy chủ</string>
+    <string name="settings_server_details_mcp_sign_in_help">Đăng nhập để dùng các công cụ này. Thao tác này sẽ mở %1$s trong trình duyệt của bạn.</string>
+    <string name="settings_server_details_config_name">Tên cấu hình</string>
+    <string name="settings_server_details_connecting">Đang kết nối…</string>
+    <string name="settings_server_details_disconnect">Ngắt kết nối</string>
+    <string name="settings_server_details_connect">Kết nối</string>
+    <string name="settings_server_details_connection_failed">Không thể kết nối</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Cần đăng nhập</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s cần bạn đăng nhập</string>
+    <string name="settings_server_details_connection_failed_named">Không thể kết nối với %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Không thể đăng nhập vào %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Không thể thay đổi %1$s</string>
+    <string name="settings_server_details_api_key">Khóa API</string>
+    <string name="settings_server_details_external">Bên ngoài</string>
+    <string name="settings_server_details_environment">Môi trường</string>
+    <string name="settings_server_details_key_from_environment">Khóa từ %1$s</string>
+    <string name="settings_server_details_search_skills">Tìm kiếm kỹ năng</string>
+    <string name="settings_server_details_no_skills">Chưa có kỹ năng</string>
+    <string name="settings_server_details_no_results">Không có kết quả</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="other">%1$d kỹ năng</item>
+    </plurals>
+    <string name="settings_general_title">Chung</string>
+    <string name="settings_download_location">Vị trí tải xuống</string>
+    <string name="settings_download_default">Thư mục tải xuống của hệ thống</string>
+    <string name="settings_download_reset">Dùng thư mục tải xuống của hệ thống</string>
+    <string name="settings_download_choose_folder">Chọn thư mục</string>
+    <string name="settings_download_folder_failed">Không thể mở thư mục. Hãy chọn thư mục mà bạn có thể lưu tệp.</string>
+    <string name="settings_download_folder_unavailable">Không thể truy cập thư mục này. Tệp sẽ được lưu vào thư mục Tải xuống.</string>
+</resources>

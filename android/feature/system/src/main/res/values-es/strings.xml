@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_new_session">Nueva sesión</string>
+    <string name="system_open_session">Abrir sesión</string>
+
+    <!-- Shared across screens -->
+    <string name="system_selected_description">Seleccionada</string>
+    <string name="system_last_viewed_session">Última sesión vista</string>
+
+    <!-- Quick actions (launcher shortcuts) -->
+    <string name="system_quick_action_session_fallback">Sesión</string>
+    <!-- Long label: the session's title, then its project. -->
+    <string name="system_quick_action_long_label">%1$s · %2$s</string>
+
+    <!-- Shortcuts and Ask LiNEBREAK -->
+    <string name="system_session_type_name">Sesión</string>
+    <string name="system_project_type_name">Proyecto</string>
+    <string name="system_intent_open_session_description">Abre una sesión en LiNEBREAK.</string>
+    <string name="system_intent_new_session_description">Inicia una nueva sesión en LiNEBREAK.</string>
+    <string name="system_delivery_type_name">Envío</string>
+    <string name="system_delivery_steer">Orientar</string>
+    <string name="system_delivery_queue">Poner en cola</string>
+    <string name="system_ask_title">Preguntar a LiNEBREAK</string>
+    <string name="system_ask_description">Envía un mensaje a una sesión de LiNEBREAK sin abrir la aplicación.</string>
+    <string name="system_ask_message_title">Mensaje</string>
+    <string name="system_ask_message_placeholder">¿Qué quieres que haga LiNEBREAK?</string>
+    <string name="system_ask_session_title">Sesión</string>
+    <string name="system_ask_started_new_session">Se inició una nueva sesión en %1$s</string>
+    <string name="system_ask_queued_for">En cola para “%1$s”</string>
+    <string name="system_ask_sent_to">Enviado a “%1$s”</string>
+    <string name="system_ask_your_session">tu sesión</string>
+    <string name="system_ask_no_server">Primero abre LiNEBREAK y conéctate a un servidor.</string>
+    <string name="system_ask_no_project">Primero abre LiNEBREAK e inicia una sesión.</string>
+    <string name="system_ask_empty_message">No hay nada que enviar.</string>
+    <!-- The server's error message follows. -->
+    <string name="system_ask_send_failed">No se pudo enviar a LiNEBREAK. %1$s</string>
+
+    <!-- Live Updates: hands-free recording -->
+    <string name="system_recording_active">Grabando</string>
+    <string name="system_recording_stopped">Grabación detenida</string>
+    <string name="system_recording_stop">Detener grabación</string>
+    <string name="system_recording_new_session">Nueva sesión</string>
+
+    <!-- Live Updates: session run -->
+    <!-- Where the run is (Working), then its current step (a tool name, Thinking or Replying). -->
+
+    <!-- Session notifications -->
+    <string name="system_notification_placeholder_body">Nueva actividad</string>
+
+    <!-- Notification channels -->
+    <string name="system_channel_recording">Grabación</string>
+    <string name="system_channel_session_updates">Actualizaciones de sesiones</string>
+    <string name="system_channel_shared_items">Elementos compartidos</string>
+    <string name="system_channel_push_attention">Te necesita</string>
+    <string name="system_channel_push_finished">Terminado</string>
+    <string name="system_channel_push_failed">Falló</string>
+
+    <!-- Push notifications -->
+    <plurals name="system_push_permission_shell">
+        <item quantity="one">Quiere ejecutar %1$d comando</item>
+        <item quantity="many">Quiere ejecutar %1$d comandos</item>
+        <item quantity="other">Quiere ejecutar %1$d comandos</item>
+    </plurals>
+    <plurals name="system_push_permission_edit">
+        <item quantity="one">Quiere editar %1$d archivo</item>
+        <item quantity="many">Quiere editar %1$d archivos</item>
+        <item quantity="other">Quiere editar %1$d archivos</item>
+    </plurals>
+    <plurals name="system_push_permission_read">
+        <item quantity="one">Quiere leer %1$d archivo</item>
+        <item quantity="many">Quiere leer %1$d archivos</item>
+        <item quantity="other">Quiere leer %1$d archivos</item>
+    </plurals>
+    <string name="system_push_permission_webfetch">Quiere obtener una página</string>
+    <string name="system_push_permission_websearch">Quiere buscar en la web</string>
+    <string name="system_push_permission_external_directory">Quiere usar una carpeta fuera del proyecto</string>
+    <string name="system_push_permission_other">Quiere usar %1$s</string>
+    <!-- %1$s is one of the "Wants to…" lines, %2$s the first command, path or address. -->
+    <string name="system_push_permission_collapsed">%1$s: %2$s</string>
+    <plurals name="system_push_more">
+        <item quantity="one">%1$d más</item>
+        <item quantity="many">%1$d más</item>
+        <item quantity="other">%1$d más</item>
+    </plurals>
+    <string name="system_push_question_position">Pregunta %1$d de %2$d</string>
+    <plurals name="system_push_question_options">
+        <item quantity="one">%1$d opción</item>
+        <item quantity="many">%1$d opciones</item>
+        <item quantity="other">%1$d opciones</item>
+    </plurals>
+    <plurals name="system_push_question_more_options">
+        <item quantity="one">%1$d opción más</item>
+        <item quantity="many">%1$d opciones más</item>
+        <item quantity="other">%1$d opciones más</item>
+    </plurals>
+    <plurals name="system_push_background">
+        <item quantity="one">%1$d tarea en segundo plano sigue en ejecución</item>
+        <item quantity="many">%1$d tareas en segundo plano siguen en ejecución</item>
+        <item quantity="other">%1$d tareas en segundo plano siguen en ejecución</item>
+    </plurals>
+    <string name="system_push_finished">Terminado</string>
+    <string name="system_push_failed">Falló</string>
+    <string name="system_push_failed_rate_limit">Límite de solicitudes alcanzado</string>
+    <plurals name="system_push_failed_rate_limit_seconds">
+        <item quantity="one">Límite de solicitudes alcanzado. Vuelve a intentarlo en %1$d segundo.</item>
+        <item quantity="many">Límite de solicitudes alcanzado. Vuelve a intentarlo en %1$d segundos.</item>
+        <item quantity="other">Límite de solicitudes alcanzado. Vuelve a intentarlo en %1$d segundos.</item>
+    </plurals>
+    <plurals name="system_push_failed_rate_limit_minutes">
+        <item quantity="one">Límite de solicitudes alcanzado. Vuelve a intentarlo en %1$d minuto.</item>
+        <item quantity="many">Límite de solicitudes alcanzado. Vuelve a intentarlo en %1$d minutos.</item>
+        <item quantity="other">Límite de solicitudes alcanzado. Vuelve a intentarlo en %1$d minutos.</item>
+    </plurals>
+    <string name="system_push_failed_auth">El proveedor no aceptó el inicio de sesión</string>
+    <string name="system_push_public_permission">Necesita permiso</string>
+    <string name="system_push_public_question">Tiene una pregunta</string>
+    <string name="system_push_action_allow">Permitir</string>
+    <string name="system_push_action_always_allow">Permitir siempre</string>
+    <string name="system_push_action_deny">Denegar</string>
+    <string name="system_push_action_reply">Responder</string>
+    <string name="system_push_action_open">Abrir</string>
+    <string name="system_push_hint_answer">Escribe tu propia respuesta</string>
+    <string name="system_push_hint_reply">Responder a LiNEBREAK</string>
+    <string name="system_push_send_failed">No se pudo enviar. Toca para abrir la sesión.</string>
+
+    <!-- Share sheet: notifications -->
+    <string name="system_share_continue_notification_body">Toca para continuar en LiNEBREAK</string>
+
+    <!-- Share sheet -->
+    <string name="system_share_your_server">tu servidor</string>
+    <string name="system_share_new_session_in_project">Nueva sesión · %1$s</string>
+    <string name="system_share_save_failed_message">Vuelve a intentarlo. Si sigue pasando, libera espacio en este dispositivo.</string>
+    <!-- The session's title, then its project. -->
+    <string name="system_share_session_chip_description">%1$s, %2$s</string>
+    <string name="system_share_problem_unreachable">No se pudo conectar con %1$s</string>
+    <string name="system_share_problem_too_large">No se pudieron enviar archivos tan grandes desde aquí</string>
+    <string name="system_share_problem_uploads_unsupported">No se pudieron cargar archivos en %1$s</string>
+    <string name="system_share_problem_sign_in">No se pudo iniciar sesión en %1$s</string>
+    <string name="system_share_problem_send">No se pudo enviar a %1$s</string>
+    <string name="system_share_problem_no_credentials">Abre LiNEBREAK una vez para enviar desde aquí</string>
+    <plurals name="system_share_image_count">
+        <item quantity="one">%d imagen</item>
+        <item quantity="many">%d imágenes</item>
+        <item quantity="other">%d imágenes</item>
+    </plurals>
+    <plurals name="system_share_file_count">
+        <item quantity="one">%d archivo</item>
+        <item quantity="many">%d archivos</item>
+        <item quantity="other">%d archivos</item>
+    </plurals>
+    <plurals name="system_share_images_skipped">
+        <item quantity="one">No se pudo añadir %d imagen</item>
+        <item quantity="many">No se pudieron añadir %d imágenes</item>
+        <item quantity="other">No se pudieron añadir %d imágenes</item>
+    </plurals>
+    <plurals name="system_share_files_skipped">
+        <item quantity="one">No se pudo añadir %d archivo</item>
+        <item quantity="many">No se pudieron añadir %d archivos</item>
+        <item quantity="other">No se pudieron añadir %d archivos</item>
+    </plurals>
+    <string name="system_share_save_failed_title">No se pudo guardar para LiNEBREAK</string>
+    <string name="system_share_continue_description">Continuar en LiNEBREAK</string>
+    <string name="system_share_no_server_title">Conéctate primero a un servidor</string>
+    <string name="system_share_no_server_message">Abre LiNEBREAK y conéctate a tu ordenador. Luego vuelve a compartir.</string>
+    <string name="system_share_send_later">Enviar más tarde</string>
+    <string name="system_share_saved_continue">Guardado. Abre LiNEBREAK para continuar</string>
+    <string name="system_share_loading_description">Cargando elementos compartidos</string>
+    <string name="system_share_image_description">Imagen</string>
+    <string name="system_share_image_position_description">Imagen %1$d de %2$d</string>
+    <string name="system_share_search_sessions_description">Buscar sesiones</string>
+    <string name="system_share_new_session_in_project_description">Nueva sesión en %1$s</string>
+    <string name="system_share_choose_project_description">Elegir su proyecto</string>
+    <string name="system_share_message_placeholder">Mensaje</string>
+    <string name="system_share_sent_to">Enviado a %1$s</string>
+    <string name="system_share_sending_description">Enviando</string>
+    <string name="system_share_sent_description">Enviado</string>
+    <string name="system_share_sessions_title">Sesiones</string>
+    <string name="system_share_pinned_header">Fijadas</string>
+    <string name="system_share_recents_header">Recientes</string>
+</resources>

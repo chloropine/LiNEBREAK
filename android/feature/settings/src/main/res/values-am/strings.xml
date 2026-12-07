@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">መልክ</string>
+    <string name="settings_appearance_mode_header">ሁነታ</string>
+    <string name="settings_appearance_theme">ገጽታ</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">ገጽታዎች</string>
+    <string name="settings_themes_preview_description">የውይይት ጽሑፍ ቅድመ እይታ</string>
+    <string name="settings_themes_preview_user_message">የክፍለ ጊዜውን ማያ ገጽ እንዳሻሽል እርዳኝ። ያገኘኸውን አሳየኝና ለውጦቹን አብራራ።</string>
+    <string name="settings_themes_preview_reply">የአቀማመጡን ችግር በ%1$s ውስጥ አግኝቻለሁ። የውይይት ጽሑፉና የመልዕክት መጻፊያው ያለውን ቁመት ይጋራሉ፤ ስለዚህ ቦታ ሲጠብ ለመፈተሽ የቁልፍ ሰሌዳው ይጠቅማል።</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">ቋንቋ</string>
+    <string name="settings_language_system_default">የስርዓቱ ነባሪ</string>
+    <string name="settings_language_search_placeholder">ቋንቋዎችን ፈልግ</string>
+    <string name="settings_language_suggested_header">የሚመከር</string>
+    <string name="settings_language_all_header">ሁሉም ቋንቋዎች</string>
+    <string name="settings_language_no_matches">የሚዛመዱ ቋንቋዎች የሉም</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">ሞዴሎች</string>
+    <string name="settings_models_mode_hide">ደብቅ</string>
+    <string name="settings_models_mode_only_show">ብቻ አሳይ</string>
+    <string name="settings_models_mode_hide_footer">የማይጠቀሙባቸውን ሞዴሎች ያጥፉ።</string>
+    <string name="settings_models_mode_only_show_footer">የሚጠቀሙባቸውን ሞዴሎች ብቻ ያብሩ።</string>
+    <string name="settings_models_providers_header">አቅራቢዎች</string>
+    <string name="settings_models_stale_header">ከእንግዲህ የማይቀርቡ</string>
+    <string name="settings_models_forget_unavailable">የማይገኙ ሞዴሎችን አስወግድ</string>
+    <string name="settings_models_show_every_model">ሁሉንም ሞዴሎች አሳይ</string>
+    <string name="settings_models_load_failed_title">ሞዴሎችን መጫን አልተቻለም</string>
+    <string name="settings_models_summary_hidden">የተደበቁ</string>
+    <string name="settings_models_summary_all">ሁሉም</string>
+    <string name="settings_models_summary_count">ከ%2$d %1$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">የፍለጋ ሞዴሎች</string>
+    <string name="settings_models_show_provider">%1$s አሳይ</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">ማሳወቂያዎች</string>
+    <string name="settings_notifications_notify_about">ማሳወቂያ የሚላክባቸው</string>
+    <string name="settings_notifications_level_all">ሁሉም ነገር</string>
+    <string name="settings_notifications_level_attention">እኔን ሲፈልግ ብቻ</string>
+    <string name="settings_notifications_off_footer">ክፍለ ጊዜ ሲጠናቀቅ፣ ጥያቄ ሲጠይቅ ወይም ፈቃድ ሲፈልግ ማሳወቂያ ያግኙ።</string>
+    <string name="settings_notifications_blocked_footer">በAndroid ቅንብሮች ውስጥ ለLiNEBREAK ማሳወቂያዎች ጠፍተዋል።</string>
+    <string name="settings_notifications_unsupported_footer">ይህ አገልጋይ ማሳወቂያዎችን አይደግፍም። በኮምፒውተርዎ ላይ LiNEBREAKን ያዘምኑ።</string>
+    <string name="settings_notifications_open_android_settings">የAndroid ቅንብሮችን ክፈት</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">ክፍለ-ጊዜዎች</string>
+    <string name="settings_sessions_composer_header">የመልዕክት መጻፊያ</string>
+    <string name="settings_sessions_return_key_sends">የመመለሻ ቁልፍ ይልካል</string>
+    <string name="settings_sessions_dictation">በድምፅ መጻፍ</string>
+    <string name="settings_sessions_transcript_header">የውይይት ጽሑፍ</string>
+    <string name="settings_sessions_verbosity">የዝርዝር መጠን</string>
+    <string name="settings_sessions_verbosity_low">ዝቅተኛ</string>
+    <string name="settings_sessions_verbosity_medium">መካከለኛ</string>
+    <string name="settings_sessions_verbosity_high">ከፍተኛ</string>
+    <string name="settings_sessions_verbosity_low_summary">የመሳሪያ ጥሪዎች በአንድ መስመር ይጠቃለላሉ።</string>
+    <string name="settings_sessions_verbosity_medium_summary">እያንዳንዱ የመሳሪያ ጥሪ የራሱ መስመር ይኖረዋል።</string>
+    <string name="settings_sessions_verbosity_high_summary">የሼል ትዕዛዞች፣ አርትዖቶች እና ሐሳቦች ዝርዝሮቻቸውንም ያሳያሉ።</string>
+    <string name="settings_sessions_show_thinking">ማሰብን አሳይ</string>
+    <string name="settings_sessions_new_sessions_header">አዲስ ክፍለ ጊዜዎች</string>
+    <string name="settings_sessions_server_default">የአገልጋዩ ነባሪ</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">በርቷል</string>
+    <string name="settings_value_off">ጠፍቷል</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">የድምጽ መጠን</string>
+    <string name="settings_sound_effects_volume_description">የድምጽ ተጽዕኖዎች መጠን</string>
+    <string name="settings_sound_effects_send_sound">የመላኪያ ድምጽ</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">ምን አዲስ ነገር አለ</string>
+    <string name="settings_developer_title">ገንቢ</string>
+    <string name="settings_app_version">ስሪት %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">ስሪት %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">አገልጋዩን አሳይ</string>
+    <string name="settings_connection_milliseconds">%1$d ሚሊሰከንድ</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">ተገናኝቷል</string>
+    <string name="settings_connection_status_slow">ዝግተኛ</string>
+    <string name="settings_connection_status_unstable">ያልተረጋጋ</string>
+    <string name="settings_connection_status_reconnecting">እንደገና በመገናኘት ላይ</string>
+    <string name="settings_connection_status_offline">ከመስመር ውጭ</string>
+    <string name="settings_connection_status_sign_in_failed">መግባት አልተሳካም</string>
+    <string name="settings_connection_status_switching">በመቀየር ላይ</string>
+    <string name="settings_connection_status_switching_to">ወደ %1$s በመቀየር ላይ</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d ሚሊሰከንድ</item>
+        <item quantity="other">%1$s, %2$d ሚሊሰከንዶች</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">አገልጋይ</string>
+    <string name="settings_server_address">አድራሻ</string>
+    <string name="settings_server_connection">ግንኙነት</string>
+    <string name="settings_server_version">ስሪት</string>
+    <string name="settings_server_edit_server">አገልጋይ አርትዕ…</string>
+    <string name="settings_server_rename_server_ellipsis">የአገልጋዩን ስም ቀይር…</string>
+    <string name="settings_server_rename_title">የአገልጋዩን ስም ቀይር</string>
+    <string name="settings_server_rename_message">ስሙን የሚጠቀመው ይህ %1$s ብቻ ነው። “%2$s” ለመጠቀም ባዶ ይተዉት።</string>
+    <string name="settings_server_status">ሁኔታ</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">አገልጋዮች</string>
+    <string name="settings_servers_edit_server">%1$s አርትዕ…</string>
+    <string name="settings_servers_rename_message">ስሙን የሚጠቀመው ይህ %1$s ብቻ ነው። የኮምፒውተሩን ስም ለመጠቀም ባዶ ይተዉት።</string>
+    <string name="settings_servers_remove_title">%1$s ይወገድ?</string>
+    <string name="settings_servers_remove_message">በዚህ %1$s ላይ የተቀመጡት አድራሻና የይለፍ ቃል ይሰረዛሉ። በአገልጋዩ ላይ ያሉ ክፍለ ጊዜዎች አይነኩም።</string>
+    <string name="settings_servers_remove_server">አገልጋይ አስወግድ</string>
+    <string name="settings_servers_current_server_state">የአሁኑ አገልጋይ፣ %1$s</string>
+    <string name="settings_servers_switch_label">ወደዚህ አገልጋይ ቀይር</string>
+    <string name="settings_servers_options_description">የ%1$s አማራጮች</string>
+    <string name="settings_servers_rename_menu">ዳግም ስም…</string>
+    <string name="settings_servers_edit_menu">አርትዕ…</string>
+    <string name="settings_servers_remove_menu">አስወግድ…</string>
+    <string name="settings_servers_add_server">አገልጋይ አክል</string>
+    <string name="settings_servers_scan_pairing_code">የማጣመሪያ ኮድ ይቃኙ</string>
+    <string name="settings_servers_enter_address">አድራሻ አስገባ</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">ለጥፍ</string>
+    <string name="settings_pairing_no_camera_title">ካሜራ የለም</string>
+    <string name="settings_pairing_no_camera_message">በኮምፒውተርዎ ላይ `linebreak pair` የሚያሳየውን አገናኝ ኮፒ ያድርጉና እዚህ ይለጥፉት።</string>
+    <string name="settings_pairing_camera_off_title">የካሜራ ፈቃድ ጠፍቷል</string>
+    <string name="settings_pairing_camera_off_message">QR ኮዱን ለመቃኘት በቅንብሮች ውስጥ የካሜራ ፈቃድ ይስጡ፣ ወይም `linebreak pair` የሚያሳየውን አገናኝ ይለጥፉ።</string>
+    <string name="settings_pairing_nothing_to_paste_title">የሚለጠፍ ነገር የለም</string>
+    <string name="settings_pairing_nothing_to_paste_message">በቅንጥብ ሰሌዳዎ ላይ የማጣመሪያ አገናኝ የለም። linebreak pair የሚያሳየውን አገናኝ ኮፒ ያድርጉና እንደገና ይሞክሩ።</string>
+    <string name="settings_pairing_point_camera">ካሜራዎን ወደ QR ኮዱ ያነጣጥሩ</string>
+    <string name="settings_pairing_paste_link">የማጣመሪያ አገናኝ ለጥፍ</string>
+    <string name="settings_pairing_computer_hint">በጌትዌይዎ ተርሚናል ውስጥ %1$s ያሂዱ።</string>
+    <string name="settings_server_details_title">የአገልጋይ ዝርዝሮች</string>
+    <string name="settings_server_details_no_harnesses">ምንም የኮድ ወኪል አልተገኘም</string>
+    <string name="settings_server_details_harness_ready">ዝግጁ</string>
+    <string name="settings_server_details_harness_auth_required">መግባት ያስፈልጋል</string>
+    <string name="settings_server_details_harness_unavailable">አይገኝም</string>
+    <string name="settings_server_details_load_error">የኮድ ወኪል ዝርዝሮችን መጫን አልተቻለም</string>
+    <string name="settings_server_details_mcp">MCP አገልጋዮች</string>
+    <string name="settings_server_details_mcp_count">ከ%2$d ውስጥ %1$d ተገናኝቷል</string>
+    <string name="settings_server_details_accounts">መለያዎች እና ውህደቶች</string>
+    <string name="settings_server_details_skills">ክህሎቶች</string>
+    <string name="settings_server_details_account_counts">መለያዎች፦ %1$d · ውህደቶች፦ %2$d</string>
+    <string name="settings_server_details_load_server_error">የአገልጋይ ዝርዝሮችን መጫን አልተቻለም</string>
+    <string name="settings_server_details_paste_code">ኮዱን ለጥፍ</string>
+    <string name="settings_server_details_code">ኮድ</string>
+    <string name="settings_server_details_sign_in">ግባ</string>
+    <string name="settings_server_details_no_mcp">MCP አገልጋዮች የሉም</string>
+    <string name="settings_server_details_accounts_only">መለያዎች</string>
+    <string name="settings_server_details_no_accounts">መለያዎች የሉም</string>
+    <string name="settings_server_details_server_removed">አገልጋዩ ተወግዷል</string>
+    <string name="settings_server_details_mcp_sign_in_help">እነዚህን መሳሪያዎች ለመጠቀም ይግቡ። ይህ %1$s በአሳሽዎ ውስጥ ይከፍታል።</string>
+    <string name="settings_server_details_config_name">የውቅር ስም</string>
+    <string name="settings_server_details_connecting">በመገናኘት ላይ…</string>
+    <string name="settings_server_details_disconnect">ግንኙነቱን አቋርጥ</string>
+    <string name="settings_server_details_connect">አገናኝ</string>
+    <string name="settings_server_details_connection_failed">መገናኘት አልተቻለም</string>
+    <string name="settings_server_details_mcp_needs_sign_in">መግባት ያስፈልገዋል</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s እንዲገቡ ይፈልጋል</string>
+    <string name="settings_server_details_connection_failed_named">ከ%1$s ጋር መገናኘት አልተቻለም</string>
+    <string name="settings_server_details_sign_in_failed">ወደ %1$s መግባት አልተቻለም</string>
+    <string name="settings_server_details_mcp_change_failed">%1$s መቀየር አልተቻለም</string>
+    <string name="settings_server_details_api_key">API ቁልፍ</string>
+    <string name="settings_server_details_external">ውጫዊ</string>
+    <string name="settings_server_details_environment">አካባቢ</string>
+    <string name="settings_server_details_key_from_environment">ከ%1$s የተገኘ ቁልፍ</string>
+    <string name="settings_server_details_search_skills">ክህሎቶችን ፈልግ</string>
+    <string name="settings_server_details_no_skills">ክህሎቶች የሉም</string>
+    <string name="settings_server_details_no_results">ምንም ውጤት የለም</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d ክህሎት</item>
+        <item quantity="other">%1$d ክህሎቶች</item>
+    </plurals>
+    <string name="settings_general_title">አጠቃላይ</string>
+    <string name="settings_download_location">የማውረጃ ቦታ</string>
+    <string name="settings_download_default">የስርዓት ውርዶች</string>
+    <string name="settings_download_reset">የስርዓት ውርዶችን ተጠቀም</string>
+    <string name="settings_download_choose_folder">አቃፊ ምረጥ</string>
+    <string name="settings_download_folder_failed">አቃፊውን መክፈት አልተቻለም። ፋይሎችን ማስቀመጥ የምትችልበትን አቃፊ ምረጥ።</string>
+    <string name="settings_download_folder_unavailable">አቃፊው አይገኝም። ፋይሎች በውርዶች አቃፊ ይቀመጣሉ።</string>
+</resources>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Tashqi ko\'rinish</string>
+    <string name="settings_appearance_mode_header">Rejim</string>
+    <string name="settings_appearance_theme">Mavzu</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Mavzular</string>
+    <string name="settings_themes_preview_description">Suhbat matnini oldindan ko‘rish</string>
+    <string name="settings_themes_preview_user_message">Sessiya ekranini yaxshilashga yordam bering. Topganlaringizni ko‘rsating va o‘zgarishlarni tushuntiring.</string>
+    <string name="settings_themes_preview_reply">%1$s ichida joylashuv muammosini topdim. Suhbat matni va xabar yozish maydoni mavjud balandlikni bo‘lishadi, shuning uchun klaviatura bilan sinash foydali.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Til</string>
+    <string name="settings_language_system_default">Tizim standarti</string>
+    <string name="settings_language_search_placeholder">Tillarni qidirish</string>
+    <string name="settings_language_suggested_header">Tavsiya etilgan</string>
+    <string name="settings_language_all_header">Barcha tillar</string>
+    <string name="settings_language_no_matches">Mos tillar yo‘q</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Modellar</string>
+    <string name="settings_models_mode_hide">Yashirish</string>
+    <string name="settings_models_mode_only_show">Faqat ko‘rsatish</string>
+    <string name="settings_models_mode_hide_footer">Ishlatmaydigan modellaringizni o‘chiring.</string>
+    <string name="settings_models_mode_only_show_footer">Faqat ishlatadigan modellaringizni yoqing.</string>
+    <string name="settings_models_providers_header">Provayderlar</string>
+    <string name="settings_models_stale_header">Endi taklif etilmaydi</string>
+    <string name="settings_models_forget_unavailable">Mavjud bo‘lmagan modellarni unutish</string>
+    <string name="settings_models_show_every_model">Barcha modellarni ko\'rsatish</string>
+    <string name="settings_models_load_failed_title">Modellarni yuklab bo‘lmadi</string>
+    <string name="settings_models_summary_hidden">Yashirilgan</string>
+    <string name="settings_models_summary_all">Barchasi</string>
+    <string name="settings_models_summary_count">%2$d tadan %1$d ta</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Modellarni qidirish</string>
+    <string name="settings_models_show_provider">%1$s modellarini ko‘rsatish</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Bildirishnomalar</string>
+    <string name="settings_notifications_notify_about">Nima haqida xabar berish</string>
+    <string name="settings_notifications_level_all">Hammasi</string>
+    <string name="settings_notifications_level_attention">Faqat e’tiborim kerak bo‘lganda</string>
+    <string name="settings_notifications_off_footer">Sessiya yakunlanganda, savol berganda yoki ruxsat kerak bo‘lganda bildirishnoma oling.</string>
+    <string name="settings_notifications_blocked_footer">Android sozlamalarida LiNEBREAK uchun bildirishnomalar o‘chirilgan.</string>
+    <string name="settings_notifications_unsupported_footer">Bu server bildirishnomalarni qo‘llab-quvvatlamaydi. Kompyuteringizda LiNEBREAK’ni yangilang.</string>
+    <string name="settings_notifications_open_android_settings">Android sozlamalarini ochish</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Seanslar</string>
+    <string name="settings_sessions_composer_header">Xabar yozish</string>
+    <string name="settings_sessions_return_key_sends">Enter bilan yuborish</string>
+    <string name="settings_sessions_dictation">Ovozli kiritish</string>
+    <string name="settings_sessions_transcript_header">Suhbat matni</string>
+    <string name="settings_sessions_verbosity">Batafsillik</string>
+    <string name="settings_sessions_verbosity_low">Past</string>
+    <string name="settings_sessions_verbosity_medium">O‘rtacha</string>
+    <string name="settings_sessions_verbosity_high">Yuqori</string>
+    <string name="settings_sessions_verbosity_low_summary">Vosita chaqiruvlari bitta qatorga yig‘iladi.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Har bir vosita chaqiruvi alohida qatorda ko‘rsatiladi.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell buyruqlari, tahrirlar va fikrlarning tafsilotlari ham ko‘rsatiladi.</string>
+    <string name="settings_sessions_show_thinking">Fikrlashni ko‘rsatish</string>
+    <string name="settings_sessions_new_sessions_header">Yangi sessiyalar</string>
+    <string name="settings_sessions_server_default">Server standarti</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Yoqilgan</string>
+    <string name="settings_value_off">O‘chirilgan</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Ovoz balandligi</string>
+    <string name="settings_sound_effects_volume_description">Ovoz effektlari balandligi</string>
+    <string name="settings_sound_effects_send_sound">Yuborish ovozi</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Nima yangilik?</string>
+    <string name="settings_developer_title">Dasturchi</string>
+    <string name="settings_app_version">Versiya %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Versiya %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Serverni ko‘rsatish</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Ulangan</string>
+    <string name="settings_connection_status_slow">Sekin</string>
+    <string name="settings_connection_status_unstable">Beqaror</string>
+    <string name="settings_connection_status_reconnecting">Qayta ulanmoqda</string>
+    <string name="settings_connection_status_offline">Oflayn</string>
+    <string name="settings_connection_status_sign_in_failed">Kirish amalga oshmadi</string>
+    <string name="settings_connection_status_switching">Almashmoqda</string>
+    <string name="settings_connection_status_switching_to">%1$s ga almashmoqda</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d millisekund</item>
+        <item quantity="other">%1$s, %2$d millisekund</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Server</string>
+    <string name="settings_server_address">Manzil</string>
+    <string name="settings_server_connection">Ulanish</string>
+    <string name="settings_server_version">Versiya</string>
+    <string name="settings_server_edit_server">Serverni tahrirlash…</string>
+    <string name="settings_server_rename_server_ellipsis">Server nomini o\'zgartirish…</string>
+    <string name="settings_server_rename_title">Server nomini o\'zgartirish</string>
+    <string name="settings_server_rename_message">Bu nom faqat shu %1$s uchun ishlatiladi. “%2$s” uchun bo‘sh qoldiring.</string>
+    <string name="settings_server_status">Holat</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Serverlar</string>
+    <string name="settings_servers_edit_server">%1$s ni tahrirlash…</string>
+    <string name="settings_servers_rename_message">Bu nom faqat shu %1$s uchun ishlatiladi. Kompyuterdagi nomdan foydalanish uchun bo‘sh qoldiring.</string>
+    <string name="settings_servers_remove_title">%1$s olib tashlansinmi?</string>
+    <string name="settings_servers_remove_message">Bu %1$s da saqlangan manzil va parol o‘chiriladi. Serverdagi sessiyalarga ta’sir qilmaydi.</string>
+    <string name="settings_servers_remove_server">Serverni olib tashlash</string>
+    <string name="settings_servers_current_server_state">Joriy server, %1$s</string>
+    <string name="settings_servers_switch_label">Shu serverga o‘tish</string>
+    <string name="settings_servers_options_description">%1$s variantlari</string>
+    <string name="settings_servers_rename_menu">Nomini o\'zgartirish…</string>
+    <string name="settings_servers_edit_menu">Tahrirlash…</string>
+    <string name="settings_servers_remove_menu">Olib tashlash…</string>
+    <string name="settings_servers_add_server">Server qo\'shish</string>
+    <string name="settings_servers_scan_pairing_code">Juftlash kodini skanerlash</string>
+    <string name="settings_servers_enter_address">Manzilni kiritish</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Joylashtirish</string>
+    <string name="settings_pairing_no_camera_title">Kamera mavjud emas</string>
+    <string name="settings_pairing_no_camera_message">Kompyuteringizda `linebreak pair` chiqargan havolani nusxalab, shu yerga joylashtiring.</string>
+    <string name="settings_pairing_camera_off_title">Kameraga ruxsat berilmagan</string>
+    <string name="settings_pairing_camera_off_message">QR kodini skanerlash uchun Sozlamalarda kameraga ruxsat bering yoki `linebreak pair` chiqargan havolani joylashtiring.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Joylashtirish uchun hech narsa yo‘q</string>
+    <string name="settings_pairing_nothing_to_paste_message">Buferda juftlash havolasi yo‘q. linebreak pair chiqargan havolani nusxalab, qayta urinib ko‘ring.</string>
+    <string name="settings_pairing_point_camera">Kamerani QR kodiga qarating</string>
+    <string name="settings_pairing_paste_link">Juftlash havolasini joylashtirish</string>
+    <string name="settings_pairing_computer_hint">Shlyuzingizdagi terminalda %1$s buyrug‘ini ishga tushiring.</string>
+    <string name="settings_server_details_title">Server tafsilotlari</string>
+    <string name="settings_server_details_no_harnesses">Kodlash agentlari topilmadi</string>
+    <string name="settings_server_details_harness_ready">Tayyor</string>
+    <string name="settings_server_details_harness_auth_required">Kirish talab qilinadi</string>
+    <string name="settings_server_details_harness_unavailable">Mavjud emas</string>
+    <string name="settings_server_details_load_error">Kodlash agenti tafsilotlarini yuklab bo‘lmadi</string>
+    <string name="settings_server_details_mcp">MCP serverlari</string>
+    <string name="settings_server_details_mcp_count">%2$d tadan %1$d tasi ulangan</string>
+    <string name="settings_server_details_accounts">Hisoblar va integratsiyalar</string>
+    <string name="settings_server_details_skills">Ko‘nikmalar</string>
+    <string name="settings_server_details_account_counts">Hisoblar: %1$d · Integratsiyalar: %2$d</string>
+    <string name="settings_server_details_load_server_error">Server tafsilotlarini yuklab bo‘lmadi</string>
+    <string name="settings_server_details_paste_code">Kodni joylashtirish</string>
+    <string name="settings_server_details_code">Kod</string>
+    <string name="settings_server_details_sign_in">Kirish</string>
+    <string name="settings_server_details_no_mcp">MCP serverlari yo‘q</string>
+    <string name="settings_server_details_accounts_only">Hisoblar</string>
+    <string name="settings_server_details_no_accounts">Hisoblar yo‘q</string>
+    <string name="settings_server_details_server_removed">Server o‘chirildi</string>
+    <string name="settings_server_details_mcp_sign_in_help">Ushbu vositalardan foydalanish uchun kiring. Bu brauzeringizda %1$s ni ochadi.</string>
+    <string name="settings_server_details_config_name">Konfiguratsiya nomi</string>
+    <string name="settings_server_details_connecting">Ulanmoqda…</string>
+    <string name="settings_server_details_disconnect">Ulanishni uzing</string>
+    <string name="settings_server_details_connect">Ulanish</string>
+    <string name="settings_server_details_connection_failed">Ulanib bo‘lmadi</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Kirish kerak</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s ga kirishingiz kerak</string>
+    <string name="settings_server_details_connection_failed_named">%1$s ga ulanib bo‘lmadi</string>
+    <string name="settings_server_details_sign_in_failed">%1$s ga kirib bo‘lmadi</string>
+    <string name="settings_server_details_mcp_change_failed">%1$s ni o‘zgartirib bo‘lmadi</string>
+    <string name="settings_server_details_api_key">API kaliti</string>
+    <string name="settings_server_details_external">Tashqi</string>
+    <string name="settings_server_details_environment">Atrof-muhit</string>
+    <string name="settings_server_details_key_from_environment">%1$s dan olingan kalit</string>
+    <string name="settings_server_details_search_skills">Ko‘nikmalarni qidirish</string>
+    <string name="settings_server_details_no_skills">Ko‘nikmalar yo‘q</string>
+    <string name="settings_server_details_no_results">Natija yo‘q</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d ta ko‘nikma</item>
+        <item quantity="other">%1$d ta ko‘nikma</item>
+    </plurals>
+    <string name="settings_general_title">Umumiy</string>
+    <string name="settings_download_location">Yuklab olish joyi</string>
+    <string name="settings_download_default">Tizimning yuklamalar jildi</string>
+    <string name="settings_download_reset">Tizimning yuklamalar jildidan foydalanish</string>
+    <string name="settings_download_choose_folder">Jild tanlash</string>
+    <string name="settings_download_folder_failed">Jildni ochib bo‘lmadi. Fayllarni saqlash mumkin bo‘lgan jildni tanlang.</string>
+    <string name="settings_download_folder_unavailable">Bu jildga kirib bo‘lmaydi. Fayllar Yuklamalar jildida saqlanadi.</string>
+</resources>

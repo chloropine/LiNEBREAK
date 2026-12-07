@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" fill="none">
+  <polygon points="82.10,51.30 91.88,51.30 91.88,103.62 68.30,103.62 68.30,115.70 49.90,98.74 68.30,81.78 68.30,93.85 82.10,93.85" fill="#9EA09C"/>
+  <text x="128" y="108" font-family="'JetBrains Mono', 'Noto Sans Mono', 'SF Mono', ui-monospace, monospace" font-size="68" font-weight="700" letter-spacing="4">
+    <tspan fill="#EBECE7">LiNE</tspan><tspan fill="#9EA09C">BREAK</tspan>
+  </text>
+  <text x="131" y="148" font-family="'JetBrains Mono', 'Noto Sans Mono', 'SF Mono', ui-monospace, monospace" font-size="24" font-weight="400" letter-spacing="2" fill="#9EA09C">linebreak.cc</text>
+</svg>

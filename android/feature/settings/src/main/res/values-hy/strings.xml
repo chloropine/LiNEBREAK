@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Արտաքին տեսք</string>
+    <string name="settings_appearance_mode_header">Ռեժիմ</string>
+    <string name="settings_appearance_theme">Թեմա</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Թեմաներ</string>
+    <string name="settings_themes_preview_description">Սղագրության նախադիտում</string>
+    <string name="settings_themes_preview_user_message">Օգնիր բարելավել նիստի էկրանը։ Ցույց տուր՝ ինչ ես գտել, և բացատրիր փոփոխությունները։</string>
+    <string name="settings_themes_preview_reply">Դասավորության խնդիրը գտա %1$s-ում։ Սղագրությունն ու հաղորդագրության խմբագրիչը կիսում են հասանելի բարձրությունը, ուստի ստեղնաշարով կարելի է ստուգել՝ ինչպես է դասավորությունը դիմանում սահմանափակումներին։</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Լեզու</string>
+    <string name="settings_language_system_default">Համակարգի լռելյայնը</string>
+    <string name="settings_language_search_placeholder">Որոնել լեզուներ</string>
+    <string name="settings_language_suggested_header">Առաջարկված</string>
+    <string name="settings_language_all_header">Բոլոր լեզուները</string>
+    <string name="settings_language_no_matches">Համապատասխան լեզուներ չկան</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Մոդելներ</string>
+    <string name="settings_models_mode_hide">Թաքցնել</string>
+    <string name="settings_models_mode_only_show">Ցույց տալ միայն</string>
+    <string name="settings_models_mode_hide_footer">Անջատեք չօգտագործվող մոդելները։</string>
+    <string name="settings_models_mode_only_show_footer">Միացրեք միայն ձեր օգտագործած մոդելները։</string>
+    <string name="settings_models_providers_header">Մատակարարներ</string>
+    <string name="settings_models_stale_header">Այլևս չեն առաջարկվում</string>
+    <string name="settings_models_forget_unavailable">Մոռանալ անհասանելի մոդելները</string>
+    <string name="settings_models_show_every_model">Ցույց տալ բոլոր մոդելները</string>
+    <string name="settings_models_load_failed_title">Չհաջողվեց բեռնել մոդելները</string>
+    <string name="settings_models_summary_hidden">Թաքցված</string>
+    <string name="settings_models_summary_all">Բոլորը</string>
+    <string name="settings_models_summary_count">%2$d-ից %1$d-ը</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Որոնել մոդելներ</string>
+    <string name="settings_models_show_provider">Ցույց տալ %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Ծանուցումներ</string>
+    <string name="settings_notifications_notify_about">Ինչի մասին ծանուցել</string>
+    <string name="settings_notifications_level_all">Ամեն ինչ</string>
+    <string name="settings_notifications_level_attention">Միայն երբ իմ կարիքն ունի</string>
+    <string name="settings_notifications_off_footer">Ստացեք ծանուցում, երբ նիստն ավարտվում է, հարց է տալիս կամ թույլտվություն է պահանջում։</string>
+    <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում LiNEBREAK-ի ծանուցումներն անջատված են։</string>
+    <string name="settings_notifications_unsupported_footer">Այս սերվերը չի աջակցում ծանուցումներին։ Թարմացրեք LiNEBREAK-ը ձեր համակարգչում։</string>
+    <string name="settings_notifications_open_android_settings">Բացել Android-ի կարգավորումները</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Նիստեր</string>
+    <string name="settings_sessions_composer_header">Հաղորդագրության խմբագրիչ</string>
+    <string name="settings_sessions_return_key_sends">Ուղարկել Return ստեղնով</string>
+    <string name="settings_sessions_dictation">Թելադրում</string>
+    <string name="settings_sessions_transcript_header">Սղագրություն</string>
+    <string name="settings_sessions_verbosity">Մանրամասնություն</string>
+    <string name="settings_sessions_verbosity_low">Ցածր</string>
+    <string name="settings_sessions_verbosity_medium">Միջին</string>
+    <string name="settings_sessions_verbosity_high">Բարձր</string>
+    <string name="settings_sessions_verbosity_low_summary">Գործիքների կանչերը ծալվում են մեկ տողում։</string>
+    <string name="settings_sessions_verbosity_medium_summary">Գործիքի յուրաքանչյուր կանչ առանձին տողում է։</string>
+    <string name="settings_sessions_verbosity_high_summary">Ցույց են տրվում նաև Shell հրամանների, խմբագրումների և մտքերի մանրամասները։</string>
+    <string name="settings_sessions_show_thinking">Ցույց տալ մտածումը</string>
+    <string name="settings_sessions_new_sessions_header">Նոր նիստեր</string>
+    <string name="settings_sessions_server_default">Սերվերի լռելյայնը</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Միացված</string>
+    <string name="settings_value_off">Անջատված</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Ձայնի ուժգնություն</string>
+    <string name="settings_sound_effects_volume_description">Ձայնային էֆեկտների ուժգնություն</string>
+    <string name="settings_sound_effects_send_sound">Ուղարկման ձայն</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Ի՞նչ նորություն կա</string>
+    <string name="settings_developer_title">Մշակող</string>
+    <string name="settings_app_version">Տարբերակ %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Տարբերակ %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Ցույց տալ սերվերը</string>
+    <string name="settings_connection_milliseconds">%1$d մվ</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Կապված է</string>
+    <string name="settings_connection_status_slow">Դանդաղ</string>
+    <string name="settings_connection_status_unstable">Անկայուն</string>
+    <string name="settings_connection_status_reconnecting">Կապը վերահաստատվում է</string>
+    <string name="settings_connection_status_offline">Անցանց</string>
+    <string name="settings_connection_status_sign_in_failed">Մուտքը չհաջողվեց</string>
+    <string name="settings_connection_status_switching">Անցում է կատարվում</string>
+    <string name="settings_connection_status_switching_to">Անցում է կատարվում %1$s-ին</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d միլիվայրկյան</item>
+        <item quantity="other">%1$s, %2$d միլիվայրկյան</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Սերվեր</string>
+    <string name="settings_server_address">Հասցե</string>
+    <string name="settings_server_connection">Միացում</string>
+    <string name="settings_server_version">Տարբերակ</string>
+    <string name="settings_server_edit_server">Խմբագրել սերվերը…</string>
+    <string name="settings_server_rename_server_ellipsis">Վերանվանել սերվերը…</string>
+    <string name="settings_server_rename_title">Վերանվանել սերվերը</string>
+    <string name="settings_server_rename_message">Անունն օգտագործվում է միայն այս %1$s-ում։ Դատարկ թողեք՝ «%2$s» օգտագործելու համար։</string>
+    <string name="settings_server_status">Կարգավիճակ</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d մվ</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Սերվերներ</string>
+    <string name="settings_servers_edit_server">Խմբագրել %1$s…</string>
+    <string name="settings_servers_rename_message">Անունն օգտագործվում է միայն այս %1$s-ում։ Դատարկ թողեք՝ համակարգչի անունն օգտագործելու համար։</string>
+    <string name="settings_servers_remove_title">Հեռացնե՞լ %1$s-ը։</string>
+    <string name="settings_servers_remove_message">Հասցեն և գաղտնաբառը կհեռացվեն այս %1$s-ից։ Սերվերի նիստերը չեն փոխվի։</string>
+    <string name="settings_servers_remove_server">Հեռացնել սերվերը</string>
+    <string name="settings_servers_current_server_state">Ընթացիկ սերվեր՝ %1$s</string>
+    <string name="settings_servers_switch_label">Անցնել այս սերվերին</string>
+    <string name="settings_servers_options_description">%1$s-ի ընտրանքները</string>
+    <string name="settings_servers_rename_menu">Վերանվանել…</string>
+    <string name="settings_servers_edit_menu">Խմբագրել…</string>
+    <string name="settings_servers_remove_menu">Հեռացնել…</string>
+    <string name="settings_servers_add_server">Ավելացնել սերվեր</string>
+    <string name="settings_servers_scan_pairing_code">Սկանավորել զուգակցման կոդը</string>
+    <string name="settings_servers_enter_address">Մուտքագրել հասցեն</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Տեղադրել</string>
+    <string name="settings_pairing_no_camera_title">Տեսախցիկը հասանելի չէ</string>
+    <string name="settings_pairing_no_camera_message">Պատճենեք համակարգչում `linebreak pair` հրամանի ցուցադրած հղումը և տեղադրեք այստեղ։</string>
+    <string name="settings_pairing_camera_off_title">Տեսախցիկի հասանելիությունն անջատված է</string>
+    <string name="settings_pairing_camera_off_message">Կարգավորումներում թույլատրեք տեսախցիկի հասանելիությունը՝ QR կոդը սկանավորելու համար, կամ տեղադրեք `linebreak pair` հրամանի ցուցադրած հղումը։</string>
+    <string name="settings_pairing_nothing_to_paste_title">Տեղադրելու բան չկա</string>
+    <string name="settings_pairing_nothing_to_paste_message">Սեղմատախտակում զուգակցման հղում չկա։ Պատճենեք linebreak pair հրամանի ցուցադրած հղումը և կրկին փորձեք։</string>
+    <string name="settings_pairing_point_camera">Տեսախցիկն ուղղեք դեպի QR կոդը</string>
+    <string name="settings_pairing_paste_link">Տեղադրել զուգակցման հղումը</string>
+    <string name="settings_pairing_computer_hint">Գործարկեք %1$s ձեր դարպասի տերմինալում։</string>
+    <string name="settings_server_details_title">Սերվերի մանրամասներ</string>
+    <string name="settings_server_details_no_harnesses">Ծրագրավորման գործակալներ չեն գտնվել</string>
+    <string name="settings_server_details_harness_ready">Պատրաստ է</string>
+    <string name="settings_server_details_harness_auth_required">Պահանջվում է մուտք</string>
+    <string name="settings_server_details_harness_unavailable">Անհասանելի է</string>
+    <string name="settings_server_details_load_error">Չհաջողվեց բեռնել ծրագրավորման գործակալի մանրամասները</string>
+    <string name="settings_server_details_mcp">MCP սերվերներ</string>
+    <string name="settings_server_details_mcp_count">%2$d-ից %1$d-ը միացված է</string>
+    <string name="settings_server_details_accounts">Հաշիվներ և ինտեգրումներ</string>
+    <string name="settings_server_details_skills">Հմտություններ</string>
+    <string name="settings_server_details_account_counts">Հաշիվներ՝ %1$d · Ինտեգրումներ՝ %2$d</string>
+    <string name="settings_server_details_load_server_error">Չհաջողվեց բեռնել սերվերի մանրամասները</string>
+    <string name="settings_server_details_paste_code">Տեղադրել կոդը</string>
+    <string name="settings_server_details_code">Կոդ</string>
+    <string name="settings_server_details_sign_in">Մուտք գործել</string>
+    <string name="settings_server_details_no_mcp">MCP սերվերներ չկան</string>
+    <string name="settings_server_details_accounts_only">Հաշիվներ</string>
+    <string name="settings_server_details_no_accounts">Հաշիվներ չկան</string>
+    <string name="settings_server_details_server_removed">Սերվերը հեռացված է</string>
+    <string name="settings_server_details_mcp_sign_in_help">Մուտք գործեք՝ այս գործիքներն օգտագործելու համար։ Սա կբացի %1$s-ը ձեր բրաուզերում։</string>
+    <string name="settings_server_details_config_name">Կազմաձևման անուն</string>
+    <string name="settings_server_details_connecting">Միացում…</string>
+    <string name="settings_server_details_disconnect">Անջատել կապը</string>
+    <string name="settings_server_details_connect">Միացնել</string>
+    <string name="settings_server_details_connection_failed">Չհաջողվեց միանալ</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Անհրաժեշտ է մուտք</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s-ի համար անհրաժեշտ է մուտք գործել</string>
+    <string name="settings_server_details_connection_failed_named">Չհաջողվեց միանալ %1$s-ին</string>
+    <string name="settings_server_details_sign_in_failed">Չհաջողվեց մուտք գործել %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Չհաջողվեց փոխել %1$s-ը</string>
+    <string name="settings_server_details_api_key">API բանալի</string>
+    <string name="settings_server_details_external">Արտաքին</string>
+    <string name="settings_server_details_environment">Շրջակա միջավայր</string>
+    <string name="settings_server_details_key_from_environment">Բանալի %1$s-ից</string>
+    <string name="settings_server_details_search_skills">Որոնել հմտություններ</string>
+    <string name="settings_server_details_no_skills">Հմտություններ չկան</string>
+    <string name="settings_server_details_no_results">Արդյունքներ չկան</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d հմտություն</item>
+        <item quantity="other">%1$d հմտություն</item>
+    </plurals>
+    <string name="settings_general_title">Ընդհանուր</string>
+    <string name="settings_download_location">Ներբեռնումների տեղը</string>
+    <string name="settings_download_default">Համակարգի ներբեռնումների պանակ</string>
+    <string name="settings_download_reset">Օգտագործել համակարգի ներբեռնումների պանակը</string>
+    <string name="settings_download_choose_folder">Ընտրել պանակ</string>
+    <string name="settings_download_folder_failed">Չհաջողվեց բացել պանակը։ Ընտրեք պանակ, որտեղ կարող եք պահել ֆայլեր։</string>
+    <string name="settings_download_folder_unavailable">Այս պանակն անհասանելի է։ Ֆայլերը կպահվեն «Ներբեռնումներ» պանակում։</string>
+</resources>

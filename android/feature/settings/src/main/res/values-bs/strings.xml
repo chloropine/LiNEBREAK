@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Izgled</string>
+    <string name="settings_appearance_mode_header">Način rada</string>
+    <string name="settings_appearance_theme">Tema</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Teme</string>
+    <string name="settings_themes_preview_description">Pregled transkripta</string>
+    <string name="settings_themes_preview_user_message">Pomozi mi poboljšati ekran sesije. Pokaži mi šta pronađeš i objasni promjene.</string>
+    <string name="settings_themes_preview_reply">Pronašao sam problem s rasporedom u %1$s. Transkript i polje za poruku dijele dostupnu visinu, pa je tastatura dobar test za skučen prostor.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Jezik</string>
+    <string name="settings_language_system_default">Podrazumijevano u sistemu</string>
+    <string name="settings_language_search_placeholder">Pretraži jezike</string>
+    <string name="settings_language_suggested_header">Predloženo</string>
+    <string name="settings_language_all_header">Svi jezici</string>
+    <string name="settings_language_no_matches">Nema odgovarajućih jezika</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Modeli</string>
+    <string name="settings_models_mode_hide">Sakrij</string>
+    <string name="settings_models_mode_only_show">Prikaži samo</string>
+    <string name="settings_models_mode_hide_footer">Isključi modele koje ne koristiš.</string>
+    <string name="settings_models_mode_only_show_footer">Uključi samo modele koje koristiš.</string>
+    <string name="settings_models_providers_header">Provajderi</string>
+    <string name="settings_models_stale_header">Više nisu u ponudi</string>
+    <string name="settings_models_forget_unavailable">Zaboravi nedostupne modele</string>
+    <string name="settings_models_show_every_model">Prikaži sve modele</string>
+    <string name="settings_models_load_failed_title">Učitavanje modela nije uspjelo</string>
+    <string name="settings_models_summary_hidden">Skriveni</string>
+    <string name="settings_models_summary_all">Svi</string>
+    <string name="settings_models_summary_count">%1$d od %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Pretraži modele</string>
+    <string name="settings_models_show_provider">Prikaži %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Obavještenja</string>
+    <string name="settings_notifications_notify_about">Obavještavaj o</string>
+    <string name="settings_notifications_level_all">Sve</string>
+    <string name="settings_notifications_level_attention">Samo kad zahtijeva pažnju</string>
+    <string name="settings_notifications_off_footer">Primaj obavještenja kad sesija završi, postavi pitanje ili zatraži dozvolu.</string>
+    <string name="settings_notifications_blocked_footer">Obavještenja za LiNEBREAK su isključena u postavkama Androida.</string>
+    <string name="settings_notifications_unsupported_footer">Ovaj server ne podržava obavještenja. Ažuriraj LiNEBREAK na svom računaru.</string>
+    <string name="settings_notifications_open_android_settings">Otvori Android postavke</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Sesije</string>
+    <string name="settings_sessions_composer_header">Polje za poruku</string>
+    <string name="settings_sessions_return_key_sends">Enter šalje poruku</string>
+    <string name="settings_sessions_dictation">Diktiranje</string>
+    <string name="settings_sessions_transcript_header">Transkript</string>
+    <string name="settings_sessions_verbosity">Detaljnost</string>
+    <string name="settings_sessions_verbosity_low">Niska</string>
+    <string name="settings_sessions_verbosity_medium">Srednja</string>
+    <string name="settings_sessions_verbosity_high">Visoka</string>
+    <string name="settings_sessions_verbosity_low_summary">Pozivi alata se sažimaju u jedan red.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Svaki poziv alata ima svoj red.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell komande, uređivanja i misli također prikazuju detalje.</string>
+    <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
+    <string name="settings_sessions_new_sessions_header">Nove sesije</string>
+    <string name="settings_sessions_server_default">Podrazumijevano na serveru</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Uključeno</string>
+    <string name="settings_value_off">Isključeno</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Jačina zvuka</string>
+    <string name="settings_sound_effects_volume_description">Jačina zvučnih efekata</string>
+    <string name="settings_sound_effects_send_sound">Zvuk slanja</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Šta je novo</string>
+    <string name="settings_developer_title">Za programere</string>
+    <string name="settings_app_version">Verzija %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Verzija %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Prikaži server</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Povezano</string>
+    <string name="settings_connection_status_slow">Sporo</string>
+    <string name="settings_connection_status_unstable">Nestabilno</string>
+    <string name="settings_connection_status_reconnecting">Ponovno povezivanje</string>
+    <string name="settings_connection_status_offline">Van mreže</string>
+    <string name="settings_connection_status_sign_in_failed">Prijava nije uspjela</string>
+    <string name="settings_connection_status_switching">Prebacivanje</string>
+    <string name="settings_connection_status_switching_to">Prebacivanje na %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d milisekunda</item>
+        <item quantity="few">%1$s, %2$d milisekunde</item>
+        <item quantity="other">%1$s, %2$d milisekundi</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Server</string>
+    <string name="settings_server_address">Adresa</string>
+    <string name="settings_server_connection">Veza</string>
+    <string name="settings_server_version">Verzija</string>
+    <string name="settings_server_edit_server">Uredi server…</string>
+    <string name="settings_server_rename_server_ellipsis">Preimenuj server…</string>
+    <string name="settings_server_rename_title">Preimenuj server</string>
+    <string name="settings_server_rename_message">Samo ovaj %1$s koristi taj naziv. Ostavi prazno za „%2$s“.</string>
+    <string name="settings_server_status">Status</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Serveri</string>
+    <string name="settings_servers_edit_server">Uredi %1$s…</string>
+    <string name="settings_servers_rename_message">Samo ovaj %1$s koristi taj naziv. Ostavi prazno za naziv računara.</string>
+    <string name="settings_servers_remove_title">Ukloniti %1$s?</string>
+    <string name="settings_servers_remove_message">Ovo briše adresu i lozinku na ovom %1$s. Sesije na serveru ostaju nepromijenjene.</string>
+    <string name="settings_servers_remove_server">Ukloni server</string>
+    <string name="settings_servers_current_server_state">Trenutni server, %1$s</string>
+    <string name="settings_servers_switch_label">Prebaci se na ovaj server</string>
+    <string name="settings_servers_options_description">Opcije za %1$s</string>
+    <string name="settings_servers_rename_menu">Preimenuj…</string>
+    <string name="settings_servers_edit_menu">Uredi…</string>
+    <string name="settings_servers_remove_menu">Ukloni…</string>
+    <string name="settings_servers_add_server">Dodaj server</string>
+    <string name="settings_servers_scan_pairing_code">Skeniraj kod za uparivanje</string>
+    <string name="settings_servers_enter_address">Unesi adresu</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Zalijepi</string>
+    <string name="settings_pairing_no_camera_title">Kamera nije dostupna</string>
+    <string name="settings_pairing_no_camera_message">Kopiraj link koji `linebreak pair` ispiše na računaru, pa ga zalijepi ovdje.</string>
+    <string name="settings_pairing_camera_off_title">Pristup kameri je isključen</string>
+    <string name="settings_pairing_camera_off_message">Dozvoli pristup kameri u postavkama za skeniranje QR koda ili zalijepi link koji `linebreak pair` ispiše.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Nema sadržaja za lijepljenje</string>
+    <string name="settings_pairing_nothing_to_paste_message">U međuspremniku nema linka za uparivanje. Kopiraj link koji linebreak pair ispiše, pa pokušaj ponovo.</string>
+    <string name="settings_pairing_point_camera">Usmjeri kameru prema QR kodu</string>
+    <string name="settings_pairing_paste_link">Zalijepi link za uparivanje</string>
+    <string name="settings_pairing_computer_hint">Pokreni %1$s u terminalu na svom gatewayu.</string>
+    <string name="settings_server_details_title">Detalji servera</string>
+    <string name="settings_server_details_no_harnesses">Nema pronađenih agenata za kodiranje</string>
+    <string name="settings_server_details_harness_ready">Spreman</string>
+    <string name="settings_server_details_harness_auth_required">Potrebna prijava</string>
+    <string name="settings_server_details_harness_unavailable">Nedostupan</string>
+    <string name="settings_server_details_load_error">Nije moguće učitati detalje agenta za kodiranje</string>
+    <string name="settings_server_details_mcp">MCP serveri</string>
+    <string name="settings_server_details_mcp_count">Povezano %1$d od %2$d</string>
+    <string name="settings_server_details_accounts">Računi i integracije</string>
+    <string name="settings_server_details_skills">Vještine</string>
+    <string name="settings_server_details_account_counts">Računi: %1$d · Integracije: %2$d</string>
+    <string name="settings_server_details_load_server_error">Nije moguće učitati detalje servera</string>
+    <string name="settings_server_details_paste_code">Zalijepi kod</string>
+    <string name="settings_server_details_code">Kod</string>
+    <string name="settings_server_details_sign_in">Prijavi se</string>
+    <string name="settings_server_details_no_mcp">Nema MCP servera</string>
+    <string name="settings_server_details_accounts_only">Računi</string>
+    <string name="settings_server_details_no_accounts">Nema računa</string>
+    <string name="settings_server_details_server_removed">Server je uklonjen</string>
+    <string name="settings_server_details_mcp_sign_in_help">Prijavi se da koristiš ove alate. Ovo otvara %1$s u tvom pregledniku.</string>
+    <string name="settings_server_details_config_name">Naziv konfiguracije</string>
+    <string name="settings_server_details_connecting">Povezivanje…</string>
+    <string name="settings_server_details_disconnect">Prekini vezu</string>
+    <string name="settings_server_details_connect">Poveži</string>
+    <string name="settings_server_details_connection_failed">Povezivanje nije uspjelo</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Potrebna prijava</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s zahtijeva prijavu</string>
+    <string name="settings_server_details_connection_failed_named">Povezivanje na %1$s nije uspjelo</string>
+    <string name="settings_server_details_sign_in_failed">Prijava na %1$s nije uspjela</string>
+    <string name="settings_server_details_mcp_change_failed">Nije moguće promijeniti %1$s</string>
+    <string name="settings_server_details_api_key">API ključ</string>
+    <string name="settings_server_details_external">Vanjsko</string>
+    <string name="settings_server_details_environment">Okruženje</string>
+    <string name="settings_server_details_key_from_environment">Ključ iz %1$s</string>
+    <string name="settings_server_details_search_skills">Pretraži vještine</string>
+    <string name="settings_server_details_no_skills">Nema vještina</string>
+    <string name="settings_server_details_no_results">Nema rezultata</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d vještina</item>
+        <item quantity="few">%1$d vještine</item>
+        <item quantity="other">%1$d vještina</item>
+    </plurals>
+    <string name="settings_general_title">Općenito</string>
+    <string name="settings_download_location">Lokacija preuzimanja</string>
+    <string name="settings_download_default">Sistemska mapa za preuzimanja</string>
+    <string name="settings_download_reset">Koristi sistemsku mapu za preuzimanja</string>
+    <string name="settings_download_choose_folder">Odaberi mapu</string>
+    <string name="settings_download_folder_failed">Mapu nije moguće otvoriti. Odaberite mapu u koju možete spremati datoteke.</string>
+    <string name="settings_download_folder_unavailable">Ova mapa nije dostupna. Datoteke će se spremati u mapu Preuzimanja.</string>
+</resources>

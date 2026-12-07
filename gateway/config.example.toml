@@ -1,0 +1,29 @@
+[server]
+listen = "127.0.0.1:4096"
+# For Android, set this to a gateway origin reachable from the phone.
+urls = ["http://127.0.0.1:4096"]
+# All detected adapters (OpenCode, AntiGravity, Claude and Codex) can
+# discover terminal sessions under these directories. Relative paths resolve
+# from this config file. A harness's own workspace_roots replaces this list.
+# workspace_roots = ["/absolute/path/to/projects", "/another/workspace"]
+# data_dir defaults to ~/.linebreak
+
+[auth.basic]
+username = "mobile"
+password_env = "LINEBREAK_BASIC_PASSWORD"
+
+# Alternatively enable Bearer with a token from the service environment.
+# [auth.bearer]
+# token_env = "LINEBREAK_BEARER_TOKEN"
+
+# --enable-mock uses the working directory when neither level sets roots.
+# To opt in through config, uncomment this table and set an existing directory.
+# [harnesses.mock]
+# workspace_roots = ["/absolute/path/to/workspace"]
+
+# The user service captures PATH at install. Optional ~/.linebreak/env (mode
+# 0600) supplies KEY=value assignments for gateway auth and adapter runtimes.
+# A per-harness override can narrow the inherited scope, including [] for none.
+# [harnesses.opencode]
+# workspace_roots = ["/absolute/path/to/workspace"]
+# skill_dirs = [".agents/skills"] # Existing <skill>/SKILL.md metadata at the selected location.

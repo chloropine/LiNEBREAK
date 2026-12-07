@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">外观</string>
+    <string name="settings_appearance_mode_header">模式</string>
+    <string name="settings_appearance_theme">主题</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">主题</string>
+    <string name="settings_themes_preview_description">对话记录预览</string>
+    <string name="settings_themes_preview_user_message">帮我改进会话界面。告诉我发现了什么，并说明改动。</string>
+    <string name="settings_themes_preview_reply">我在 %1$s 中找到了布局问题。对话记录和输入框共用可用高度，所以弹出键盘很适合做压力测试。</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_system_default">系统默认</string>
+    <string name="settings_language_search_placeholder">搜索语言</string>
+    <string name="settings_language_suggested_header">建议</string>
+    <string name="settings_language_all_header">所有语言</string>
+    <string name="settings_language_no_matches">没有匹配的语言</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">模型</string>
+    <string name="settings_models_mode_hide">隐藏</string>
+    <string name="settings_models_mode_only_show">仅显示</string>
+    <string name="settings_models_mode_hide_footer">关闭你不用的模型。</string>
+    <string name="settings_models_mode_only_show_footer">只开启你使用的模型。</string>
+    <string name="settings_models_providers_header">提供商</string>
+    <string name="settings_models_stale_header">已停止提供</string>
+    <string name="settings_models_forget_unavailable">忘记不可用的模型</string>
+    <string name="settings_models_show_every_model">显示所有模型</string>
+    <string name="settings_models_load_failed_title">无法加载模型</string>
+    <string name="settings_models_summary_hidden">已隐藏</string>
+    <string name="settings_models_summary_all">全部</string>
+    <string name="settings_models_summary_count">%1$d / %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">搜索模型</string>
+    <string name="settings_models_show_provider">显示 %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">通知</string>
+    <string name="settings_notifications_notify_about">通知内容</string>
+    <string name="settings_notifications_level_all">全部</string>
+    <string name="settings_notifications_level_attention">仅在需要我时</string>
+    <string name="settings_notifications_off_footer">会话完成、提出问题或需要权限时接收通知。</string>
+    <string name="settings_notifications_blocked_footer">已在 Android 设置中关闭 LiNEBREAK 的通知。</string>
+    <string name="settings_notifications_unsupported_footer">此服务器不支持通知。请在电脑上更新 LiNEBREAK。</string>
+    <string name="settings_notifications_open_android_settings">打开 Android 设置</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">会话</string>
+    <string name="settings_sessions_composer_header">输入框</string>
+    <string name="settings_sessions_return_key_sends">回车键发送</string>
+    <string name="settings_sessions_dictation">听写</string>
+    <string name="settings_sessions_transcript_header">对话记录</string>
+    <string name="settings_sessions_verbosity">详细程度</string>
+    <string name="settings_sessions_verbosity_low">低</string>
+    <string name="settings_sessions_verbosity_medium">中</string>
+    <string name="settings_sessions_verbosity_high">高</string>
+    <string name="settings_sessions_verbosity_low_summary">工具调用折叠为一行。</string>
+    <string name="settings_sessions_verbosity_medium_summary">每次工具调用单独占一行。</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell 命令、编辑和思考也会显示详情。</string>
+    <string name="settings_sessions_show_thinking">显示思考过程</string>
+    <string name="settings_sessions_new_sessions_header">新建会话</string>
+    <string name="settings_sessions_server_default">服务器默认</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">开启</string>
+    <string name="settings_value_off">关闭</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">音量</string>
+    <string name="settings_sound_effects_volume_description">音效音量</string>
+    <string name="settings_sound_effects_send_sound">发送音效</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">最新动态</string>
+    <string name="settings_developer_title">开发者</string>
+    <string name="settings_app_version">版本 %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">版本 %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">显示服务器</string>
+    <string name="settings_connection_milliseconds">%1$d 毫秒</string>
+    <string name="settings_connection_card_value_description">%1$s，%2$s，%3$s</string>
+    <string name="settings_connection_status_connected">已连接</string>
+    <string name="settings_connection_status_slow">缓慢</string>
+    <string name="settings_connection_status_unstable">不稳定</string>
+    <string name="settings_connection_status_reconnecting">正在重新连接</string>
+    <string name="settings_connection_status_offline">离线</string>
+    <string name="settings_connection_status_sign_in_failed">登录失败</string>
+    <string name="settings_connection_status_switching">正在切换</string>
+    <string name="settings_connection_status_switching_to">正在切换到 %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s，HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="other">%1$s，%2$d 毫秒</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">服务器</string>
+    <string name="settings_server_address">地址</string>
+    <string name="settings_server_connection">连接</string>
+    <string name="settings_server_version">版本</string>
+    <string name="settings_server_edit_server">编辑服务器…</string>
+    <string name="settings_server_rename_server_ellipsis">重命名服务器…</string>
+    <string name="settings_server_rename_title">重命名服务器</string>
+    <string name="settings_server_rename_message">此名称仅在此 %1$s 上使用。留空则使用“%2$s”。</string>
+    <string name="settings_server_status">状态</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d 毫秒</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">服务器</string>
+    <string name="settings_servers_edit_server">编辑 %1$s…</string>
+    <string name="settings_servers_rename_message">此名称仅在此 %1$s 上使用。留空则使用电脑的名称。</string>
+    <string name="settings_servers_remove_title">移除 %1$s？</string>
+    <string name="settings_servers_remove_message">这会清除此 %1$s 上保存的地址和密码。服务器上的会话不受影响。</string>
+    <string name="settings_servers_remove_server">移除服务器</string>
+    <string name="settings_servers_current_server_state">当前服务器，%1$s</string>
+    <string name="settings_servers_switch_label">切换到此服务器</string>
+    <string name="settings_servers_options_description">%1$s 的选项</string>
+    <string name="settings_servers_rename_menu">重命名…</string>
+    <string name="settings_servers_edit_menu">编辑…</string>
+    <string name="settings_servers_remove_menu">移除…</string>
+    <string name="settings_servers_add_server">添加服务器</string>
+    <string name="settings_servers_scan_pairing_code">扫描配对码</string>
+    <string name="settings_servers_enter_address">输入地址</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">粘贴</string>
+    <string name="settings_pairing_no_camera_title">无可用相机</string>
+    <string name="settings_pairing_no_camera_message">复制电脑上 `linebreak pair` 输出的链接，然后粘贴到这里。</string>
+    <string name="settings_pairing_camera_off_title">相机权限未开启</string>
+    <string name="settings_pairing_camera_off_message">在设置中允许使用相机以扫描二维码，或粘贴 `linebreak pair` 输出的链接。</string>
+    <string name="settings_pairing_nothing_to_paste_title">没有可粘贴的内容</string>
+    <string name="settings_pairing_nothing_to_paste_message">剪贴板中没有配对链接。复制 linebreak pair 输出的链接，然后再试一次。</string>
+    <string name="settings_pairing_point_camera">将相机对准二维码</string>
+    <string name="settings_pairing_paste_link">粘贴配对链接</string>
+    <string name="settings_pairing_computer_hint">在网关的终端中运行 %1$s。</string>
+    <string name="settings_server_details_title">服务器详情</string>
+    <string name="settings_server_details_no_harnesses">未找到编程智能体</string>
+    <string name="settings_server_details_harness_ready">已就绪</string>
+    <string name="settings_server_details_harness_auth_required">需要登录</string>
+    <string name="settings_server_details_harness_unavailable">不可用</string>
+    <string name="settings_server_details_load_error">无法加载编程智能体详情</string>
+    <string name="settings_server_details_mcp">MCP 服务器</string>
+    <string name="settings_server_details_mcp_count">已连接 %1$d/%2$d</string>
+    <string name="settings_server_details_accounts">账户与集成</string>
+    <string name="settings_server_details_skills">技能</string>
+    <string name="settings_server_details_account_counts">账户：%1$d · 集成：%2$d</string>
+    <string name="settings_server_details_load_server_error">无法加载服务器详情</string>
+    <string name="settings_server_details_paste_code">粘贴授权码</string>
+    <string name="settings_server_details_code">授权码</string>
+    <string name="settings_server_details_sign_in">登录</string>
+    <string name="settings_server_details_no_mcp">暂无 MCP 服务器</string>
+    <string name="settings_server_details_accounts_only">账户</string>
+    <string name="settings_server_details_no_accounts">暂无账户</string>
+    <string name="settings_server_details_server_removed">服务器已移除</string>
+    <string name="settings_server_details_mcp_sign_in_help">登录后即可使用这些工具。这将在浏览器中打开 %1$s。</string>
+    <string name="settings_server_details_config_name">配置名称</string>
+    <string name="settings_server_details_connecting">正在连接…</string>
+    <string name="settings_server_details_disconnect">断开连接</string>
+    <string name="settings_server_details_connect">连接</string>
+    <string name="settings_server_details_connection_failed">无法连接</string>
+    <string name="settings_server_details_mcp_needs_sign_in">需要登录</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s 需要你登录</string>
+    <string name="settings_server_details_connection_failed_named">无法连接到 %1$s</string>
+    <string name="settings_server_details_sign_in_failed">无法登录 %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">无法更改 %1$s</string>
+    <string name="settings_server_details_api_key">API 密钥</string>
+    <string name="settings_server_details_external">外部</string>
+    <string name="settings_server_details_environment">环境</string>
+    <string name="settings_server_details_key_from_environment">密钥来自 %1$s</string>
+    <string name="settings_server_details_search_skills">搜索技能</string>
+    <string name="settings_server_details_no_skills">暂无技能</string>
+    <string name="settings_server_details_no_results">无结果</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="other">%1$d 个技能</item>
+    </plurals>
+    <string name="settings_general_title">通用</string>
+    <string name="settings_download_location">下载位置</string>
+    <string name="settings_download_default">系统下载文件夹</string>
+    <string name="settings_download_reset">使用系统下载文件夹</string>
+    <string name="settings_download_choose_folder">选择文件夹</string>
+    <string name="settings_download_folder_failed">无法打开此文件夹。请选择可保存文件的文件夹。</string>
+    <string name="settings_download_folder_unavailable">此文件夹不可用。文件将保存到“下载”文件夹。</string>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The language this file is written in, as a language code: en, de, ja, pt-BR. Dates and
+         numbers are written in it, so they match the text around them. -->
+    <string name="core_language_tag">fi</string>
+
+    <!-- Alert text fields -->
+    <string name="core_alert_text_field_clear_description">Tyhjennä teksti</string>
+
+    <!-- Text field -->
+    <string name="core_text_field_invalid_input_description">Virheellinen syöte</string>
+    <!-- Session list grouping -->
+    <!-- Experimental features -->
+    <string name="core_agent_selection_title">Agentin valinta</string>
+    <string name="core_hide_unused_models">Piilota käyttämättömät mallit</string>
+    <string name="core_sound_effects">Äänitehosteet</string>
+    <string name="core_in_app_browser">Sovelluksen sisäinen selain</string>
+
+    <!-- Themes and appearance -->
+    <string name="core_theme_system_title">Järjestelmä</string>
+    <string name="core_appearance_color_scheme_system_title">Järjestelmä</string>
+    <string name="core_appearance_color_scheme_light_title">Vaalea</string>
+    <string name="core_appearance_color_scheme_dark_title">Tumma</string>
+
+    <!-- Attachment file types and sizes -->
+    <string name="core_attachment_file_label">Tiedosto</string>
+    <!-- %1$s is the file type, such as "PDF"; %2$s is its size, such as "12 KB". -->
+    <string name="core_attachment_subtitle">%1$s · %2$s</string>
+    <string name="core_byte_count_zero">0 kt</string>
+    <plurals name="core_byte_count_bytes">
+        <item quantity="one">%1$s tavu</item>
+        <item quantity="other">%1$s tavua</item>
+    </plurals>
+    <string name="core_byte_count_kilobytes">%1$s kt</string>
+    <string name="core_byte_count_megabytes">%1$s Mt</string>
+    <string name="core_byte_count_gigabytes">%1$s Gt</string>
+    <string name="core_byte_count_terabytes">%1$s Tt</string>
+    <string name="core_byte_count_petabytes">%1$s Pt</string>
+
+    <!-- Composer file staging -->
+    <string name="core_file_too_large">Tiedosto on liian suuri</string>
+    <string name="core_staging_folder_create_failed">Väliaikaiskansion luonti epäonnistui</string>
+
+    <!-- Clipboard item labels -->
+    <string name="core_clipboard_url_label">URL</string>
+    <string name="core_clipboard_text_label">Teksti</string>
+
+    <!-- This device, as it appears inside sentences: “this phone”, “your tablet”. -->
+    <string name="core_this_device_name_phone">puhelin</string>
+    <string name="core_this_device_name_tablet">tabletti</string>
+    <string name="core_this_device_casual_name_phone">puhelin</string>
+    <string name="core_this_device_casual_name_tablet">tabletti</string>
+</resources>

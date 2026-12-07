@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp"
+    android:viewportWidth="288" android:viewportHeight="288">
+    <!-- Center the return mark within the splash screen's 160dp safe circle. -->
+    <group android:pivotX="46.435" android:pivotY="50"
+        android:scaleX="3.6" android:scaleY="3.6"
+        android:translateX="97.565" android:translateY="94">
+        <path android:fillColor="@color/launch_mark"
+            android:pathData="M52.48,32.64 L57.75,32.64 L57.75,60.85 L45.04,60.85 L45.04,67.36 L35.12,58.21 L45.04,49.07 L45.04,55.58 L52.48,55.58z" />
+    </group>
+</vector>

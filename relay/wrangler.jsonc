@@ -1,0 +1,24 @@
+{
+	"name": "linebreak-relay",
+	"main": "src/worker.mjs",
+	"compatibility_date": "2026-12-03",
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [
+		{
+			"pattern": "relay.linebreak.cc",
+			"custom_domain": true
+		}
+	],
+	"observability": {
+		"enabled": false
+	},
+	"logpush": false,
+	"kv_namespaces": [
+		{
+			"binding": "PUSH_TOKENS",
+			"id": "941c63340b2542be90398819f78dd600",
+			"remote": true
+		}
+	]
+}

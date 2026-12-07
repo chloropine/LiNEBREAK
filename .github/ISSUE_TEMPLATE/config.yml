@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: LiNEBREAK community
+    url: https://www.reddit.com/r/LiNEB/
+    about: Ask general questions and discuss LiNEBREAK on Reddit.
+  - name: Private vulnerability report
+    url: https://github.com/chloropine/LiNEBREAK/security/advisories/new
+    about: Report security vulnerabilities privately.

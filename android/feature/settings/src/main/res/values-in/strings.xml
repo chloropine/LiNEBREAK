@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Tampilan</string>
+    <string name="settings_appearance_mode_header">Mode</string>
+    <string name="settings_appearance_theme">Tema</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Tema</string>
+    <string name="settings_themes_preview_description">Pratinjau transkrip</string>
+    <string name="settings_themes_preview_user_message">Bantu saya memperbaiki layar sesi. Tunjukkan temuan Anda dan jelaskan perubahannya.</string>
+    <string name="settings_themes_preview_reply">Saya menemukan masalah tata letak di %1$s. Transkrip dan kolom pesan berbagi ruang vertikal, jadi keyboard cocok untuk menguji batasnya.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_system_default">Bawaan sistem</string>
+    <string name="settings_language_search_placeholder">Cari bahasa</string>
+    <string name="settings_language_suggested_header">Disarankan</string>
+    <string name="settings_language_all_header">Semua bahasa</string>
+    <string name="settings_language_no_matches">Tidak ada bahasa yang cocok</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Model</string>
+    <string name="settings_models_mode_hide">Sembunyikan</string>
+    <string name="settings_models_mode_only_show">Hanya tampilkan</string>
+    <string name="settings_models_mode_hide_footer">Nonaktifkan model yang tidak Anda gunakan.</string>
+    <string name="settings_models_mode_only_show_footer">Aktifkan hanya model yang Anda gunakan.</string>
+    <string name="settings_models_providers_header">Penyedia</string>
+    <string name="settings_models_stale_header">Tidak lagi tersedia</string>
+    <string name="settings_models_forget_unavailable">Lupakan model yang tidak tersedia</string>
+    <string name="settings_models_show_every_model">Tampilkan semua model</string>
+    <string name="settings_models_load_failed_title">Gagal memuat model</string>
+    <string name="settings_models_summary_hidden">Disembunyikan</string>
+    <string name="settings_models_summary_all">Semua</string>
+    <string name="settings_models_summary_count">%1$d dari %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Cari model</string>
+    <string name="settings_models_show_provider">Tampilkan %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Notifikasi</string>
+    <string name="settings_notifications_notify_about">Beri tahu tentang</string>
+    <string name="settings_notifications_level_all">Semuanya</string>
+    <string name="settings_notifications_level_attention">Hanya saat memerlukan saya</string>
+    <string name="settings_notifications_off_footer">Dapatkan notifikasi saat sesi selesai, mengajukan pertanyaan, atau memerlukan izin.</string>
+    <string name="settings_notifications_blocked_footer">Notifikasi untuk LiNEBREAK dinonaktifkan di pengaturan Android.</string>
+    <string name="settings_notifications_unsupported_footer">Server ini tidak mendukung notifikasi. Perbarui LiNEBREAK di komputer Anda.</string>
+    <string name="settings_notifications_open_android_settings">Buka pengaturan Android</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Sesi</string>
+    <string name="settings_sessions_composer_header">Kolom pesan</string>
+    <string name="settings_sessions_return_key_sends">Tombol Enter untuk mengirim</string>
+    <string name="settings_sessions_dictation">Dikte</string>
+    <string name="settings_sessions_transcript_header">Transkrip</string>
+    <string name="settings_sessions_verbosity">Tingkat detail</string>
+    <string name="settings_sessions_verbosity_low">Rendah</string>
+    <string name="settings_sessions_verbosity_medium">Sedang</string>
+    <string name="settings_sessions_verbosity_high">Tinggi</string>
+    <string name="settings_sessions_verbosity_low_summary">Pemanggilan alat diringkas menjadi satu baris.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Setiap pemanggilan alat mendapat baris sendiri.</string>
+    <string name="settings_sessions_verbosity_high_summary">Perintah shell, pengeditan, dan pemikiran juga menampilkan detailnya.</string>
+    <string name="settings_sessions_show_thinking">Tampilkan pemikiran</string>
+    <string name="settings_sessions_new_sessions_header">Sesi baru</string>
+    <string name="settings_sessions_server_default">Bawaan server</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Aktif</string>
+    <string name="settings_value_off">Nonaktif</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Volume</string>
+    <string name="settings_sound_effects_volume_description">Volume efek suara</string>
+    <string name="settings_sound_effects_send_sound">Suara saat mengirim</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Yang baru</string>
+    <string name="settings_developer_title">Pengembang</string>
+    <string name="settings_app_version">Versi %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Versi %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Tampilkan server</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Terhubung</string>
+    <string name="settings_connection_status_slow">Lambat</string>
+    <string name="settings_connection_status_unstable">Tidak stabil</string>
+    <string name="settings_connection_status_reconnecting">Menghubungkan kembali</string>
+    <string name="settings_connection_status_offline">Luring</string>
+    <string name="settings_connection_status_sign_in_failed">Gagal masuk</string>
+    <string name="settings_connection_status_switching">Beralih</string>
+    <string name="settings_connection_status_switching_to">Beralih ke %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="other">%1$s, %2$d milidetik</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Server</string>
+    <string name="settings_server_address">Alamat</string>
+    <string name="settings_server_connection">Koneksi</string>
+    <string name="settings_server_version">Versi</string>
+    <string name="settings_server_edit_server">Sunting server…</string>
+    <string name="settings_server_rename_server_ellipsis">Ganti nama server…</string>
+    <string name="settings_server_rename_title">Ganti nama server</string>
+    <string name="settings_server_rename_message">Nama ini hanya dipakai di %1$s ini. Kosongkan untuk memakai “%2$s”.</string>
+    <string name="settings_server_status">Status</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Server</string>
+    <string name="settings_servers_edit_server">Sunting %1$s…</string>
+    <string name="settings_servers_rename_message">Nama ini hanya dipakai di %1$s ini. Kosongkan untuk memakai nama komputer.</string>
+    <string name="settings_servers_remove_title">Hapus %1$s?</string>
+    <string name="settings_servers_remove_message">Alamat dan kata sandi akan dihapus dari %1$s ini. Sesi di server tidak terpengaruh.</string>
+    <string name="settings_servers_remove_server">Hapus server</string>
+    <string name="settings_servers_current_server_state">Server saat ini, %1$s</string>
+    <string name="settings_servers_switch_label">Beralih ke server ini</string>
+    <string name="settings_servers_options_description">Opsi %1$s</string>
+    <string name="settings_servers_rename_menu">Ganti nama…</string>
+    <string name="settings_servers_edit_menu">Sunting…</string>
+    <string name="settings_servers_remove_menu">Hapus…</string>
+    <string name="settings_servers_add_server">Tambah server</string>
+    <string name="settings_servers_scan_pairing_code">Pindai kode pemasangan</string>
+    <string name="settings_servers_enter_address">Masukkan alamat</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Tempel</string>
+    <string name="settings_pairing_no_camera_title">Kamera tidak tersedia</string>
+    <string name="settings_pairing_no_camera_message">Salin tautan yang ditampilkan `linebreak pair` di komputer Anda, lalu tempel di sini.</string>
+    <string name="settings_pairing_camera_off_title">Akses kamera nonaktif</string>
+    <string name="settings_pairing_camera_off_message">Izinkan akses kamera di Pengaturan untuk memindai kode QR, atau tempel tautan yang ditampilkan `linebreak pair`.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Tidak ada yang bisa ditempel</string>
+    <string name="settings_pairing_nothing_to_paste_message">Papan klip Anda tidak berisi tautan pemasangan. Salin tautan yang ditampilkan linebreak pair, lalu coba lagi.</string>
+    <string name="settings_pairing_point_camera">Arahkan kamera ke kode QR</string>
+    <string name="settings_pairing_paste_link">Tempel tautan pemasangan</string>
+    <string name="settings_pairing_computer_hint">Jalankan %1$s di terminal pada gateway Anda.</string>
+    <string name="settings_server_details_title">Detail server</string>
+    <string name="settings_server_details_no_harnesses">Tidak ada agen kode ditemukan</string>
+    <string name="settings_server_details_harness_ready">Siap</string>
+    <string name="settings_server_details_harness_auth_required">Perlu masuk</string>
+    <string name="settings_server_details_harness_unavailable">Tidak tersedia</string>
+    <string name="settings_server_details_load_error">Gagal memuat detail agen kode</string>
+    <string name="settings_server_details_mcp">Server MCP</string>
+    <string name="settings_server_details_mcp_count">%1$d dari %2$d terhubung</string>
+    <string name="settings_server_details_accounts">Akun dan integrasi</string>
+    <string name="settings_server_details_skills">Keahlian</string>
+    <string name="settings_server_details_account_counts">Akun: %1$d · Integrasi: %2$d</string>
+    <string name="settings_server_details_load_server_error">Gagal memuat detail server</string>
+    <string name="settings_server_details_paste_code">Tempel kode</string>
+    <string name="settings_server_details_code">Kode</string>
+    <string name="settings_server_details_sign_in">Masuk</string>
+    <string name="settings_server_details_no_mcp">Tidak ada server MCP</string>
+    <string name="settings_server_details_accounts_only">Akun</string>
+    <string name="settings_server_details_no_accounts">Tidak ada akun</string>
+    <string name="settings_server_details_server_removed">Server dihapus</string>
+    <string name="settings_server_details_mcp_sign_in_help">Masuk untuk menggunakan alat ini. Ini akan membuka %1$s di peramban Anda.</string>
+    <string name="settings_server_details_config_name">Nama konfigurasi</string>
+    <string name="settings_server_details_connecting">Menghubungkan…</string>
+    <string name="settings_server_details_disconnect">Putuskan</string>
+    <string name="settings_server_details_connect">Hubungkan</string>
+    <string name="settings_server_details_connection_failed">Gagal terhubung</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Perlu masuk</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s memerlukan Anda untuk masuk</string>
+    <string name="settings_server_details_connection_failed_named">Gagal terhubung ke %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Gagal masuk ke %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Gagal mengubah %1$s</string>
+    <string name="settings_server_details_api_key">Kunci API</string>
+    <string name="settings_server_details_external">Eksternal</string>
+    <string name="settings_server_details_environment">Lingkungan</string>
+    <string name="settings_server_details_key_from_environment">Kunci dari %1$s</string>
+    <string name="settings_server_details_search_skills">Cari keahlian</string>
+    <string name="settings_server_details_no_skills">Tidak ada keahlian</string>
+    <string name="settings_server_details_no_results">Tidak ada hasil</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="other">%1$d keahlian</item>
+    </plurals>
+    <string name="settings_general_title">Umum</string>
+    <string name="settings_download_location">Lokasi Unduhan</string>
+    <string name="settings_download_default">Unduhan sistem</string>
+    <string name="settings_download_reset">Gunakan folder unduhan sistem</string>
+    <string name="settings_download_choose_folder">Pilih folder</string>
+    <string name="settings_download_folder_failed">Folder tidak dapat dibuka. Pilih folder tempat Anda dapat menyimpan file.</string>
+    <string name="settings_download_folder_unavailable">Folder ini tidak tersedia. File akan disimpan di Unduhan.</string>
+</resources>

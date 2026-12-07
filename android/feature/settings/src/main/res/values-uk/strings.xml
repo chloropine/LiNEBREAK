@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Зовнішній вигляд</string>
+    <string name="settings_appearance_mode_header">Режим</string>
+    <string name="settings_appearance_theme">Тема</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Теми</string>
+    <string name="settings_themes_preview_description">Попередній перегляд розшифровки</string>
+    <string name="settings_themes_preview_user_message">Допоможи покращити екран сесії. Покажи, що знайдеш, і поясни зміни.</string>
+    <string name="settings_themes_preview_reply">Знайшов проблему з компонуванням у %1$s. Розшифровка й редактор повідомлень ділять доступну висоту, тож клавіатура добре допомагає перевірити компонування.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Мова</string>
+    <string name="settings_language_system_default">Системна за замовчуванням</string>
+    <string name="settings_language_search_placeholder">Пошук мов</string>
+    <string name="settings_language_suggested_header">Рекомендовані</string>
+    <string name="settings_language_all_header">Усі мови</string>
+    <string name="settings_language_no_matches">Відповідних мов немає</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Моделі</string>
+    <string name="settings_models_mode_hide">Приховати</string>
+    <string name="settings_models_mode_only_show">Показувати лише</string>
+    <string name="settings_models_mode_hide_footer">Вимкніть моделі, якими не користуєтеся.</string>
+    <string name="settings_models_mode_only_show_footer">Увімкніть лише ті моделі, якими користуєтеся.</string>
+    <string name="settings_models_providers_header">Провайдери</string>
+    <string name="settings_models_stale_header">Більше не доступні</string>
+    <string name="settings_models_forget_unavailable">Забути недоступні моделі</string>
+    <string name="settings_models_show_every_model">Показати всі моделі</string>
+    <string name="settings_models_load_failed_title">Не вдалося завантажити моделі</string>
+    <string name="settings_models_summary_hidden">Приховано</string>
+    <string name="settings_models_summary_all">Усі</string>
+    <string name="settings_models_summary_count">%1$d з %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Пошук моделей</string>
+    <string name="settings_models_show_provider">Показати %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Сповіщення</string>
+    <string name="settings_notifications_notify_about">Сповіщати про</string>
+    <string name="settings_notifications_level_all">Усе</string>
+    <string name="settings_notifications_level_attention">Лише коли потрібна моя увага</string>
+    <string name="settings_notifications_off_footer">Отримуйте сповіщення, коли сесія завершується, ставить запитання або потребує дозволу.</string>
+    <string name="settings_notifications_blocked_footer">Сповіщення для LiNEBREAK вимкнено в налаштуваннях Android.</string>
+    <string name="settings_notifications_unsupported_footer">Цей сервер не підтримує сповіщення. Оновіть LiNEBREAK на комп’ютері.</string>
+    <string name="settings_notifications_open_android_settings">Відкрити налаштування Android</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Сесії</string>
+    <string name="settings_sessions_composer_header">Редактор повідомлень</string>
+    <string name="settings_sessions_return_key_sends">Надсилати клавішею Enter</string>
+    <string name="settings_sessions_dictation">Диктування</string>
+    <string name="settings_sessions_transcript_header">Розшифровка</string>
+    <string name="settings_sessions_verbosity">Детальність</string>
+    <string name="settings_sessions_verbosity_low">Низька</string>
+    <string name="settings_sessions_verbosity_medium">Середня</string>
+    <string name="settings_sessions_verbosity_high">Висока</string>
+    <string name="settings_sessions_verbosity_low_summary">Виклики інструментів згортаються в один рядок.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Кожен виклик інструмента займає окремий рядок.</string>
+    <string name="settings_sessions_verbosity_high_summary">Команди термінала, редагування й думки також показуються з деталями.</string>
+    <string name="settings_sessions_show_thinking">Показувати міркування</string>
+    <string name="settings_sessions_new_sessions_header">Нові сесії</string>
+    <string name="settings_sessions_server_default">За замовчуванням на сервері</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Увімкнено</string>
+    <string name="settings_value_off">Вимкнено</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Гучність</string>
+    <string name="settings_sound_effects_volume_description">Гучність звукових ефектів</string>
+    <string name="settings_sound_effects_send_sound">Звук надсилання</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Що нового</string>
+    <string name="settings_developer_title">Для розробників</string>
+    <string name="settings_app_version">Версія %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Версія %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Показати сервер</string>
+    <string name="settings_connection_milliseconds">%1$d мс</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Підключено</string>
+    <string name="settings_connection_status_slow">Повільне</string>
+    <string name="settings_connection_status_unstable">Нестабільне</string>
+    <string name="settings_connection_status_reconnecting">Повторне підключення</string>
+    <string name="settings_connection_status_offline">Не в мережі</string>
+    <string name="settings_connection_status_sign_in_failed">Не вдалося ввійти</string>
+    <string name="settings_connection_status_switching">Перемикання</string>
+    <string name="settings_connection_status_switching_to">Перемикання на %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d мілісекунда</item>
+        <item quantity="few">%1$s, %2$d мілісекунди</item>
+        <item quantity="many">%1$s, %2$d мілісекунд</item>
+        <item quantity="other">%1$s, %2$d мілісекунди</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Сервер</string>
+    <string name="settings_server_address">Адреса</string>
+    <string name="settings_server_connection">Підключення</string>
+    <string name="settings_server_version">Версія</string>
+    <string name="settings_server_edit_server">Редагувати сервер…</string>
+    <string name="settings_server_rename_server_ellipsis">Перейменувати сервер…</string>
+    <string name="settings_server_rename_title">Перейменувати сервер</string>
+    <string name="settings_server_rename_message">Ця назва діє лише на цьому %1$s. Залиште поле порожнім для «%2$s».</string>
+    <string name="settings_server_status">Стан</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Сервери</string>
+    <string name="settings_servers_edit_server">Редагувати %1$s…</string>
+    <string name="settings_servers_rename_message">Ця назва діє лише на цьому %1$s. Залиште поле порожнім, щоб використовувати назву комп’ютера.</string>
+    <string name="settings_servers_remove_title">Видалити %1$s?</string>
+    <string name="settings_servers_remove_message">Адресу й пароль буде видалено на цьому %1$s. Сесії на сервері залишаться без змін.</string>
+    <string name="settings_servers_remove_server">Видалити сервер</string>
+    <string name="settings_servers_current_server_state">Поточний сервер, %1$s</string>
+    <string name="settings_servers_switch_label">Перемкнутися на цей сервер</string>
+    <string name="settings_servers_options_description">Параметри %1$s</string>
+    <string name="settings_servers_rename_menu">Перейменувати…</string>
+    <string name="settings_servers_edit_menu">Редагувати…</string>
+    <string name="settings_servers_remove_menu">Видалити…</string>
+    <string name="settings_servers_add_server">Додати сервер</string>
+    <string name="settings_servers_scan_pairing_code">Сканувати код сполучення</string>
+    <string name="settings_servers_enter_address">Ввести адресу</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Вставити</string>
+    <string name="settings_pairing_no_camera_title">Камера недоступна</string>
+    <string name="settings_pairing_no_camera_message">Скопіюйте посилання, яке виводить `linebreak pair` на комп’ютері, і вставте його сюди.</string>
+    <string name="settings_pairing_camera_off_title">Доступ до камери вимкнено</string>
+    <string name="settings_pairing_camera_off_message">Дозвольте доступ до камери в налаштуваннях, щоб сканувати QR-код, або вставте посилання, яке виводить `linebreak pair`.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Нічого вставляти</string>
+    <string name="settings_pairing_nothing_to_paste_message">У буфері обміну немає посилання для сполучення. Скопіюйте посилання, яке виводить linebreak pair, і спробуйте ще раз.</string>
+    <string name="settings_pairing_point_camera">Наведіть камеру на QR-код</string>
+    <string name="settings_pairing_paste_link">Вставити посилання для сполучення</string>
+    <string name="settings_pairing_computer_hint">Запустіть %1$s у терміналі на вашому шлюзі.</string>
+    <string name="settings_server_details_title">Деталі сервера</string>
+    <string name="settings_server_details_no_harnesses">Агентів кодування не знайдено</string>
+    <string name="settings_server_details_harness_ready">Готовий</string>
+    <string name="settings_server_details_harness_auth_required">Потрібен вхід</string>
+    <string name="settings_server_details_harness_unavailable">Недоступний</string>
+    <string name="settings_server_details_load_error">Не вдалося завантажити деталі агента кодування</string>
+    <string name="settings_server_details_mcp">Сервери MCP</string>
+    <string name="settings_server_details_mcp_count">Підключено %1$d із %2$d</string>
+    <string name="settings_server_details_accounts">Облікові записи та інтеграції</string>
+    <string name="settings_server_details_skills">Навички</string>
+    <string name="settings_server_details_account_counts">Облікові записи: %1$d · Інтеграції: %2$d</string>
+    <string name="settings_server_details_load_server_error">Не вдалося завантажити деталі сервера</string>
+    <string name="settings_server_details_paste_code">Вставити код</string>
+    <string name="settings_server_details_code">Код</string>
+    <string name="settings_server_details_sign_in">Увійти</string>
+    <string name="settings_server_details_no_mcp">Немає серверів MCP</string>
+    <string name="settings_server_details_accounts_only">Облікові записи</string>
+    <string name="settings_server_details_no_accounts">Немає облікових записів</string>
+    <string name="settings_server_details_server_removed">Сервер видалено</string>
+    <string name="settings_server_details_mcp_sign_in_help">Увійдіть, щоб користуватися цими інструментами. Це відкриє %1$s у вашому браузері.</string>
+    <string name="settings_server_details_config_name">Назва конфігурації</string>
+    <string name="settings_server_details_connecting">Підключення…</string>
+    <string name="settings_server_details_disconnect">Відключити</string>
+    <string name="settings_server_details_connect">Підключити</string>
+    <string name="settings_server_details_connection_failed">Не вдалося підключитися</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Потрібен вхід</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">Для %1$s потрібен вхід</string>
+    <string name="settings_server_details_connection_failed_named">Не вдалося підключитися до %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Не вдалося увійти в %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Не вдалося змінити %1$s</string>
+    <string name="settings_server_details_api_key">Ключ API</string>
+    <string name="settings_server_details_external">Зовнішній</string>
+    <string name="settings_server_details_environment">Середовище</string>
+    <string name="settings_server_details_key_from_environment">Ключ із %1$s</string>
+    <string name="settings_server_details_search_skills">Пошук навичок</string>
+    <string name="settings_server_details_no_skills">Немає навичок</string>
+    <string name="settings_server_details_no_results">Немає результатів</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d навичка</item>
+        <item quantity="few">%1$d навички</item>
+        <item quantity="many">%1$d навичок</item>
+        <item quantity="other">%1$d навички</item>
+    </plurals>
+    <string name="settings_general_title">Загальні</string>
+    <string name="settings_download_location">Розташування завантажень</string>
+    <string name="settings_download_default">Системна папка «Завантаження»</string>
+    <string name="settings_download_reset">Використовувати системну папку «Завантаження»</string>
+    <string name="settings_download_choose_folder">Вибрати папку</string>
+    <string name="settings_download_folder_failed">Не вдалося відкрити папку. Виберіть папку, у яку можна зберігати файли.</string>
+    <string name="settings_download_folder_unavailable">Ця папка недоступна. Файли зберігатимуться в папці «Завантаження».</string>
+</resources>

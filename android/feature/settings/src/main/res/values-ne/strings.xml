@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">उपस्थिति</string>
+    <string name="settings_appearance_mode_header">मोड</string>
+    <string name="settings_appearance_theme">विषयवस्तु</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">विषयवस्तुहरू</string>
+    <string name="settings_themes_preview_description">वार्तालापको पाठको पूर्वावलोकन</string>
+    <string name="settings_themes_preview_user_message">सत्रको स्क्रिन सुधार्न मद्दत गर्नुहोस्। के भेट्नुभयो देखाउनुहोस् र परिवर्तनहरू बुझाउनुहोस्।</string>
+    <string name="settings_themes_preview_reply">%1$s मा लेआउटको समस्या भेटेँ। वार्तालापको पाठ र सन्देश लेखनले उपलब्ध उचाइ बाँड्छन्, त्यसैले किबोर्ड खोलेर यसको सीमा जाँच्न सकिन्छ।</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_system_default">प्रणालीको पूर्वनिर्धारित</string>
+    <string name="settings_language_search_placeholder">भाषाहरू खोज्नुहोस्</string>
+    <string name="settings_language_suggested_header">सिफारिस गर्नुभयो</string>
+    <string name="settings_language_all_header">सबै भाषाहरू</string>
+    <string name="settings_language_no_matches">मिल्दो भाषाहरू छैनन्</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">मोडेलहरू</string>
+    <string name="settings_models_mode_hide">लुकाउनुहोस्</string>
+    <string name="settings_models_mode_only_show">मात्र देखाउनुहोस्</string>
+    <string name="settings_models_mode_hide_footer">प्रयोग नगर्ने मोडेलहरू बन्द गर्नुहोस्।</string>
+    <string name="settings_models_mode_only_show_footer">प्रयोग गर्ने मोडेलहरू मात्र चालु गर्नुहोस्।</string>
+    <string name="settings_models_providers_header">प्रदायकहरू</string>
+    <string name="settings_models_stale_header">अब उपलब्ध छैनन्</string>
+    <string name="settings_models_forget_unavailable">अनुपलब्ध मोडेलहरू बिर्सनुहोस्</string>
+    <string name="settings_models_show_every_model">सबै मोडेलहरू देखाउनुहोस्</string>
+    <string name="settings_models_load_failed_title">मोडेलहरू लोड गर्न सकिएन</string>
+    <string name="settings_models_summary_hidden">लुकाइएका</string>
+    <string name="settings_models_summary_all">सबै</string>
+    <string name="settings_models_summary_count">%2$d मध्ये %1$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">मोडेलहरू खोज्नुहोस्</string>
+    <string name="settings_models_show_provider">%1$s देखाउनुहोस्</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">सूचनाहरू</string>
+    <string name="settings_notifications_notify_about">के बारे सूचना दिने</string>
+    <string name="settings_notifications_level_all">सबै कुरा</string>
+    <string name="settings_notifications_level_attention">मेरो ध्यान चाहिँदा मात्र</string>
+    <string name="settings_notifications_off_footer">सत्र सकिँदा, प्रश्न सोध्दा वा अनुमति चाहिँदा सूचना पाउनुहोस्।</string>
+    <string name="settings_notifications_blocked_footer">Android सेटिङहरूमा LiNEBREAK का लागि सूचनाहरू बन्द गरिएका छन्।</string>
+    <string name="settings_notifications_unsupported_footer">यो सर्भरले सूचनाहरू समर्थन गर्दैन। आफ्नो कम्प्युटरमा LiNEBREAK अपडेट गर्नुहोस्।</string>
+    <string name="settings_notifications_open_android_settings">Android सेटिङहरू खोल्नुहोस्</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">सत्रहरू</string>
+    <string name="settings_sessions_composer_header">सन्देश लेखन</string>
+    <string name="settings_sessions_return_key_sends">रिटर्न कुञ्जीले पठाउने</string>
+    <string name="settings_sessions_dictation">बोलेर लेख्ने</string>
+    <string name="settings_sessions_transcript_header">वार्तालापको पाठ</string>
+    <string name="settings_sessions_verbosity">विवरण स्तर</string>
+    <string name="settings_sessions_verbosity_low">कम</string>
+    <string name="settings_sessions_verbosity_medium">मध्यम</string>
+    <string name="settings_sessions_verbosity_high">उच्च</string>
+    <string name="settings_sessions_verbosity_low_summary">उपकरण प्रयोगहरू एउटै लाइनमा समेटिन्छन्।</string>
+    <string name="settings_sessions_verbosity_medium_summary">प्रत्येक उपकरण प्रयोग छुट्टै लाइनमा देखिन्छ।</string>
+    <string name="settings_sessions_verbosity_high_summary">शेल आदेशहरू, सम्पादनहरू र विचारहरूको विवरण पनि देखिन्छ।</string>
+    <string name="settings_sessions_show_thinking">सोचाइ देखाउनुहोस्</string>
+    <string name="settings_sessions_new_sessions_header">नयाँ सत्रहरू</string>
+    <string name="settings_sessions_server_default">सर्भरको पूर्वनिर्धारित</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">चालु</string>
+    <string name="settings_value_off">बन्द</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">आवाजको स्तर</string>
+    <string name="settings_sound_effects_volume_description">ध्वनि प्रभावहरूको आवाजको स्तर</string>
+    <string name="settings_sound_effects_send_sound">पठाउँदाको ध्वनि</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">नयाँ के छ</string>
+    <string name="settings_developer_title">विकासकर्ता</string>
+    <string name="settings_app_version">संस्करण %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">संस्करण %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">सर्भर देखाउनुहोस्</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">जडान भयो</string>
+    <string name="settings_connection_status_slow">सुस्त</string>
+    <string name="settings_connection_status_unstable">अस्थिर</string>
+    <string name="settings_connection_status_reconnecting">फेरि जडान गर्दै</string>
+    <string name="settings_connection_status_offline">अफलाइन</string>
+    <string name="settings_connection_status_sign_in_failed">साइन इन असफल भयो</string>
+    <string name="settings_connection_status_switching">बदल्दै</string>
+    <string name="settings_connection_status_switching_to">%1$s मा बदल्दै</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d मिलिसेकेन्ड</item>
+        <item quantity="other">%1$s, %2$d मिलिसेकेन्ड</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">सर्भर</string>
+    <string name="settings_server_address">ठेगाना</string>
+    <string name="settings_server_connection">जडान</string>
+    <string name="settings_server_version">संस्करण</string>
+    <string name="settings_server_edit_server">सर्भर सम्पादन गर्नुहोस्…</string>
+    <string name="settings_server_rename_server_ellipsis">सर्भर पुन: नामाकरण गर्नुहोस्…</string>
+    <string name="settings_server_rename_title">सर्भर पुन: नामाकरण गर्नुहोस्</string>
+    <string name="settings_server_rename_message">यो नाम यही %1$s मा मात्र प्रयोग हुन्छ। “%2$s” प्रयोग गर्न खाली छोड्नुहोस्।</string>
+    <string name="settings_server_status">स्थिति</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d मिलिसेकेन्ड</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">सर्भरहरू</string>
+    <string name="settings_servers_edit_server">%1$s सम्पादन गर्नुहोस्…</string>
+    <string name="settings_servers_rename_message">यो नाम यही %1$s मा मात्र प्रयोग हुन्छ। कम्प्युटरको नाम प्रयोग गर्न खाली छोड्नुहोस्।</string>
+    <string name="settings_servers_remove_title">%1$s हटाउने?</string>
+    <string name="settings_servers_remove_message">यसले यो %1$s मा बचत गरिएको ठेगाना र पासवर्ड हटाउँछ। सर्भरका सत्रहरूमा असर पर्दैन।</string>
+    <string name="settings_servers_remove_server">सर्भर हटाउनुहोस्</string>
+    <string name="settings_servers_current_server_state">हालको सर्भर, %1$s</string>
+    <string name="settings_servers_switch_label">यो सर्भरमा बदल्नुहोस्</string>
+    <string name="settings_servers_options_description">%1$s का विकल्पहरू</string>
+    <string name="settings_servers_rename_menu">पुन: नामाकरण गर्नुहोस्…</string>
+    <string name="settings_servers_edit_menu">सम्पादन गर्नुहोस्…</string>
+    <string name="settings_servers_remove_menu">हटाउनुहोस्…</string>
+    <string name="settings_servers_add_server">सर्भर थप्नुहोस्</string>
+    <string name="settings_servers_scan_pairing_code">जोड्ने कोड स्क्यान गर्नुहोस्</string>
+    <string name="settings_servers_enter_address">ठेगाना लेख्नुहोस्</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">टाँस्नुहोस्</string>
+    <string name="settings_pairing_no_camera_title">क्यामेरा उपलब्ध छैन</string>
+    <string name="settings_pairing_no_camera_message">कम्प्युटरमा `linebreak pair` ले देखाएको लिङ्क प्रतिलिपि गरेर यहाँ टाँस्नुहोस्।</string>
+    <string name="settings_pairing_camera_off_title">क्यामेराको अनुमति बन्द छ</string>
+    <string name="settings_pairing_camera_off_message">QR कोड स्क्यान गर्न सेटिङहरूमा क्यामेराको अनुमति दिनुहोस्, वा `linebreak pair` ले देखाएको लिङ्क टाँस्नुहोस्।</string>
+    <string name="settings_pairing_nothing_to_paste_title">टाँस्न केही छैन</string>
+    <string name="settings_pairing_nothing_to_paste_message">क्लिपबोर्डमा जोड्ने लिङ्क छैन। linebreak pair ले देखाएको लिङ्क प्रतिलिपि गरेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_pairing_point_camera">क्यामेरा QR कोडतिर फर्काउनुहोस्</string>
+    <string name="settings_pairing_paste_link">जोड्ने लिङ्क टाँस्नुहोस्</string>
+    <string name="settings_pairing_computer_hint">आफ्नो गेटवेको टर्मिनलमा %1$s चलाउनुहोस्।</string>
+    <string name="settings_server_details_title">सर्भर विवरण</string>
+    <string name="settings_server_details_no_harnesses">कुनै कोडिङ एजेन्ट फेला परेन</string>
+    <string name="settings_server_details_harness_ready">तयार</string>
+    <string name="settings_server_details_harness_auth_required">साइन इन आवश्यक</string>
+    <string name="settings_server_details_harness_unavailable">उपलब्ध छैन</string>
+    <string name="settings_server_details_load_error">कोडिङ एजेन्टको विवरण लोड गर्न सकिएन</string>
+    <string name="settings_server_details_mcp">MCP सर्भरहरू</string>
+    <string name="settings_server_details_mcp_count">%2$d मध्ये %1$d जडान भएको</string>
+    <string name="settings_server_details_accounts">खाताहरू र एकीकरणहरू</string>
+    <string name="settings_server_details_skills">सीपहरू</string>
+    <string name="settings_server_details_account_counts">खाताहरू: %1$d · एकीकरणहरू: %2$d</string>
+    <string name="settings_server_details_load_server_error">सर्भरको विवरण लोड गर्न सकिएन</string>
+    <string name="settings_server_details_paste_code">कोड टाँस्नुहोस्</string>
+    <string name="settings_server_details_code">कोड</string>
+    <string name="settings_server_details_sign_in">साइन इन गर्नुहोस्</string>
+    <string name="settings_server_details_no_mcp">कुनै MCP सर्भर छैन</string>
+    <string name="settings_server_details_accounts_only">खाताहरू</string>
+    <string name="settings_server_details_no_accounts">कुनै खाता छैन</string>
+    <string name="settings_server_details_server_removed">सर्भर हटाइयो</string>
+    <string name="settings_server_details_mcp_sign_in_help">यी उपकरणहरू प्रयोग गर्न साइन इन गर्नुहोस्। यसले तपाईंको ब्राउजरमा %1$s खोल्छ।</string>
+    <string name="settings_server_details_config_name">कन्फिग नाम</string>
+    <string name="settings_server_details_connecting">जडान गर्दै…</string>
+    <string name="settings_server_details_disconnect">जडान विच्छेद गर्नुहोस्</string>
+    <string name="settings_server_details_connect">जडान गर्नुहोस्</string>
+    <string name="settings_server_details_connection_failed">जडान गर्न सकिएन</string>
+    <string name="settings_server_details_mcp_needs_sign_in">साइन इन चाहिन्छ</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s का लागि तपाईंले साइन इन गर्नुपर्छ</string>
+    <string name="settings_server_details_connection_failed_named">%1$s मा जडान गर्न सकिएन</string>
+    <string name="settings_server_details_sign_in_failed">%1$s मा साइन इन गर्न सकिएन</string>
+    <string name="settings_server_details_mcp_change_failed">%1$s परिवर्तन गर्न सकिएन</string>
+    <string name="settings_server_details_api_key">API कुञ्जी</string>
+    <string name="settings_server_details_external">बाह्य</string>
+    <string name="settings_server_details_environment">वातावरण</string>
+    <string name="settings_server_details_key_from_environment">%1$s बाट कुञ्जी</string>
+    <string name="settings_server_details_search_skills">सीपहरू खोज्नुहोस्</string>
+    <string name="settings_server_details_no_skills">कुनै सीप छैन</string>
+    <string name="settings_server_details_no_results">कुनै परिणाम छैन</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d सीप</item>
+        <item quantity="other">%1$d सीपहरू</item>
+    </plurals>
+    <string name="settings_general_title">सामान्य</string>
+    <string name="settings_download_location">डाउनलोड गर्ने ठाउँ</string>
+    <string name="settings_download_default">प्रणालीको डाउनलोड फोल्डर</string>
+    <string name="settings_download_reset">प्रणालीको डाउनलोड फोल्डर प्रयोग गर्नुहोस्</string>
+    <string name="settings_download_choose_folder">फोल्डर छान्नुहोस्</string>
+    <string name="settings_download_folder_failed">फोल्डर खोल्न सकिएन। फाइलहरू सुरक्षित गर्न मिल्ने फोल्डर छान्नुहोस्।</string>
+    <string name="settings_download_folder_unavailable">यो फोल्डर उपलब्ध छैन। फाइलहरू डाउनलोड फोल्डरमा सुरक्षित हुनेछन्।</string>
+</resources>

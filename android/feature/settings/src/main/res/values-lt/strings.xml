@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Išvaizda</string>
+    <string name="settings_appearance_mode_header">Režimas</string>
+    <string name="settings_appearance_theme">Tema</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Temos</string>
+    <string name="settings_themes_preview_description">Pokalbio išrašo peržiūra</string>
+    <string name="settings_themes_preview_user_message">Padėk patobulinti seanso ekraną. Parodyk, ką rasi, ir paaiškink pakeitimus.</string>
+    <string name="settings_themes_preview_reply">Radau išdėstymo problemą faile %1$s. Pokalbio išrašas ir rašymo laukas dalijasi turimu aukščiu, tad klaviatūra padeda patikrinti, kaip viskas veikia ankštoje erdvėje.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Kalba</string>
+    <string name="settings_language_system_default">Sistemos numatytoji</string>
+    <string name="settings_language_search_placeholder">Ieškoti kalbų</string>
+    <string name="settings_language_suggested_header">Siūloma</string>
+    <string name="settings_language_all_header">Visos kalbos</string>
+    <string name="settings_language_no_matches">Nėra atitinkančių kalbų</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Modeliai</string>
+    <string name="settings_models_mode_hide">Slėpti</string>
+    <string name="settings_models_mode_only_show">Rodyti tik</string>
+    <string name="settings_models_mode_hide_footer">Išjunkite nenaudojamus modelius.</string>
+    <string name="settings_models_mode_only_show_footer">Įjunkite tik naudojamus modelius.</string>
+    <string name="settings_models_providers_header">Teikėjai</string>
+    <string name="settings_models_stale_header">Nebesiūlomi</string>
+    <string name="settings_models_forget_unavailable">Pamiršti nepasiekiamus modelius</string>
+    <string name="settings_models_show_every_model">Rodyti visus modelius</string>
+    <string name="settings_models_load_failed_title">Nepavyko įkelti modelių</string>
+    <string name="settings_models_summary_hidden">Paslėpti</string>
+    <string name="settings_models_summary_all">Visi</string>
+    <string name="settings_models_summary_count">%1$d iš %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Ieškoti modelių</string>
+    <string name="settings_models_show_provider">Rodyti %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Pranešimai</string>
+    <string name="settings_notifications_notify_about">Pranešti apie</string>
+    <string name="settings_notifications_level_all">Viskas</string>
+    <string name="settings_notifications_level_attention">Tik kai manęs reikia</string>
+    <string name="settings_notifications_off_footer">Gaukite pranešimą, kai seansas baigia darbą, užduoda klausimą arba jam reikia leidimo.</string>
+    <string name="settings_notifications_blocked_footer">LiNEBREAK pranešimai išjungti Android nustatymuose.</string>
+    <string name="settings_notifications_unsupported_footer">Šis serveris nepalaiko pranešimų. Atnaujinkite LiNEBREAK savo kompiuteryje.</string>
+    <string name="settings_notifications_open_android_settings">Atidaryti Android nustatymus</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Sesijos</string>
+    <string name="settings_sessions_composer_header">Rašymo laukas</string>
+    <string name="settings_sessions_return_key_sends">Siųsti įvesties klavišu</string>
+    <string name="settings_sessions_dictation">Diktavimas</string>
+    <string name="settings_sessions_transcript_header">Pokalbio išrašas</string>
+    <string name="settings_sessions_verbosity">Išsamumas</string>
+    <string name="settings_sessions_verbosity_low">Žemas</string>
+    <string name="settings_sessions_verbosity_medium">Vidutinis</string>
+    <string name="settings_sessions_verbosity_high">Aukštas</string>
+    <string name="settings_sessions_verbosity_low_summary">Įrankių iškvietimai sutraukiami į vieną eilutę.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Kiekvienas įrankio iškvietimas rodomas atskiroje eilutėje.</string>
+    <string name="settings_sessions_verbosity_high_summary">Taip pat rodoma išsami apvalkalo komandų, pataisymų ir minčių informacija.</string>
+    <string name="settings_sessions_show_thinking">Rodyti mąstymą</string>
+    <string name="settings_sessions_new_sessions_header">Nauji seansai</string>
+    <string name="settings_sessions_server_default">Serverio numatytasis</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Įjungta</string>
+    <string name="settings_value_off">Išjungta</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Garsumas</string>
+    <string name="settings_sound_effects_volume_description">Garso efektų garsumas</string>
+    <string name="settings_sound_effects_send_sound">Siuntimo garsas</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Kas naujo</string>
+    <string name="settings_developer_title">Kūrėjams</string>
+    <string name="settings_app_version">Versija %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Versija %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Rodyti serverį</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Prisijungta</string>
+    <string name="settings_connection_status_slow">Lėta</string>
+    <string name="settings_connection_status_unstable">Nestabili</string>
+    <string name="settings_connection_status_reconnecting">Jungiamasi iš naujo</string>
+    <string name="settings_connection_status_offline">Neprisijungęs</string>
+    <string name="settings_connection_status_sign_in_failed">Nepavyko prisijungti</string>
+    <string name="settings_connection_status_switching">Perjungiama</string>
+    <string name="settings_connection_status_switching_to">Perjungiama į %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d milisekundė</item>
+        <item quantity="few">%1$s, %2$d milisekundės</item>
+        <item quantity="many">%1$s, %2$d milisekundės</item>
+        <item quantity="other">%1$s, %2$d milisekundžių</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Serveris</string>
+    <string name="settings_server_address">Adresas</string>
+    <string name="settings_server_connection">Jungtis</string>
+    <string name="settings_server_version">Versija</string>
+    <string name="settings_server_edit_server">Redaguoti serverį…</string>
+    <string name="settings_server_rename_server_ellipsis">Pervardyti serverį…</string>
+    <string name="settings_server_rename_title">Pervardyti serverį</string>
+    <string name="settings_server_rename_message">Šį pavadinimą naudoja tik %1$s. Palikite tuščią, jei norite naudoti „%2$s“.</string>
+    <string name="settings_server_status">Būsena</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Serveriai</string>
+    <string name="settings_servers_edit_server">Redaguoti %1$s…</string>
+    <string name="settings_servers_rename_message">Šį pavadinimą naudoja tik %1$s. Palikite tuščią, jei norite naudoti kompiuterio pavadinimą.</string>
+    <string name="settings_servers_remove_title">Pašalinti %1$s?</string>
+    <string name="settings_servers_remove_message">Šiame įrenginyje (%1$s) bus pašalintas išsaugotas adresas ir slaptažodis. Seansai serveryje liks nepakeisti.</string>
+    <string name="settings_servers_remove_server">Pašalinti serverį</string>
+    <string name="settings_servers_current_server_state">Dabartinis serveris, %1$s</string>
+    <string name="settings_servers_switch_label">Perjungti į šį serverį</string>
+    <string name="settings_servers_options_description">%1$s parinktys</string>
+    <string name="settings_servers_rename_menu">Pervardyti…</string>
+    <string name="settings_servers_edit_menu">Redaguoti…</string>
+    <string name="settings_servers_remove_menu">Pašalinti…</string>
+    <string name="settings_servers_add_server">Pridėti serverį</string>
+    <string name="settings_servers_scan_pairing_code">Nuskaityti susiejimo kodą</string>
+    <string name="settings_servers_enter_address">Įvesti adresą</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Įklijuoti</string>
+    <string name="settings_pairing_no_camera_title">Kamera nepasiekiama</string>
+    <string name="settings_pairing_no_camera_message">Nukopijuokite nuorodą, kurią kompiuteryje pateikia `linebreak pair`, ir įklijuokite čia.</string>
+    <string name="settings_pairing_camera_off_title">Prieiga prie kameros išjungta</string>
+    <string name="settings_pairing_camera_off_message">Nustatymuose leiskite naudoti kamerą QR kodui nuskaityti arba įklijuokite nuorodą, kurią pateikia `linebreak pair`.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Nėra ką įklijuoti</string>
+    <string name="settings_pairing_nothing_to_paste_message">Mainų srityje nėra susiejimo nuorodos. Nukopijuokite nuorodą, kurią pateikia linebreak pair, ir bandykite dar kartą.</string>
+    <string name="settings_pairing_point_camera">Nukreipkite kamerą į QR kodą</string>
+    <string name="settings_pairing_paste_link">Įklijuoti susiejimo nuorodą</string>
+    <string name="settings_pairing_computer_hint">Paleiskite %1$s savo sietuvo terminale.</string>
+    <string name="settings_server_details_title">Serverio informacija</string>
+    <string name="settings_server_details_no_harnesses">Kodavimo agentų nerasta</string>
+    <string name="settings_server_details_harness_ready">Paruošta</string>
+    <string name="settings_server_details_harness_auth_required">Reikia prisijungti</string>
+    <string name="settings_server_details_harness_unavailable">Nepasiekiama</string>
+    <string name="settings_server_details_load_error">Nepavyko įkelti kodavimo agento informacijos</string>
+    <string name="settings_server_details_mcp">MCP serveriai</string>
+    <string name="settings_server_details_mcp_count">Prijungta %1$d iš %2$d</string>
+    <string name="settings_server_details_accounts">Paskyros ir integracijos</string>
+    <string name="settings_server_details_skills">Įgūdžiai</string>
+    <string name="settings_server_details_account_counts">Paskyros: %1$d · Integracijos: %2$d</string>
+    <string name="settings_server_details_load_server_error">Nepavyko įkelti serverio informacijos</string>
+    <string name="settings_server_details_paste_code">Įklijuokite kodą</string>
+    <string name="settings_server_details_code">Kodas</string>
+    <string name="settings_server_details_sign_in">Prisijungti</string>
+    <string name="settings_server_details_no_mcp">Nėra MCP serverių</string>
+    <string name="settings_server_details_accounts_only">Paskyros</string>
+    <string name="settings_server_details_no_accounts">Nėra paskyrų</string>
+    <string name="settings_server_details_server_removed">Serveris pašalintas</string>
+    <string name="settings_server_details_mcp_sign_in_help">Prisijunkite, kad galėtumėte naudoti šiuos įrankius. Tai atvers %1$s jūsų naršyklėje.</string>
+    <string name="settings_server_details_config_name">Konfigūracijos pavadinimas</string>
+    <string name="settings_server_details_connecting">Jungiamasi…</string>
+    <string name="settings_server_details_disconnect">Atsijungti</string>
+    <string name="settings_server_details_connect">Prijungti</string>
+    <string name="settings_server_details_connection_failed">Nepavyko prisijungti</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Reikia prisijungti</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">Prie %1$s reikia prisijungti</string>
+    <string name="settings_server_details_connection_failed_named">Nepavyko prisijungti prie %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Nepavyko prisijungti prie %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Nepavyko pakeisti %1$s</string>
+    <string name="settings_server_details_api_key">API raktas</string>
+    <string name="settings_server_details_external">Išorinis</string>
+    <string name="settings_server_details_environment">Aplinka</string>
+    <string name="settings_server_details_key_from_environment">Raktas iš %1$s</string>
+    <string name="settings_server_details_search_skills">Ieškoti įgūdžių</string>
+    <string name="settings_server_details_no_skills">Nėra įgūdžių</string>
+    <string name="settings_server_details_no_results">Rezultatų nėra</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d įgūdis</item>
+        <item quantity="few">%1$d įgūdžiai</item>
+        <item quantity="many">%1$d įgūdžio</item>
+        <item quantity="other">%1$d įgūdžių</item>
+    </plurals>
+    <string name="settings_general_title">Bendrieji</string>
+    <string name="settings_download_location">Atsisiuntimų vieta</string>
+    <string name="settings_download_default">Sistemos atsisiuntimų aplankas</string>
+    <string name="settings_download_reset">Naudoti sistemos atsisiuntimų aplanką</string>
+    <string name="settings_download_choose_folder">Pasirinkti aplanką</string>
+    <string name="settings_download_folder_failed">Aplanko atidaryti nepavyko. Pasirinkite aplanką, kuriame galite įrašyti failus.</string>
+    <string name="settings_download_folder_unavailable">Šis aplankas nepasiekiamas. Failai bus išsaugoti aplanke „Atsisiuntimai“.</string>
+</resources>

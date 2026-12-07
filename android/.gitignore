@@ -1,0 +1,18 @@
+# Gradle / build outputs
+.gradle/
+build/
+.kotlin/
+*.apk
+*.aab
+
+# Local config and secrets
+local.properties
+google-services.json
+.env*
+
+# IDE / tooling
+.idea/
+*.iml
+.vscode/
+.DS_Store
+__pycache__/

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Pamja e jashtme</string>
+    <string name="settings_appearance_mode_header">Modaliteti</string>
+    <string name="settings_appearance_theme">Tema</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Temat</string>
+    <string name="settings_themes_preview_description">Pamja paraprake e transkriptit</string>
+    <string name="settings_themes_preview_user_message">Më ndihmo të përmirësoj ekranin e sesionit. Më trego çfarë gjen dhe shpjego ndryshimet.</string>
+    <string name="settings_themes_preview_reply">E gjeta problemin e paraqitjes te %1$s. Transkripti dhe fusha e mesazhit ndajnë lartësinë e disponueshme, ndaj tastiera është një provë e mirë për hapësirën e kufizuar.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Gjuha</string>
+    <string name="settings_language_system_default">E paracaktuar nga sistemi</string>
+    <string name="settings_language_search_placeholder">Kërko gjuhë</string>
+    <string name="settings_language_suggested_header">Sugjeruar</string>
+    <string name="settings_language_all_header">Të gjitha gjuhët</string>
+    <string name="settings_language_no_matches">Nuk ka gjuhë që përputhen</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Modelet</string>
+    <string name="settings_models_mode_hide">Fshih</string>
+    <string name="settings_models_mode_only_show">Trego vetëm</string>
+    <string name="settings_models_mode_hide_footer">Çaktivizo modelet që nuk përdor.</string>
+    <string name="settings_models_mode_only_show_footer">Aktivizo vetëm modelet që përdor.</string>
+    <string name="settings_models_providers_header">Ofruesit</string>
+    <string name="settings_models_stale_header">Nuk ofrohen më</string>
+    <string name="settings_models_forget_unavailable">Harro modelet e padisponueshme</string>
+    <string name="settings_models_show_every_model">Trego të gjitha modelet</string>
+    <string name="settings_models_load_failed_title">Modelet nuk u ngarkuan dot</string>
+    <string name="settings_models_summary_hidden">Të fshehura</string>
+    <string name="settings_models_summary_all">Të gjitha</string>
+    <string name="settings_models_summary_count">%1$d nga %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Kërko modele</string>
+    <string name="settings_models_show_provider">Trego %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Njoftimet</string>
+    <string name="settings_notifications_notify_about">Njofto për</string>
+    <string name="settings_notifications_level_all">Gjithçka</string>
+    <string name="settings_notifications_level_attention">Vetëm kur ka nevojë për mua</string>
+    <string name="settings_notifications_off_footer">Merr një njoftim kur një sesion përfundon, bën një pyetje ose kërkon leje.</string>
+    <string name="settings_notifications_blocked_footer">Njoftimet janë çaktivizuar për LiNEBREAK në cilësimet e Android.</string>
+    <string name="settings_notifications_unsupported_footer">Ky server nuk mbështet njoftime. Përditëso LiNEBREAK në kompjuterin tënd.</string>
+    <string name="settings_notifications_open_android_settings">Hap cilësimet e Android</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Sesionet</string>
+    <string name="settings_sessions_composer_header">Shkrimi i mesazheve</string>
+    <string name="settings_sessions_return_key_sends">Tasti Enter dërgon</string>
+    <string name="settings_sessions_dictation">Diktimi</string>
+    <string name="settings_sessions_transcript_header">Transkripti</string>
+    <string name="settings_sessions_verbosity">Niveli i detajeve</string>
+    <string name="settings_sessions_verbosity_low">I ulët</string>
+    <string name="settings_sessions_verbosity_medium">Mesatar</string>
+    <string name="settings_sessions_verbosity_high">I lartë</string>
+    <string name="settings_sessions_verbosity_low_summary">Thirrjet e mjeteve mblidhen në një rresht.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Çdo thirrje mjeti ka rreshtin e vet.</string>
+    <string name="settings_sessions_verbosity_high_summary">Komandat shell, redaktimet dhe mendimet shfaqin edhe detajet e tyre.</string>
+    <string name="settings_sessions_show_thinking">Trego të menduarit</string>
+    <string name="settings_sessions_new_sessions_header">Sesione të reja</string>
+    <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Aktivizuar</string>
+    <string name="settings_value_off">Çaktivizuar</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Volumi</string>
+    <string name="settings_sound_effects_volume_description">Volumi i efekteve zanore</string>
+    <string name="settings_sound_effects_send_sound">Tingulli i dërgimit</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Çfarë ka të re</string>
+    <string name="settings_developer_title">Zhvilluesi</string>
+    <string name="settings_app_version">Versioni %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Versioni %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Trego serverin</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">I lidhur</string>
+    <string name="settings_connection_status_slow">I ngadaltë</string>
+    <string name="settings_connection_status_unstable">I paqëndrueshëm</string>
+    <string name="settings_connection_status_reconnecting">Po rilidhet</string>
+    <string name="settings_connection_status_offline">Jashtë linje</string>
+    <string name="settings_connection_status_sign_in_failed">Hyrja dështoi</string>
+    <string name="settings_connection_status_switching">Po ndërrohet</string>
+    <string name="settings_connection_status_switching_to">Po kalon te %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d milisekondë</item>
+        <item quantity="other">%1$s, %2$d milisekonda</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Serveri</string>
+    <string name="settings_server_address">Adresa</string>
+    <string name="settings_server_connection">Lidhja</string>
+    <string name="settings_server_version">Versioni</string>
+    <string name="settings_server_edit_server">Redakto serverin…</string>
+    <string name="settings_server_rename_server_ellipsis">Riemërto serverin…</string>
+    <string name="settings_server_rename_title">Riemërto serverin</string>
+    <string name="settings_server_rename_message">Vetëm ky %1$s e përdor emrin. Lëre bosh për “%2$s”.</string>
+    <string name="settings_server_status">Statusi</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Serverët</string>
+    <string name="settings_servers_edit_server">Redakto %1$s…</string>
+    <string name="settings_servers_rename_message">Vetëm ky %1$s e përdor emrin. Lëre bosh për të përdorur emrin e kompjuterit.</string>
+    <string name="settings_servers_remove_title">Të hiqet %1$s?</string>
+    <string name="settings_servers_remove_message">Kjo fshin adresën dhe fjalëkalimin nga ky %1$s. Sesionet në server nuk preken.</string>
+    <string name="settings_servers_remove_server">Hiq serverin</string>
+    <string name="settings_servers_current_server_state">Serveri aktual, %1$s</string>
+    <string name="settings_servers_switch_label">Kalo te ky server</string>
+    <string name="settings_servers_options_description">Opsionet e %1$s</string>
+    <string name="settings_servers_rename_menu">Riemërto…</string>
+    <string name="settings_servers_edit_menu">Redakto…</string>
+    <string name="settings_servers_remove_menu">Hiq…</string>
+    <string name="settings_servers_add_server">Shto server</string>
+    <string name="settings_servers_scan_pairing_code">Skano kodin e çiftimit</string>
+    <string name="settings_servers_enter_address">Shkruaj adresën</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Ngjit</string>
+    <string name="settings_pairing_no_camera_title">Nuk ka kamerë të disponueshme</string>
+    <string name="settings_pairing_no_camera_message">Kopjo lidhjen që shfaq `linebreak pair` në kompjuterin tënd, pastaj ngjite këtu.</string>
+    <string name="settings_pairing_camera_off_title">Qasja te kamera është çaktivizuar</string>
+    <string name="settings_pairing_camera_off_message">Lejo qasjen te kamera te Cilësimet për të skanuar kodin QR, ose ngjit lidhjen që shfaq `linebreak pair`.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Asgjë për të ngjitur</string>
+    <string name="settings_pairing_nothing_to_paste_message">Nuk ke lidhje çiftimi në kujtesën e fragmenteve. Kopjo lidhjen që shfaq linebreak pair, pastaj provo sërish.</string>
+    <string name="settings_pairing_point_camera">Drejto kamerën nga kodi QR</string>
+    <string name="settings_pairing_paste_link">Ngjit lidhjen e çiftimit</string>
+    <string name="settings_pairing_computer_hint">Ekzekuto %1$s në një terminal në gateway-n tënd.</string>
+    <string name="settings_server_details_title">Detajet e serverit</string>
+    <string name="settings_server_details_no_harnesses">Nuk u gjet asnjë agjent kodimi</string>
+    <string name="settings_server_details_harness_ready">Gati</string>
+    <string name="settings_server_details_harness_auth_required">Kërkohet hyrja</string>
+    <string name="settings_server_details_harness_unavailable">I padisponueshëm</string>
+    <string name="settings_server_details_load_error">Nuk u ngarkuan dot detajet e agjentit të kodimit</string>
+    <string name="settings_server_details_mcp">Serverët MCP</string>
+    <string name="settings_server_details_mcp_count">%1$d nga %2$d të lidhur</string>
+    <string name="settings_server_details_accounts">Llogaritë dhe integrimet</string>
+    <string name="settings_server_details_skills">Aftësitë</string>
+    <string name="settings_server_details_account_counts">Llogaritë: %1$d · Integrimet: %2$d</string>
+    <string name="settings_server_details_load_server_error">Nuk u ngarkuan dot detajet e serverit</string>
+    <string name="settings_server_details_paste_code">Ngjit kodin</string>
+    <string name="settings_server_details_code">Kodi</string>
+    <string name="settings_server_details_sign_in">Hyr</string>
+    <string name="settings_server_details_no_mcp">Nuk ka serverë MCP</string>
+    <string name="settings_server_details_accounts_only">Llogaritë</string>
+    <string name="settings_server_details_no_accounts">Nuk ka llogari</string>
+    <string name="settings_server_details_server_removed">Serveri u hoq</string>
+    <string name="settings_server_details_mcp_sign_in_help">Hyr për të përdorur këto mjete. Kjo hap %1$s në shfletuesin tënd.</string>
+    <string name="settings_server_details_config_name">Emri i konfigurimit</string>
+    <string name="settings_server_details_connecting">Po lidhet…</string>
+    <string name="settings_server_details_disconnect">Shkëput</string>
+    <string name="settings_server_details_connect">Lidhu</string>
+    <string name="settings_server_details_connection_failed">Nuk u lidh dot</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Kërkon hyrje</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$s kërkon të hysh</string>
+    <string name="settings_server_details_connection_failed_named">Nuk u lidh dot me %1$s</string>
+    <string name="settings_server_details_sign_in_failed">Nuk u krye dot hyrja në %1$s</string>
+    <string name="settings_server_details_mcp_change_failed">Nuk u ndryshua dot %1$s</string>
+    <string name="settings_server_details_api_key">Tasti API</string>
+    <string name="settings_server_details_external">I jashtëm</string>
+    <string name="settings_server_details_environment">Mjedisi</string>
+    <string name="settings_server_details_key_from_environment">Tasti nga %1$s</string>
+    <string name="settings_server_details_search_skills">Kërko aftësi</string>
+    <string name="settings_server_details_no_skills">Nuk ka aftësi</string>
+    <string name="settings_server_details_no_results">Nuk ka rezultate</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d aftësi</item>
+        <item quantity="other">%1$d aftësi</item>
+    </plurals>
+    <string name="settings_general_title">Të përgjithshme</string>
+    <string name="settings_download_location">Vendndodhja e shkarkimeve</string>
+    <string name="settings_download_default">Dosja e shkarkimeve të sistemit</string>
+    <string name="settings_download_reset">Përdor dosjen e shkarkimeve të sistemit</string>
+    <string name="settings_download_choose_folder">Zgjidh një dosje</string>
+    <string name="settings_download_folder_failed">Dosja nuk u hap. Zgjidhni një dosje ku mund të ruani skedarë.</string>
+    <string name="settings_download_folder_unavailable">Kjo dosje nuk është e disponueshme. Skedarët do të ruhen te Shkarkimet.</string>
+</resources>

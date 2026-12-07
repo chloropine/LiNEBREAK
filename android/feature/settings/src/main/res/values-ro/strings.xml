@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">Aspect</string>
+    <string name="settings_appearance_mode_header">Mod</string>
+    <string name="settings_appearance_theme">Temă</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">Teme</string>
+    <string name="settings_themes_preview_description">Previzualizare transcriere</string>
+    <string name="settings_themes_preview_user_message">Ajută-mă să îmbunătățesc ecranul sesiunii. Arată-mi ce găsești și explică modificările.</string>
+    <string name="settings_themes_preview_reply">Am găsit problema de aranjare în %1$s. Transcrierea și editorul de mesaje împart înălțimea disponibilă, așa că tastatura e un bun test de rezistență.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Limbă</string>
+    <string name="settings_language_system_default">Implicit în sistem</string>
+    <string name="settings_language_search_placeholder">Caută limbi</string>
+    <string name="settings_language_suggested_header">Sugerat</string>
+    <string name="settings_language_all_header">Toate limbile</string>
+    <string name="settings_language_no_matches">Nicio limbă potrivită</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">Modele</string>
+    <string name="settings_models_mode_hide">Ascunde</string>
+    <string name="settings_models_mode_only_show">Afișează doar</string>
+    <string name="settings_models_mode_hide_footer">Dezactivează modelele pe care nu le folosești.</string>
+    <string name="settings_models_mode_only_show_footer">Activează doar modelele pe care le folosești.</string>
+    <string name="settings_models_providers_header">Furnizori</string>
+    <string name="settings_models_stale_header">Nu mai sunt oferite</string>
+    <string name="settings_models_forget_unavailable">Uită modelele indisponibile</string>
+    <string name="settings_models_show_every_model">Afișează toate modelele</string>
+    <string name="settings_models_load_failed_title">Nu s-au putut încărca modelele</string>
+    <string name="settings_models_summary_hidden">Ascunse</string>
+    <string name="settings_models_summary_all">Toate</string>
+    <string name="settings_models_summary_count">%1$d din %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">Caută modele</string>
+    <string name="settings_models_show_provider">Arată %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">Notificări</string>
+    <string name="settings_notifications_notify_about">Notificări pentru</string>
+    <string name="settings_notifications_level_all">Totul</string>
+    <string name="settings_notifications_level_attention">Doar când are nevoie de mine</string>
+    <string name="settings_notifications_off_footer">Primești o notificare când o sesiune se încheie, pune o întrebare sau necesită permisiune.</string>
+    <string name="settings_notifications_blocked_footer">Notificările pentru LiNEBREAK sunt dezactivate în setările Android.</string>
+    <string name="settings_notifications_unsupported_footer">Acest server nu acceptă notificări. Actualizează LiNEBREAK pe computerul tău.</string>
+    <string name="settings_notifications_open_android_settings">Deschide setările Android</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">Sesiuni</string>
+    <string name="settings_sessions_composer_header">Editor de mesaje</string>
+    <string name="settings_sessions_return_key_sends">Trimite cu tasta Enter</string>
+    <string name="settings_sessions_dictation">Dictare</string>
+    <string name="settings_sessions_transcript_header">Transcriere</string>
+    <string name="settings_sessions_verbosity">Nivel de detalii</string>
+    <string name="settings_sessions_verbosity_low">Scăzut</string>
+    <string name="settings_sessions_verbosity_medium">Mediu</string>
+    <string name="settings_sessions_verbosity_high">Ridicat</string>
+    <string name="settings_sessions_verbosity_low_summary">Apelurile de instrumente se restrâng pe un singur rând.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Fiecare apel de instrument are propriul rând.</string>
+    <string name="settings_sessions_verbosity_high_summary">Se afișează și detaliile pentru comenzi shell, editări și gânduri.</string>
+    <string name="settings_sessions_show_thinking">Afișează gândirea</string>
+    <string name="settings_sessions_new_sessions_header">Sesiuni noi</string>
+    <string name="settings_sessions_server_default">Implicit pe server</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">Activat</string>
+    <string name="settings_value_off">Dezactivat</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">Volum</string>
+    <string name="settings_sound_effects_volume_description">Volumul efectelor sonore</string>
+    <string name="settings_sound_effects_send_sound">Sunet la trimitere</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">Noutăți</string>
+    <string name="settings_developer_title">Dezvoltator</string>
+    <string name="settings_app_version">Versiunea %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">Versiunea %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">Arată serverul</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">Conectat</string>
+    <string name="settings_connection_status_slow">Lent</string>
+    <string name="settings_connection_status_unstable">Instabil</string>
+    <string name="settings_connection_status_reconnecting">Se reconectează</string>
+    <string name="settings_connection_status_offline">Offline</string>
+    <string name="settings_connection_status_sign_in_failed">Autentificarea a eșuat</string>
+    <string name="settings_connection_status_switching">Se schimbă serverul</string>
+    <string name="settings_connection_status_switching_to">Se trece la %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d milisecundă</item>
+        <item quantity="few">%1$s, %2$d milisecunde</item>
+        <item quantity="other">%1$s, %2$d de milisecunde</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">Server</string>
+    <string name="settings_server_address">Adresă</string>
+    <string name="settings_server_connection">Conexiune</string>
+    <string name="settings_server_version">Versiune</string>
+    <string name="settings_server_edit_server">Editează server…</string>
+    <string name="settings_server_rename_server_ellipsis">Redenumește serverul…</string>
+    <string name="settings_server_rename_title">Redenumește serverul</string>
+    <string name="settings_server_rename_message">Doar acest %1$s folosește numele. Lasă câmpul gol pentru „%2$s”.</string>
+    <string name="settings_server_status">Stare</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">Servere</string>
+    <string name="settings_servers_edit_server">Editează %1$s…</string>
+    <string name="settings_servers_rename_message">Doar acest %1$s folosește numele. Lasă câmpul gol pentru a folosi numele computerului.</string>
+    <string name="settings_servers_remove_title">Elimini %1$s?</string>
+    <string name="settings_servers_remove_message">Adresa și parola vor fi șterse de pe acest %1$s. Sesiunile de pe server nu sunt afectate.</string>
+    <string name="settings_servers_remove_server">Elimină serverul</string>
+    <string name="settings_servers_current_server_state">Serverul curent, %1$s</string>
+    <string name="settings_servers_switch_label">Treci la acest server</string>
+    <string name="settings_servers_options_description">Opțiuni pentru %1$s</string>
+    <string name="settings_servers_rename_menu">Redenumește…</string>
+    <string name="settings_servers_edit_menu">Editează…</string>
+    <string name="settings_servers_remove_menu">Elimină…</string>
+    <string name="settings_servers_add_server">Adaugă server</string>
+    <string name="settings_servers_scan_pairing_code">Scanează codul de asociere</string>
+    <string name="settings_servers_enter_address">Introdu adresa</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">Lipește</string>
+    <string name="settings_pairing_no_camera_title">Nicio cameră disponibilă</string>
+    <string name="settings_pairing_no_camera_message">Copiază linkul afișat de `linebreak pair` pe computer, apoi lipește-l aici.</string>
+    <string name="settings_pairing_camera_off_title">Accesul la cameră este dezactivat</string>
+    <string name="settings_pairing_camera_off_message">Permite accesul la cameră în Setări pentru a scana codul QR sau lipește linkul afișat de `linebreak pair`.</string>
+    <string name="settings_pairing_nothing_to_paste_title">Nimic de lipit</string>
+    <string name="settings_pairing_nothing_to_paste_message">Clipboardul nu conține un link de asociere. Copiază linkul afișat de linebreak pair, apoi încearcă din nou.</string>
+    <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
+    <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
+    <string name="settings_pairing_computer_hint">Rulează %1$s într-un terminal pe gateway-ul tău.</string>
+    <string name="settings_server_details_title">Detalii server</string>
+    <string name="settings_server_details_no_harnesses">Niciun agent de programare găsit</string>
+    <string name="settings_server_details_harness_ready">Pregătit</string>
+    <string name="settings_server_details_harness_auth_required">Necesită autentificare</string>
+    <string name="settings_server_details_harness_unavailable">Indisponibil</string>
+    <string name="settings_server_details_load_error">Nu s-au putut încărca detaliile agentului de programare</string>
+    <string name="settings_server_details_mcp">Servere MCP</string>
+    <string name="settings_server_details_mcp_count">%1$d din %2$d conectate</string>
+    <string name="settings_server_details_accounts">Conturi și integrări</string>
+    <string name="settings_server_details_skills">Abilități</string>
+    <string name="settings_server_details_account_counts">Conturi: %1$d · Integrări: %2$d</string>
+    <string name="settings_server_details_load_server_error">Nu s-au putut încărca detaliile serverului</string>
+    <string name="settings_server_details_paste_code">Lipește codul</string>
+    <string name="settings_server_details_code">Cod</string>
+    <string name="settings_server_details_sign_in">Autentifică-te</string>
+    <string name="settings_server_details_no_mcp">Niciun server MCP</string>
+    <string name="settings_server_details_accounts_only">Conturi</string>
+    <string name="settings_server_details_no_accounts">Niciun cont</string>
+    <string name="settings_server_details_server_removed">Server eliminat</string>
+    <string name="settings_server_details_mcp_sign_in_help">Autentifică-te pentru a folosi aceste instrumente. Se va deschide %1$s în browser.</string>
+    <string name="settings_server_details_config_name">Nume configurare</string>
+    <string name="settings_server_details_connecting">Se conectează…</string>
+    <string name="settings_server_details_disconnect">Deconectează</string>
+    <string name="settings_server_details_connect">Conectează</string>
+    <string name="settings_server_details_connection_failed">Conectarea nu a reușit</string>
+    <string name="settings_server_details_mcp_needs_sign_in">Necesită autentificare</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">Trebuie să te autentifici în %1$s</string>
+    <string name="settings_server_details_connection_failed_named">Conectarea la %1$s nu a reușit</string>
+    <string name="settings_server_details_sign_in_failed">Autentificarea în %1$s nu a reușit</string>
+    <string name="settings_server_details_mcp_change_failed">Nu s-a putut modifica %1$s</string>
+    <string name="settings_server_details_api_key">Cheie API</string>
+    <string name="settings_server_details_external">Extern</string>
+    <string name="settings_server_details_environment">Mediu</string>
+    <string name="settings_server_details_key_from_environment">Cheie din %1$s</string>
+    <string name="settings_server_details_search_skills">Caută abilități</string>
+    <string name="settings_server_details_no_skills">Nicio abilitate</string>
+    <string name="settings_server_details_no_results">Niciun rezultat</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="one">%1$d abilitate</item>
+        <item quantity="few">%1$d abilități</item>
+        <item quantity="other">%1$d de abilități</item>
+    </plurals>
+    <string name="settings_general_title">General</string>
+    <string name="settings_download_location">Locația descărcărilor</string>
+    <string name="settings_download_default">Dosarul de descărcări al sistemului</string>
+    <string name="settings_download_reset">Folosește dosarul de descărcări al sistemului</string>
+    <string name="settings_download_choose_folder">Alege un dosar</string>
+    <string name="settings_download_folder_failed">Dosarul nu a putut fi deschis. Alege un dosar în care poți salva fișiere.</string>
+    <string name="settings_download_folder_unavailable">Acest dosar nu este disponibil. Fișierele vor fi salvate în Descărcări.</string>
+</resources>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">外観</string>
+    <string name="settings_appearance_mode_header">モード</string>
+    <string name="settings_appearance_theme">テーマ</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">テーマ</string>
+    <string name="settings_themes_preview_description">会話履歴のプレビュー</string>
+    <string name="settings_themes_preview_user_message">セッション画面を改善したいです。気づいた点を教えて、変更内容を説明してください。</string>
+    <string name="settings_themes_preview_reply">%1$sにレイアウトの問題が見つかりました。会話履歴と入力欄が表示領域の高さを分け合うので、キーボードを表示すると動作を確認しやすくなります。</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_system_default">システムのデフォルト</string>
+    <string name="settings_language_search_placeholder">言語を検索</string>
+    <string name="settings_language_suggested_header">おすすめ</string>
+    <string name="settings_language_all_header">すべての言語</string>
+    <string name="settings_language_no_matches">一致する言語がありません</string>
+
+    <!-- Experimental -->
+
+    <!-- Models -->
+    <string name="settings_models_title">モデル</string>
+    <string name="settings_models_mode_hide">非表示</string>
+    <string name="settings_models_mode_only_show">選択したモデルのみ表示</string>
+    <string name="settings_models_mode_hide_footer">使わないモデルをオフにします。</string>
+    <string name="settings_models_mode_only_show_footer">使うモデルだけをオンにします。</string>
+    <string name="settings_models_providers_header">プロバイダー</string>
+    <string name="settings_models_stale_header">提供終了</string>
+    <string name="settings_models_forget_unavailable">利用できないモデルを一覧から削除</string>
+    <string name="settings_models_show_every_model">すべてのモデルを表示</string>
+    <string name="settings_models_load_failed_title">モデルを読み込めませんでした</string>
+    <string name="settings_models_summary_hidden">非表示</string>
+    <string name="settings_models_summary_all">すべて</string>
+    <string name="settings_models_summary_count">%2$d件中%1$d件</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">モデルを検索</string>
+    <string name="settings_models_show_provider">%1$sを表示</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">通知</string>
+    <string name="settings_notifications_notify_about">通知する内容</string>
+    <string name="settings_notifications_level_all">すべて</string>
+    <string name="settings_notifications_level_attention">対応が必要なときのみ</string>
+    <string name="settings_notifications_off_footer">セッションが完了したときや、質問・許可が必要なときに通知を受け取ります。</string>
+    <string name="settings_notifications_blocked_footer">Androidの設定でLiNEBREAKの通知がオフになっています。</string>
+    <string name="settings_notifications_unsupported_footer">このサーバーは通知に対応していません。コンピューターのLiNEBREAKを更新してください。</string>
+    <string name="settings_notifications_open_android_settings">Androidの設定を開く</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">セッション</string>
+    <string name="settings_sessions_composer_header">入力欄</string>
+    <string name="settings_sessions_return_key_sends">改行キーで送信</string>
+    <string name="settings_sessions_dictation">音声入力</string>
+    <string name="settings_sessions_transcript_header">会話履歴</string>
+    <string name="settings_sessions_verbosity">詳細度</string>
+    <string name="settings_sessions_verbosity_low">低</string>
+    <string name="settings_sessions_verbosity_medium">中</string>
+    <string name="settings_sessions_verbosity_high">高</string>
+    <string name="settings_sessions_verbosity_low_summary">ツール呼び出しを1行にまとめます。</string>
+    <string name="settings_sessions_verbosity_medium_summary">ツール呼び出しを1行ずつ表示します。</string>
+    <string name="settings_sessions_verbosity_high_summary">シェルコマンド、編集、思考の詳細も表示します。</string>
+    <string name="settings_sessions_show_thinking">思考を表示</string>
+    <string name="settings_sessions_new_sessions_header">新しいセッション</string>
+    <string name="settings_sessions_server_default">サーバーのデフォルト</string>
+
+    <!-- Shared values -->
+    <string name="settings_value_on">オン</string>
+    <string name="settings_value_off">オフ</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">音量</string>
+    <string name="settings_sound_effects_volume_description">効果音の音量</string>
+    <string name="settings_sound_effects_send_sound">送信音</string>
+
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">新着情報</string>
+    <string name="settings_developer_title">開発者向け</string>
+    <string name="settings_app_version">バージョン %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">バージョン %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">サーバーを表示</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s、%2$s、%3$s</string>
+    <string name="settings_connection_status_connected">接続済み</string>
+    <string name="settings_connection_status_slow">低速</string>
+    <string name="settings_connection_status_unstable">不安定</string>
+    <string name="settings_connection_status_reconnecting">再接続中</string>
+    <string name="settings_connection_status_offline">オフライン</string>
+    <string name="settings_connection_status_sign_in_failed">サインインに失敗しました</string>
+    <string name="settings_connection_status_switching">切り替え中</string>
+    <string name="settings_connection_status_switching_to">%1$sに切り替え中</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s、HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="other">%1$s、%2$dミリ秒</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">サーバー</string>
+    <string name="settings_server_address">アドレス</string>
+    <string name="settings_server_connection">接続</string>
+    <string name="settings_server_version">バージョン</string>
+    <string name="settings_server_edit_server">サーバーを編集…</string>
+    <string name="settings_server_rename_server_ellipsis">サーバー名を変更…</string>
+    <string name="settings_server_rename_title">サーバー名を変更</string>
+    <string name="settings_server_rename_message">この名前はこの%1$sでのみ使われます。空欄にすると「%2$s」になります。</string>
+    <string name="settings_server_status">状態</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">サーバー</string>
+    <string name="settings_servers_edit_server">%1$sを編集…</string>
+    <string name="settings_servers_rename_message">この名前はこの%1$sでのみ使われます。空欄にするとコンピューター側の名前を使います。</string>
+    <string name="settings_servers_remove_title">%1$sを削除しますか？</string>
+    <string name="settings_servers_remove_message">この%1$sに保存されたアドレスとパスワードを削除します。サーバー上のセッションには影響しません。</string>
+    <string name="settings_servers_remove_server">サーバーを削除</string>
+    <string name="settings_servers_current_server_state">現在のサーバー、%1$s</string>
+    <string name="settings_servers_switch_label">このサーバーに切り替え</string>
+    <string name="settings_servers_options_description">%1$sのオプション</string>
+    <string name="settings_servers_rename_menu">名前を変更…</string>
+    <string name="settings_servers_edit_menu">編集…</string>
+    <string name="settings_servers_remove_menu">削除…</string>
+    <string name="settings_servers_add_server">サーバーを追加</string>
+    <string name="settings_servers_scan_pairing_code">ペアリングコードをスキャン</string>
+    <string name="settings_servers_enter_address">アドレスを入力</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">貼り付け</string>
+    <string name="settings_pairing_no_camera_title">利用可能なカメラがありません</string>
+    <string name="settings_pairing_no_camera_message">コンピューターで`linebreak pair`が表示するリンクをコピーして、ここに貼り付けてください。</string>
+    <string name="settings_pairing_camera_off_title">カメラへのアクセスがオフです</string>
+    <string name="settings_pairing_camera_off_message">設定でカメラへのアクセスを許可してQRコードをスキャンするか、`linebreak pair`が表示するリンクを貼り付けてください。</string>
+    <string name="settings_pairing_nothing_to_paste_title">貼り付けるものがありません</string>
+    <string name="settings_pairing_nothing_to_paste_message">クリップボードにペアリングリンクがありません。linebreak pairが表示するリンクをコピーして、もう一度試してください。</string>
+    <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
+    <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
+    <string name="settings_pairing_computer_hint">ゲートウェイのターミナルで %1$s を実行してください。</string>
+    <string name="settings_server_details_title">サーバーの詳細</string>
+    <string name="settings_server_details_no_harnesses">コーディングエージェントが見つかりません</string>
+    <string name="settings_server_details_harness_ready">準備完了</string>
+    <string name="settings_server_details_harness_auth_required">サインインが必要</string>
+    <string name="settings_server_details_harness_unavailable">利用不可</string>
+    <string name="settings_server_details_load_error">コーディングエージェントの詳細を読み込めませんでした</string>
+    <string name="settings_server_details_mcp">MCPサーバー</string>
+    <string name="settings_server_details_mcp_count">%2$d件中%1$d件接続済み</string>
+    <string name="settings_server_details_accounts">アカウントと連携</string>
+    <string name="settings_server_details_skills">スキル</string>
+    <string name="settings_server_details_account_counts">アカウント: %1$d · 連携: %2$d</string>
+    <string name="settings_server_details_load_server_error">サーバーの詳細を読み込めませんでした</string>
+    <string name="settings_server_details_paste_code">コードを貼り付け</string>
+    <string name="settings_server_details_code">コード</string>
+    <string name="settings_server_details_sign_in">サインイン</string>
+    <string name="settings_server_details_no_mcp">MCPサーバーがありません</string>
+    <string name="settings_server_details_accounts_only">アカウント</string>
+    <string name="settings_server_details_no_accounts">アカウントがありません</string>
+    <string name="settings_server_details_server_removed">サーバーが削除されました</string>
+    <string name="settings_server_details_mcp_sign_in_help">これらのツールを使用するにはサインインしてください。ブラウザーで%1$sが開きます。</string>
+    <string name="settings_server_details_config_name">設定名</string>
+    <string name="settings_server_details_connecting">接続中…</string>
+    <string name="settings_server_details_disconnect">切断</string>
+    <string name="settings_server_details_connect">接続</string>
+    <string name="settings_server_details_connection_failed">接続できませんでした</string>
+    <string name="settings_server_details_mcp_needs_sign_in">サインインが必要</string>
+    <string name="settings_server_details_mcp_needs_sign_in_named">%1$sへのサインインが必要です</string>
+    <string name="settings_server_details_connection_failed_named">%1$sに接続できませんでした</string>
+    <string name="settings_server_details_sign_in_failed">%1$sにサインインできませんでした</string>
+    <string name="settings_server_details_mcp_change_failed">%1$sを変更できませんでした</string>
+    <string name="settings_server_details_api_key">APIキー</string>
+    <string name="settings_server_details_external">外部</string>
+    <string name="settings_server_details_environment">環境</string>
+    <string name="settings_server_details_key_from_environment">%1$sからのキー</string>
+    <string name="settings_server_details_search_skills">スキルを検索</string>
+    <string name="settings_server_details_no_skills">スキルがありません</string>
+    <string name="settings_server_details_no_results">結果なし</string>
+    <plurals name="settings_server_details_skill_count">
+        <item quantity="other">%1$d件のスキル</item>
+    </plurals>
+    <string name="settings_general_title">一般</string>
+    <string name="settings_download_location">ダウンロード先</string>
+    <string name="settings_download_default">システムのダウンロードフォルダ</string>
+    <string name="settings_download_reset">システムのダウンロードフォルダを使う</string>
+    <string name="settings_download_choose_folder">フォルダを選択</string>
+    <string name="settings_download_folder_failed">フォルダを開けませんでした。ファイルを保存できるフォルダを選択してください。</string>
+    <string name="settings_download_folder_unavailable">このフォルダは利用できません。ファイルは「ダウンロード」に保存されます。</string>
+</resources>
