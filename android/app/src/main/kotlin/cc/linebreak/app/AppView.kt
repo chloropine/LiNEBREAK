@@ -37,6 +37,8 @@ import cc.linebreak.feature.drawer.HomeView
 import cc.linebreak.feature.drawer.notices.AccessibilityAnnouncer
 import cc.linebreak.feature.media.MediaView
 import cc.linebreak.feature.settings.servers.PairingScannerView
+import cc.linebreak.feature.settings.update.AppUpdateSheet
+import cc.linebreak.feature.system.update.AppUpdateStore
 import cc.linebreak.feature.transcript.TranscriptMediaProviders
 import cc.linebreak.server.LiNEBREAKServer
 import cc.linebreak.server.friendlyName
@@ -188,6 +190,19 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isEditingServer) ServerFormSheet(store)
             // The onboarding draws its own scanner, pairing prompt and pairing errors.
             if (isScanning && !showsResonance) PairingScannerPresenter(store)
+            val updateStore = remember { dependency(AppUpdateStore) }
+            val updateState by updateStore.state.collectAsState()
+            if (!showsResonance && updateState.promptVisible) {
+                AppUpdateSheet(
+                    state = updateState,
+                    onCheck = updateStore::checkNow,
+                    onDownload = updateStore::startDownload,
+                    onCancelDownload = updateStore::cancelDownload,
+                    onConfirmInstall = updateStore::confirmInstall,
+                    onAllowUnknownSources = updateStore::requestInstallPermissionAndContinue,
+                    onDismiss = updateStore::dismissPrompt,
+                )
+            }
             AppAlerts(store, showsResonance)
         }
         }

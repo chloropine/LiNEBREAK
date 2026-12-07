@@ -8,6 +8,8 @@ import cc.linebreak.core.dependencies.DependencyValues
 import cc.linebreak.core.dependencies.dependency
 import cc.linebreak.core.sound.AudioSessionIdleState
 import cc.linebreak.core.sound.AudioSessionOwner
+import cc.linebreak.feature.system.update.AppUpdateClient
+import cc.linebreak.feature.system.update.AppUpdateStore
 
 internal object AppDependencies {
     fun install() {
@@ -28,6 +30,11 @@ internal object AppDependencies {
                 override fun onHolderActivating(stop: () -> Unit) =
                     dependency(AudioSessionOwner).onHolderActivating(stop)
             }
+            this[AppUpdateClient] = AppUpdateClient.live(
+                isEnabled = { !BuildConfig.DEBUG },
+                currentVersion = { BuildConfig.VERSION_NAME },
+            )
+            this[AppUpdateStore] = AppUpdateStore()
         }
     }
 }

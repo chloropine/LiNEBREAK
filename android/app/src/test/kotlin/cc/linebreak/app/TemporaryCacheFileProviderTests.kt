@@ -24,6 +24,7 @@ class TemporaryCacheFileProviderTests {
             "media.files" to "movie-share/id/video.mp4",
             "sessionexport" to "Exports/id/session.json",
             "devtools.files" to "diagnostics/report.zip",
+            "appupdates" to "updates/LiNEBREAK-0.1.3.apk",
         )
         for ((provider, path) in paths) {
             val file = File(context.cacheDir, path).apply {
@@ -40,8 +41,10 @@ class TemporaryCacheFileProviderTests {
     fun providersDoNotExposePersistentFilesOrThePrivateInboundShareQueue() {
         val context = RuntimeEnvironment.getApplication()
         for (file in listOf(File(context.filesDir, "AgentFiles/id/preview.pdf"), File(context.cacheDir, "Shares/id/share.json"))) {
-            assertThrows(IllegalArgumentException::class.java) {
-                FileProvider.getUriForFile(context, "${context.packageName}.agentfiles", file)
+            for (provider in listOf("agentfiles", "appupdates")) {
+                assertThrows(IllegalArgumentException::class.java) {
+                    FileProvider.getUriForFile(context, "${context.packageName}.$provider", file)
+                }
             }
         }
     }

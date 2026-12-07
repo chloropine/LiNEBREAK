@@ -106,6 +106,17 @@ object SharedKeys {
 
 
     /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
+
+    /** When a release build last checked GitHub for an APK update. */
+    val appUpdateLastCheckedAt = SharedKey<Instant?>(
+        id = "app-update-last-checked-at",
+        default = null,
+        serializer = InstantSerializer.nullable,
+        storage = SharedStorageKind.AppStorage,
+    )
+
+    /** Latest release version dismissed from the launch update prompt (shown again for newer versions). */
+    val appUpdateDismissedVersion = SharedKey.appStorage<String?>("app-update-dismissed-version", null)
 }
 
 /** How the drawer groups the sessions under Pinned and Open. */

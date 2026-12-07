@@ -7,16 +7,17 @@ use clap::Args;
 use flate2::read::GzDecoder;
 use reqwest::{Client, RequestBuilder, Response, StatusCode, header::ACCEPT};
 use semver::Version;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::{
     env,
-    fs::{File, Permissions},
+    ffi::OsStr,
+    fs::{self, File, Permissions},
     io::{self, IsTerminal, Seek, Write},
     os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
-    time::Instant,
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 use tempfile::NamedTempFile;
 use unicode_width::UnicodeWidthStr;
@@ -24,6 +25,162 @@ use unicode_width::UnicodeWidthStr;
 const API: &str = "https://api.github.com/repos/chloropine/LiNEBREAK/releases";
 const DOWNLOADS: &str = "https://github.com/chloropine/LiNEBREAK/releases/download";
 const CURRENT: &str = env!("CARGO_PKG_VERSION");
+const UPDATE_CHECK_TTL_SECS: i64 = 24 * 60 * 60;
+const NO_UPDATE_CHECK_ENV: &str = "LINEBREAK_NO_UPDATE_CHECK";
+
+pub struct UpdateNotice {
+    pub current: Version,
+    pub latest: Version,
+}
+
+impl UpdateNotice {
+    pub fn message(&self) -> String {
+        format!(
+            "Update available: v{} -> v{}. Run `linebreak update` to upgrade.",
+            self.current, self.latest
+        )
+    }
+}
+
+#[derive(Serialize, Deserialize)]
+struct UpdateCache {
+    checked_at: i64,
+    latest: String,
+}
+
+fn disabled_by_env_value(value: Option<&OsStr>) -> bool {
+    let Some(value) = value.and_then(OsStr::to_str) else {
+        return false;
+    };
+    let trimmed = value.trim();
+    !trimmed.is_empty() && trimmed != "0" && !trimmed.eq_ignore_ascii_case("false")
+}
+
+fn update_check_disabled() -> bool {
+    disabled_by_env_value(env::var_os(NO_UPDATE_CHECK_ENV).as_deref())
+}
+
+fn cache_path(config: Option<&Path>) -> Option<PathBuf> {
+    let parent = match config {
+        Some(path) => path.parent()?.to_path_buf(),
+        None => crate::config::default_config()
+            .ok()?
+            .parent()?
+            .to_path_buf(),
+    };
+    Some(parent.join("update-check.json"))
+}
+
+fn now_unix_secs() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs() as i64
+}
+
+fn read_fresh_cache(path: &Path, now_secs: i64) -> Option<Version> {
+    let raw = fs::read_to_string(path).ok()?;
+    let cache: UpdateCache = serde_json::from_str(&raw).ok()?;
+    if now_secs < cache.checked_at || now_secs - cache.checked_at >= UPDATE_CHECK_TTL_SECS {
+        return None;
+    }
+    release_version(&cache.latest).ok()
+}
+
+fn write_cache(path: &Path, now_secs: i64, latest: &Version) {
+    let Some(parent) = path.parent() else {
+        return;
+    };
+    if fs::create_dir_all(parent).is_err() {
+        return;
+    }
+    let Ok(mut staged) = NamedTempFile::with_prefix_in(".update-check-", parent) else {
+        return;
+    };
+    let payload = UpdateCache {
+        checked_at: now_secs,
+        latest: latest.to_string(),
+    };
+    let Ok(bytes) = serde_json::to_vec(&payload) else {
+        return;
+    };
+    if staged.write_all(&bytes).is_err() {
+        return;
+    }
+    let _ = staged
+        .as_file()
+        .set_permissions(Permissions::from_mode(0o600));
+    let _ = staged.as_file().sync_all();
+    let _ = staged.persist(path);
+}
+
+fn notice_for_versions(current: &Version, latest: &Version) -> Option<UpdateNotice> {
+    latest
+        .cmp_precedence(current)
+        .is_gt()
+        .then(|| UpdateNotice {
+            current: current.clone(),
+            latest: latest.clone(),
+        })
+}
+
+async fn fetch_latest_version(timeout: Duration) -> Result<Version> {
+    let http = Client::builder()
+        .https_only(true)
+        .timeout(timeout)
+        .user_agent(concat!("linebreak/", env!("CARGO_PKG_VERSION")))
+        .build()?;
+    let release = latest_release(&http).await?;
+    release_version(&release.tag_name)
+}
+
+pub async fn check_for_notice(config: Option<&Path>, timeout: Duration) -> Option<UpdateNotice> {
+    if update_check_disabled() {
+        return None;
+    }
+    let current = Version::parse(CURRENT).ok()?;
+    let now_secs = now_unix_secs();
+    let cache = cache_path(config);
+    if let Some(ref path) = cache
+        && let Some(latest) = read_fresh_cache(path, now_secs)
+    {
+        return notice_for_versions(&current, &latest);
+    }
+    let latest = fetch_latest_version(timeout).await.ok()?;
+    if let Some(ref path) = cache {
+        write_cache(path, now_secs, &latest);
+    }
+    notice_for_versions(&current, &latest)
+}
+
+pub fn spawn_startup_check(config: Option<PathBuf>) {
+    if update_check_disabled() {
+        return;
+    }
+    tokio::spawn(async move {
+        if let Some(notice) = check_for_notice(config.as_deref(), Duration::from_secs(5)).await {
+            tracing::info!(
+                current = %notice.current,
+                latest = %notice.latest,
+                "{}",
+                notice.message()
+            );
+        }
+    });
+}
+
+pub async fn maybe_notify_cli(config: Option<&Path>, out: &Output) {
+    if out.json || !io::stderr().is_terminal() || update_check_disabled() {
+        return;
+    }
+    if let Some(notice) = check_for_notice(config, Duration::from_secs(2)).await {
+        let _ = writeln!(
+            io::stderr().lock(),
+            "{}",
+            out.paint(Tone::Amber, &format!("! {}", notice.message()))
+        );
+    }
+}
 
 #[derive(Args)]
 pub struct Options {
@@ -333,6 +490,9 @@ pub async fn run(options: Options, config: Option<PathBuf>, out: &Output) -> Res
     let release = latest_release(&http).await?;
     let current = Version::parse(CURRENT)?;
     let latest = release_version(&release.tag_name)?;
+    if let Some(path) = cache_path(config.as_deref()) {
+        write_cache(&path, now_unix_secs(), &latest);
+    }
     let available = latest.cmp_precedence(&current).is_gt();
     line(
         out,
@@ -552,5 +712,45 @@ mod tests {
         assert_ne!(metadata.ino(), old_inode);
         assert_eq!(metadata.permissions().mode() & 0o777, 0o755);
         assert_eq!(fs::read(&target).unwrap(), candidate);
+    }
+
+    #[test]
+    fn update_check_cache_respects_ttl_and_permissions() {
+        use std::os::unix::fs::MetadataExt;
+
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("update-check.json");
+        let latest = Version::new(0, 9, 0);
+        write_cache(&path, 1_000, &latest);
+
+        assert_eq!(fs::metadata(&path).unwrap().mode() & 0o777, 0o600);
+        assert_eq!(read_fresh_cache(&path, 1_000), Some(latest.clone()));
+        assert_eq!(
+            read_fresh_cache(&path, 1_000 + UPDATE_CHECK_TTL_SECS - 1),
+            Some(latest)
+        );
+        assert_eq!(read_fresh_cache(&path, 1_000 + UPDATE_CHECK_TTL_SECS), None);
+        assert_eq!(read_fresh_cache(&path, 999), None);
+
+        fs::write(&path, "not json").unwrap();
+        assert_eq!(read_fresh_cache(&path, 1_000), None);
+    }
+
+    #[test]
+    fn update_notice_compares_versions_and_env_opt_out() {
+        let current = Version::new(0, 1, 2);
+        let newer = notice_for_versions(&current, &Version::new(0, 1, 3)).unwrap();
+        assert!(newer.message().contains("linebreak update"));
+        assert!(newer.message().contains("v0.1.3"));
+        assert!(notice_for_versions(&current, &current).is_none());
+        assert!(notice_for_versions(&current, &Version::new(0, 1, 1)).is_none());
+
+        assert!(disabled_by_env_value(Some(OsStr::new("1"))));
+        assert!(disabled_by_env_value(Some(OsStr::new("true"))));
+        assert!(disabled_by_env_value(Some(OsStr::new("yes"))));
+        assert!(!disabled_by_env_value(None));
+        assert!(!disabled_by_env_value(Some(OsStr::new(""))));
+        assert!(!disabled_by_env_value(Some(OsStr::new("0"))));
+        assert!(!disabled_by_env_value(Some(OsStr::new("false"))));
     }
 }

@@ -190,4 +190,35 @@
     <string name="settings_download_choose_folder">Choose a Folder</string>
     <string name="settings_download_folder_failed">Couldn’t open that folder. Choose a folder you can write to.</string>
     <string name="settings_download_folder_unavailable">This folder is unavailable. Files will be saved to Downloads.</string>
+
+    <!-- App updates (release builds only) -->
+    <string name="settings_update_row_title">App Update</string>
+    <string name="settings_update_title">App Update</string>
+    <string name="settings_update_available_badge">New</string>
+    <string name="settings_update_available_title">Update Available</string>
+    <string name="settings_update_version_transition">v%1$s → v%2$s</string>
+    <string name="settings_update_whats_new_header">Release Notes</string>
+    <string name="settings_update_check_action">Check for Updates</string>
+    <string name="settings_update_checking">Checking for updates…</string>
+    <string name="settings_update_up_to_date_title">Up to Date</string>
+    <string name="settings_update_up_to_date_message">LiNEBREAK v%1$s is the latest version.</string>
+    <string name="settings_update_download_action">Download Update</string>
+    <string name="settings_update_later_action">Later</string>
+    <string name="settings_update_downloading">Downloading update…</string>
+    <string name="settings_update_progress_bytes">%1$d%% · %2$s / %3$s</string>
+    <string name="settings_update_verifying">Verifying download…</string>
+    <string name="settings_update_ready_title">Ready to Install</string>
+    <string name="settings_update_ready_message">Version %1$s is ready to install.</string>
+    <string name="settings_update_install_action">Install Update</string>
+    <string name="settings_update_permission_title">Allow App Installs</string>
+    <string name="settings_update_permission_message">Allow LiNEBREAK to install apps from unknown sources in Android Settings to continue.</string>
+    <string name="settings_update_allow_permission_action">Allow Permission</string>
+    <string name="settings_update_installing_title">Installer Opened</string>
+    <string name="settings_update_installing_message">Confirm the update in the Android package installer.</string>
+    <string name="settings_update_failed_title">Update Failed</string>
+    <string name="settings_update_error_check">Couldn’t check GitHub for updates.</string>
+    <string name="settings_update_error_download">Couldn’t download the update.</string>
+    <string name="settings_update_error_checksum">The downloaded file failed verification.</string>
+    <string name="settings_update_error_permission">Install permission wasn’t granted.</string>
+    <string name="settings_update_error_install">Couldn’t open the Android installer.</string>
 </resources>

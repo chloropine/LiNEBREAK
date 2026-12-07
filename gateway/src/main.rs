@@ -67,26 +67,53 @@ fn config_path(config: Option<PathBuf>) -> Result<PathBuf> {
 }
 
 async fn run(cli: Cli, out: &Output) -> Result<u8> {
-    match cli.command {
-        None => cli::help(&[], out)?,
-        Some(Command::Help { command }) => cli::help(&command, out)?,
-        Some(Command::Version) => cli::version(out)?,
-        Some(Command::Service { action: None }) => cli::help(&["service".into()], out)?,
-        Some(Command::Config { action: None }) => cli::help(&["config".into()], out)?,
+    let notify_cli = matches!(
+        cli.command,
+        Some(
+            Command::Status
+                | Command::Harnesses
+                | Command::Pair { .. }
+                | Command::Service { action: Some(_) }
+                | Command::Config { action: Some(_) }
+        )
+    );
+    let config_for_notice = cli.config.clone();
+    let code = match cli.command {
+        None => {
+            cli::help(&[], out)?;
+            0
+        }
+        Some(Command::Help { command }) => {
+            cli::help(&command, out)?;
+            0
+        }
+        Some(Command::Version) => {
+            cli::version(out)?;
+            0
+        }
+        Some(Command::Service { action: None }) => {
+            cli::help(&["service".into()], out)?;
+            0
+        }
+        Some(Command::Config { action: None }) => {
+            cli::help(&["config".into()], out)?;
+            0
+        }
         Some(Command::Service {
             action: Some(action),
-        }) => return service::manage(action, cli.config, out).await,
+        }) => service::manage(action, cli.config, out).await?,
         Some(Command::Pair {
             name,
             ttl,
             qr,
             no_qr,
-        }) => cli::pair(out, config_path(cli.config)?, name, ttl, qr, no_qr)?,
-        Some(Command::Status) => {
-            return local_gateway::show(config_path(cli.config)?, false, out).await;
+        }) => {
+            cli::pair(out, config_path(cli.config)?, name, ttl, qr, no_qr)?;
+            0
         }
+        Some(Command::Status) => local_gateway::show(config_path(cli.config)?, false, out).await?,
         Some(Command::Harnesses) => {
-            return local_gateway::show(config_path(cli.config)?, true, out).await;
+            local_gateway::show(config_path(cli.config)?, true, out).await?
         }
         Some(Command::Update(options)) => return update::run(options, cli.config, out).await,
         Some(Command::Config {
@@ -99,13 +126,21 @@ async fn run(cli: Cli, out: &Output) -> Result<u8> {
             card.line("✓ Configuration is valid", Tone::Green);
             card.field("File", tui::clean(&path.to_string_lossy()), Tone::Cyan);
             out.result(&json!({"valid":true,"path":path}), &card)?;
+            0
         }
-        Some(Command::Serve) => serve(config_path(cli.config)?, cli.enable_mock).await?,
+        Some(Command::Serve) => {
+            serve(config_path(cli.config)?, cli.enable_mock).await?;
+            0
+        }
+    };
+    if notify_cli && code == 0 {
+        update::maybe_notify_cli(config_for_notice.as_deref(), out).await;
     }
-    Ok(0)
+    Ok(code)
 }
 
 async fn serve(path: PathBuf, enable_mock: bool) -> Result<()> {
+    let update_config = path.clone();
     let core = Core::start(path, enable_mock)?;
     let listen = core.config().server.listen;
     let gateway = Gateway::new(core);
@@ -130,6 +165,7 @@ async fn serve(path: PathBuf, enable_mock: bool) -> Result<()> {
         .await
         .context("cannot bind LiNEBREAK listener")?;
     tracing::info!(address=%listener.local_addr()?,"LiNEBREAK listening");
+    update::spawn_startup_check(Some(update_config));
     axum::serve(listener, http::router(gateway)).await?;
     Ok(())
 }

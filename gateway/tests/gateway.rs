@@ -54,6 +54,7 @@ impl Fixture {
             .env("PATH", self.dir.path()) // isolate detection from the operator's installed adapters
             .env("LB_TEST_PASSWORD", "unit password")
             .env("LB_TEST_BEARER", "bear")
+            .env("LINEBREAK_NO_UPDATE_CHECK", "1")
             .env("TOKIO_WORKER_THREADS", "1")
             .env("HOME", self.dir.path())
             .env_remove("XDG_CONFIG_HOME")
@@ -880,6 +881,50 @@ echo '{"__REALTIME_TIMESTAMP":"1234567890000000","PRIORITY":"3","MESSAGE":"Fixtu
     let journal_actions = fs::read_to_string(home.join("journal-actions")).unwrap();
     assert!(journal_actions.contains("--lines=5 --priority=err"));
     assert!(journal_actions.contains("--lines=30 --follow"));
+}
+
+#[tokio::test]
+async fn serve_logs_cached_update_notice_on_startup() {
+    let f = Fixture::new();
+    f.write(AUTH, MOCK, "http://127.0.0.1");
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs();
+    fs::write(
+        f.dir.path().join("update-check.json"),
+        json!({"checked_at": now, "latest": "99.0.0"}).to_string(),
+    )
+    .unwrap();
+
+    let mut cmd = f.command();
+    cmd.env_remove("LINEBREAK_NO_UPDATE_CHECK")
+        .arg("--enable-mock")
+        .arg("serve")
+        .stderr(Stdio::piped());
+    let mut child = cmd.spawn().unwrap();
+    let mut logs = BufReader::new(child.stderr.take().unwrap());
+    let mut seen = String::new();
+    let mut saw_listening = false;
+    let mut saw_update = false;
+    for _ in 0..16 {
+        let mut line = String::new();
+        if logs.read_line(&mut line).unwrap() == 0 {
+            break;
+        }
+        seen.push_str(&line);
+        if line.contains("address=") {
+            saw_listening = true;
+        }
+        if line.contains("Update available:") && line.contains("linebreak update") {
+            saw_update = true;
+            break;
+        }
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+    assert!(saw_listening, "missing listening log:\n{seen}");
+    assert!(saw_update, "missing update notice log:\n{seen}");
 }
 
 #[path = "acp/suite.rs"]
