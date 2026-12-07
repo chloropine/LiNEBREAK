@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import cc.linebreak.core.R as CoreR
+import cc.linebreak.core.dependencies.dependency
 import cc.linebreak.core.motion.MotionPhase
 import cc.linebreak.core.motion.MotionRole
 import cc.linebreak.core.motion.PageTransitions
@@ -28,9 +29,13 @@ import cc.linebreak.core.ui.rememberAccessibilityFocusRequest
 import cc.linebreak.feature.settings.connection.ConnectionCard
 import cc.linebreak.feature.settings.connection.ServerPage
 import cc.linebreak.feature.settings.serverdetails.ServerDetailsPage
+import cc.linebreak.feature.settings.update.AppUpdateSettingsPage
 import cc.linebreak.feature.settings.whatsnew.WhatsNewDetailPage
 import cc.linebreak.feature.settings.whatsnew.WhatsNewListPage
 import cc.linebreak.feature.settings.whatsnew.WhatsNewSmallerListPage
+import cc.linebreak.feature.system.update.AppUpdateClient
+import cc.linebreak.feature.system.update.AppUpdateStage
+import cc.linebreak.feature.system.update.AppUpdateStore
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
@@ -149,6 +154,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Developer -> DeveloperSettingsView(store)
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
         SettingsPage.MotionPlayground -> MotionPlaygroundSettingsView(store)
+        SettingsPage.Updates -> AppUpdateSettingsPage(store)
     }
 }
 
@@ -248,6 +254,9 @@ fun SettingsPageScaffold(
 private fun SettingsRootPage(store: SettingsStore) {
     val notificationPermission by store.observe { it.notifications.permission }
     val hasWhatsNew by store.observe { it.whatsNew.entries.isNotEmpty() }
+    val updatesEnabled = remember { dependency(AppUpdateClient).isEnabled() }
+    val updateStore = remember { dependency(AppUpdateStore) }
+    val updateState by updateStore.state.collectAsState()
     val returnFocus = rememberSettingsReturnFocus(store, page = null)
     val push = { page: SettingsPage ->
         returnFocus.opened(page)
@@ -289,6 +298,28 @@ private fun SettingsRootPage(store: SettingsStore) {
             if (hasWhatsNew) {
                 settingsSection(key = "whats-new") {
                     SettingsRow(stringResource(R.string.settings_whats_new_title), "sparkles", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatsNew)) { push(SettingsPage.WhatsNew) }
+                }
+            }
+            if (updatesEnabled) {
+                val updateSummary = when (val stage = updateState.stage) {
+                    is AppUpdateStage.Available -> "v${stage.release.version}"
+                    is AppUpdateStage.Downloading -> "v${stage.release.version}"
+                    is AppUpdateStage.Verifying -> "v${stage.release.version}"
+                    is AppUpdateStage.ReadyToInstall -> "v${stage.release.version}"
+                    is AppUpdateStage.NeedsInstallPermission -> "v${stage.release.version}"
+                    is AppUpdateStage.Installing -> "v${stage.release.version}"
+                    else -> null
+                }
+                val hasUpdate = updateSummary != null
+                settingsSection(key = "updates") {
+                    SettingsRow(
+                        title = stringResource(R.string.settings_update_row_title),
+                        symbol = SFSymbol.ArrowDownCircleFill.sfName,
+                        tint = SettingsTint.Blue,
+                        value = updateSummary,
+                        badge = if (hasUpdate) stringResource(R.string.settings_update_available_badge) else null,
+                        modifier = returnFocus.on(SettingsPage.Updates),
+                    ) { push(SettingsPage.Updates) }
                 }
             }
             settingsSection(

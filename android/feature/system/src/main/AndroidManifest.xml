@@ -130,5 +130,16 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_home_sessions" />
         </receiver>
+
+        <!-- In-app APK update downloads staged under cacheDir/updates/. -->
+        <provider
+            android:name="cc.linebreak.feature.system.update.AppUpdateFileProvider"
+            android:authorities="${applicationId}.appupdates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/app_update_paths" />
+        </provider>
     </application>
 </manifest>

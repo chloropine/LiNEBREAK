@@ -13,11 +13,14 @@ import cc.linebreak.core.diagnostics.PerfTimeline
 import cc.linebreak.core.sharing.shared
 import cc.linebreak.core.ui.ThemeSharedKeys
 import cc.linebreak.feature.composer.DictationPermissionClient
+import cc.linebreak.feature.system.update.AppUpdateInstallPermissionClient
 import android.Manifest
 import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.CompletableDeferred
 import android.os.Bundle
@@ -60,6 +63,11 @@ class MainActivity : ComponentActivity() {
     private val localNetworkLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         localNetworkRequest?.complete(granted)
         localNetworkRequest = null
+    }
+    private var installPermissionRequest: CompletableDeferred<Boolean>? = null
+    private val installPermissionLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        installPermissionRequest?.complete(packageManager.canRequestPackageInstalls())
+        installPermissionRequest = null
     }
     private var removeRequesters: List<() -> Unit> = emptyList()
 
@@ -154,7 +162,26 @@ class MainActivity : ComponentActivity() {
         removeRequesters = listOf(
             dependency(DictationPermissionClient).register { requestMicrophone() },
             dependency(LocalNetworkPermission).register { requestLocalNetwork() },
+            dependency(AppUpdateInstallPermissionClient).register { requestInstallPermission() },
         )
+    }
+
+    private suspend fun requestInstallPermission(): Boolean {
+        if (packageManager.canRequestPackageInstalls()) return true
+        val pending = installPermissionRequest ?: CompletableDeferred<Boolean>().also {
+            installPermissionRequest = it
+            val intent = Intent(
+                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                Uri.fromParts("package", packageName, null),
+            )
+            try {
+                installPermissionLauncher.launch(intent)
+            } catch (_: Exception) {
+                it.complete(false)
+                installPermissionRequest = null
+            }
+        }
+        return pending.await()
     }
 
     private suspend fun requestLocalNetwork(): Boolean {

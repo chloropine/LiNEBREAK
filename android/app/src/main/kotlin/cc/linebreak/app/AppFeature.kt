@@ -38,6 +38,7 @@ import cc.linebreak.feature.system.SystemAction
 import cc.linebreak.feature.system.SystemIntegrationClient
 import cc.linebreak.feature.system.liveactivity.DictationLiveActivityClient
 import cc.linebreak.feature.system.share.ShareInboxClient
+import cc.linebreak.feature.system.update.AppUpdateStore
 import cc.linebreak.server.CachedHomeSnapshot
 import cc.linebreak.server.ConnectionFailureDetail
 import cc.linebreak.server.LocalNetworkPermission
@@ -549,6 +550,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         Action.Task -> {
             migrateSettingsIfNeeded(state.knownServers)
             if (shared(SharedKeys.soundEffects).value) dependency(SoundEffectsClient).prepare()
+            dependency(AppUpdateStore).checkIfDue()
             // Restored home owns revalidation; never replace its cached list with setup.
             val saved = state.savedServer.value
             if (state.connection != State.Connection.Idle || state.home != null) Reduced(state)
@@ -558,6 +560,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         is Action.ForegroundChanged -> {
             if (state.isInForeground != action.isInForeground) AppLog.app.info { if (action.isInForeground) "Foreground" else "Background" }
+            if (action.isInForeground && !state.isInForeground) dependency(AppUpdateStore).checkIfDue()
             Reduced(state.copy(isInForeground = action.isInForeground))
         }
         is Action.ServerURLChanged -> serverEdited(state, state.copy(serverURL = action.value))

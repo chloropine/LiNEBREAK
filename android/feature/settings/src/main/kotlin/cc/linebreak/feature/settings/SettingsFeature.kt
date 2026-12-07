@@ -56,6 +56,7 @@ sealed interface SettingsPage {
     data object Playgrounds : SettingsPage
     /** Settings › Playgrounds › Motion. */
     data object MotionPlayground : SettingsPage
+    data object Updates : SettingsPage
 }
 
 /**
