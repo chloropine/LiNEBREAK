@@ -588,6 +588,26 @@ class WireRequestTests {
         }
     }
 
+    @Test fun harnessScopedHomeAttentionIssuesSingleUnscopedPair() = runBlocking {
+        val fixture = WireFixture { request ->
+            if (request.route == "GET /api/permission/request" || request.route == "GET /api/form") {
+                Reply.Json(200, """{"data":[]}""")
+            } else {
+                Reply.Json(404, "{}")
+            }
+        }
+        withFixture(fixture) {
+            val scoped = fixture.server.withHarness(HarnessInfo("claude", "Claude", null, HarnessStatus.Ready, emptyList()))
+            val attention = LiNEBREAKClient.liveValue.homeAttention(scoped, emptyList(), listOf("/work/a", "/work/b", "/work/c"))
+            assertTrue(attention.isEmpty())
+            assertEquals(
+                listOf("GET /api/form", "GET /api/permission/request"),
+                fixture.requests.map { it.route }.sorted(),
+            )
+            assertTrue(fixture.requests.all { it.queryValue("location[directory]") == null })
+        }
+    }
+
     @Test fun modelCatalogReadsTheListAndDefaultTogether() = runBlocking {
         val fixture = WireFixture { request -> if (request.route == "GET /api/model") Reply.Open(200, "") else Reply.Json(200, "{}") }
         withFixture(fixture) {

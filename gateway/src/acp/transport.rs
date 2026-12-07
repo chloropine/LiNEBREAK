@@ -181,7 +181,7 @@ impl Worker {
                     let Ok(Some(line)) = next else {
                         break;
                     };
-                    let Ok(frame) = serde_json::from_str::<Value>(&line) else {
+                    let Ok(mut frame) = serde_json::from_str::<Value>(&line) else {
                         break;
                     };
                     if frame["jsonrpc"] != "2.0"
@@ -263,10 +263,13 @@ impl Worker {
                         let Some(id) = frame["id"].as_u64() else {
                             break;
                         };
-                        let answer = match (frame.get("result"), frame.get("error")) {
-                            (Some(v), None) => Ok(v.clone()),
+                        let Some(obj) = frame.as_object_mut() else {
+                            break;
+                        };
+                        let answer = match (obj.remove("result"), obj.remove("error")) {
+                            (Some(v), None) => Ok(v),
                             (None, Some(e)) if e["code"].is_i64() && e["message"].is_string() => {
-                                Err(Failure::from_wire(e))
+                                Err(Failure::from_wire(&e))
                             }
                             _ => break,
                         };
@@ -322,15 +325,20 @@ impl Worker {
         let mut interactions = self.0.interactions.subscribe();
         let mut replay = self.0.replay_progress.clone();
         replay.borrow_and_update();
-        // Keep the existing inactivity deadline. Replaying a large transcript and
-        // waiting for human input are both evidence that the worker is still alive.
+        let timeout = match method {
+            "session/list" => Duration::from_secs(120),
+            "initialize" => Duration::from_secs(30),
+            _ => Duration::from_secs(10),
+        };
+        // Keep an inactivity deadline scaled to the call. Replaying a large transcript
+        // and waiting for human input are both evidence that the worker is still alive.
         loop {
             let waiting = *interactions.borrow_and_update() > 0;
             tokio::select! {
                 reply=&mut rx=>return reply.unwrap_or(Err(Failure::Lost)),
                 _=interactions.changed()=>continue,
                 _=replay.changed(),if method=="session/load"=>continue,
-                _=tokio::time::sleep(Duration::from_secs(10)),if !waiting=>{
+                _=tokio::time::sleep(timeout),if !waiting=>{
                     self.retire();return Err(Failure::Lost);
                 }
             }

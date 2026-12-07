@@ -11,7 +11,7 @@ pub mod workspace;
 
 use crate::{config::Entry, store::*};
 use axum::http::StatusCode;
-use history::{import, reconcile};
+use history::{import_batch, reconcile, resolve_records};
 use projection::{Frames, Projection};
 use rusqlite::params;
 use serde_json::{Value, json};
@@ -22,9 +22,40 @@ use std::{
         Arc, Mutex, RwLock,
         atomic::{AtomicBool, Ordering},
     },
+    time::{Duration, Instant},
 };
-use tokio::sync::Mutex as AsyncMutex;
+use tokio::sync::{Mutex as AsyncMutex, RwLock as AsyncRwLock, watch};
 use transport::{Failure, Worker};
+
+const MIN_DISCOVERY_COOLDOWN: Duration = Duration::from_secs(10);
+const MAX_DISCOVERY_COOLDOWN: Duration = Duration::from_secs(60);
+const INITIAL_DISCOVERY_WAIT: Duration = Duration::from_millis(1500);
+const COLD_FIRST_PAGE_EXTRA_WAIT: Duration = Duration::from_millis(1500);
+const WARM_DISCOVERY_WAIT: Duration = Duration::from_secs(1);
+const DISCOVERY_CHUNK_LIST: usize = 200;
+const DISCOVERY_CHUNK_SCAN: usize = 25;
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum DiscoveryPhase {
+    Starting = 0,
+    Initialized = 1,
+    FirstPage = 2,
+    Done = 3,
+}
+
+struct DiscoveryRun {
+    phase: watch::Sender<DiscoveryPhase>,
+    client_returned_early: AtomicBool,
+}
+
+#[derive(Default)]
+struct DiscoveryState {
+    in_flight: Option<Arc<DiscoveryRun>>,
+    worker: Option<Worker>,
+    last_finished: Option<Instant>,
+    last_duration: Duration,
+    completed_once: bool,
+}
 
 pub const UNAVAILABLE: Fault = Fault(StatusCode::SERVICE_UNAVAILABLE, "HarnessUnavailable");
 pub const AUTH_REQUIRED: Fault = Fault(StatusCode::SERVICE_UNAVAILABLE, "HarnessAuthRequired");
@@ -38,6 +69,9 @@ pub struct Host {
     health: RwLock<Health>,
     workers: Mutex<HashMap<String, Worker>>,
     pub(crate) gate: AsyncMutex<()>,
+    catalog_gate: AsyncMutex<()>,
+    pub(crate) probe_lock: AsyncRwLock<()>,
+    discovery: Mutex<DiscoveryState>,
     catalog_locations: Mutex<HashSet<String>>,
     retired: AtomicBool,
 }
@@ -61,6 +95,9 @@ impl Host {
             scanner,
             workers: Default::default(),
             gate: Default::default(),
+            catalog_gate: Default::default(),
+            probe_lock: Default::default(),
+            discovery: Default::default(),
             catalog_locations: Default::default(),
             retired: AtomicBool::new(false),
             health: RwLock::new(Health {
@@ -97,6 +134,9 @@ impl Host {
     }
     pub fn retire(&self) {
         self.retired.store(true, Ordering::Release);
+        if let Some(w) = self.discovery.lock().unwrap().worker.take() {
+            w.retire();
+        }
         for (_, w) in self.workers.lock().unwrap().drain() {
             w.retire();
         }
@@ -195,7 +235,18 @@ pub async fn probe_all(g: &Gateway) {
             let Some(host) = e.host.clone() else { continue };
             let g = g.clone();
             tokio::spawn(async move {
-                let _ = discover(&g, e.clone()).await;
+                let Some((run, _)) = start_discovery(&g, &e) else {
+                    return;
+                };
+                let mut rx = run.phase.subscribe();
+                wait_phase(&mut rx, DiscoveryPhase::Initialized).await;
+                if *rx.borrow_and_update() < DiscoveryPhase::FirstPage {
+                    let _ = tokio::time::timeout(
+                        Duration::from_millis(500),
+                        wait_phase(&mut rx, DiscoveryPhase::FirstPage),
+                    )
+                    .await;
+                }
                 if host.health.read().unwrap().status == "ready" {
                     for dir in &e.roots {
                         if let Some(dir) = dir.to_str()
@@ -215,7 +266,7 @@ pub async fn warm_catalog(g: &Gateway, e: &Entry, dir: &str) -> Api<()> {
     if h.catalog_locations.lock().unwrap().contains(dir) {
         return Ok(());
     }
-    let _guard = h.gate.lock().await;
+    let _guard = h.catalog_gate.lock().await;
     if h.catalog_locations.lock().unwrap().contains(dir)
         || h.health.read().unwrap().status == "auth_required"
     {
@@ -240,6 +291,7 @@ pub async fn warm_catalog(g: &Gateway, e: &Entry, dir: &str) -> Api<()> {
             Ok(())
         })
         .await?;
+        let probe_guard = h.probe_lock.write().await;
         let setup = w
             .setup(
                 "session/new",
@@ -264,7 +316,7 @@ pub async fn warm_catalog(g: &Gateway, e: &Entry, dir: &str) -> Api<()> {
             .run(move |c| {
                 current(c, &entry)?;
                 c.commit(|tx, _| {
-                    // Hold the harness gate until discovery will ignore the probe.
+                    // Hold the probe write lock until discovery will ignore the probe.
                     tx.execute(
                         "INSERT OR IGNORE INTO tombstones VALUES(?,?)",
                         params![entry.id, key],
@@ -278,6 +330,7 @@ pub async fn warm_catalog(g: &Gateway, e: &Entry, dir: &str) -> Api<()> {
                 })
             })
             .await?;
+        drop(probe_guard);
         let choices = catalog::choices(&data, "model");
         let has_models = !choices.is_empty();
         let mut observed = data.clone();
@@ -446,99 +499,421 @@ pub async fn delete_native_sessions(g: &Gateway, e: &Entry, sessions: Vec<String
         tracing::warn!(harness = %e.id, tag, "Native project session cleanup unavailable; sessions are hidden");
     }
 }
-pub async fn discover(g: &Gateway, e: Entry) -> Api<()> {
-    let h = host(&e)?;
-    let _guard = h.gate.lock().await;
-    let (w, caps) = h
-        .worker_for(g, e.roots.first().map(PathBuf::as_path))
-        .await?;
+async fn wait_phase(rx: &mut watch::Receiver<DiscoveryPhase>, target: DiscoveryPhase) {
+    while *rx.borrow_and_update() < target {
+        if rx.changed().await.is_err() {
+            break;
+        }
+    }
+}
+
+fn launch_discovery(
+    g: &Gateway,
+    e: &Entry,
+    state: &mut DiscoveryState,
+) -> (Arc<DiscoveryRun>, bool) {
+    if let Some(run) = &state.in_flight {
+        return (run.clone(), state.completed_once);
+    }
+    let (phase, _) = watch::channel(DiscoveryPhase::Starting);
+    let run = Arc::new(DiscoveryRun {
+        phase,
+        client_returned_early: AtomicBool::new(false),
+    });
+    state.in_flight = Some(run.clone());
+    let was_warm = state.completed_once;
+    let g = g.clone();
+    let e = e.clone();
+    let run_ref = run.clone();
+    tokio::spawn(async move {
+        run_discovery(g, e, run_ref).await;
+    });
+    (run, was_warm)
+}
+
+fn start_discovery(g: &Gateway, e: &Entry) -> Option<(Arc<DiscoveryRun>, bool)> {
+    let h = e.host.as_ref()?;
+    if h.retired.load(Ordering::Acquire) {
+        return None;
+    }
+    let mut state = h.discovery.lock().unwrap();
+    Some(launch_discovery(g, e, &mut state))
+}
+
+struct DiscoveryGuard {
+    host: Arc<Host>,
+    run: Arc<DiscoveryRun>,
+    started: Instant,
+    completed: bool,
+}
+
+impl Drop for DiscoveryGuard {
+    fn drop(&mut self) {
+        {
+            let mut state = self.host.discovery.lock().unwrap();
+            if state
+                .in_flight
+                .as_ref()
+                .is_some_and(|current| Arc::ptr_eq(current, &self.run))
+            {
+                state.in_flight = None;
+            }
+            if let Some(w) = state.worker.take() {
+                w.retire();
+            }
+            if self.completed && !self.host.retired.load(Ordering::Acquire) {
+                state.last_finished = Some(Instant::now());
+                state.last_duration = self.started.elapsed();
+                state.completed_once = true;
+            }
+        }
+        self.run.phase.send_replace(DiscoveryPhase::Done);
+    }
+}
+
+pub async fn sync_sessions(g: &Gateway, e: Entry, root_list: bool) {
+    let Some(h) = e.host.as_ref() else {
+        return;
+    };
+    if h.retired.load(Ordering::Acquire) {
+        return;
+    }
+    let (run, was_warm) = {
+        let mut state = h.discovery.lock().unwrap();
+        if !root_list {
+            if state.completed_once {
+                return;
+            }
+            launch_discovery(g, &e, &mut state)
+        } else if let Some(run) = state.in_flight.clone() {
+            (run, state.completed_once)
+        } else {
+            let cooldown = state
+                .last_duration
+                .saturating_mul(2)
+                .clamp(MIN_DISCOVERY_COOLDOWN, MAX_DISCOVERY_COOLDOWN);
+            if state.completed_once && state.last_finished.is_some_and(|t| t.elapsed() < cooldown) {
+                return;
+            }
+            launch_discovery(g, &e, &mut state)
+        }
+    };
+
+    let mut rx = run.phase.subscribe();
+    if *rx.borrow_and_update() == DiscoveryPhase::Done {
+        return;
+    }
+    if was_warm {
+        let _ = tokio::time::timeout(
+            WARM_DISCOVERY_WAIT,
+            wait_phase(&mut rx, DiscoveryPhase::FirstPage),
+        )
+        .await;
+    } else {
+        let _ = tokio::time::timeout(
+            INITIAL_DISCOVERY_WAIT,
+            wait_phase(&mut rx, DiscoveryPhase::Done),
+        )
+        .await;
+        if *rx.borrow_and_update() < DiscoveryPhase::FirstPage {
+            let _ = tokio::time::timeout(
+                COLD_FIRST_PAGE_EXTRA_WAIT,
+                wait_phase(&mut rx, DiscoveryPhase::FirstPage),
+            )
+            .await;
+        }
+    }
+    if *rx.borrow_and_update() < DiscoveryPhase::Done {
+        run.client_returned_early.store(true, Ordering::Release);
+    }
+}
+
+struct ImportBatchOptions {
+    chunk_size: usize,
+    can_load: bool,
+    can_resume: bool,
+}
+
+async fn import_resolved_chunks(
+    g: &Gateway,
+    h: &Arc<Host>,
+    e: &Entry,
+    resolved: Vec<(scanner::Record, String)>,
+    options: ImportBatchOptions,
+    phase: &watch::Sender<DiscoveryPhase>,
+    newest_root: &mut Option<(i64, String)>,
+) -> bool {
+    let mut iter = resolved.into_iter();
+    loop {
+        let chunk: Vec<_> = iter.by_ref().take(options.chunk_size).collect();
+        if chunk.is_empty() {
+            return true;
+        }
+        if h.retired.load(Ordering::Acquire) {
+            return false;
+        }
+        let entry = e.clone();
+        let _probe = h.probe_lock.read().await;
+        let res = g
+            .run(move |c| {
+                current(c, &entry)?;
+                c.commit(|tx, _| {
+                    import_batch(tx, &entry, chunk, options.can_load, options.can_resume)
+                })
+            })
+            .await;
+        drop(_probe);
+        match res {
+            Ok(Some((ts, sid))) => {
+                if newest_root.as_ref().is_none_or(|(best, _)| ts >= *best) {
+                    *newest_root = Some((ts, sid));
+                }
+            }
+            Ok(None) => {}
+            Err(_) => return false,
+        }
+        if *phase.borrow() < DiscoveryPhase::FirstPage {
+            phase.send_replace(DiscoveryPhase::FirstPage);
+        }
+        tokio::task::yield_now().await;
+    }
+}
+
+async fn run_discovery(g: Gateway, e: Entry, run: Arc<DiscoveryRun>) {
+    let Some(h) = e.host.clone() else {
+        run.phase.send_replace(DiscoveryPhase::Done);
+        return;
+    };
+    let mut guard = DiscoveryGuard {
+        host: h.clone(),
+        run: run.clone(),
+        started: Instant::now(),
+        completed: false,
+    };
+    let Ok((w, caps)) = h
+        .worker_for(&g, e.roots.first().map(PathBuf::as_path))
+        .await
+    else {
+        return;
+    };
+    {
+        let mut state = h.discovery.lock().unwrap();
+        if h.retired.load(Ordering::Acquire) {
+            w.retire();
+            return;
+        }
+        state.worker = Some(w.clone());
+    }
+
+    let list = feature(&caps, "list");
+    let mut scan = !list && h.scanner.is_some();
+    let can_load = load(&caps);
+    let can_resume = feature(&caps, "resume");
+    h.health.write().unwrap().discover = list || scan;
+
     let entry = e.clone();
     let negotiated = caps.clone();
-    g.run(move |c| {
+    if g.run(move |c| {
         current(c, &entry)?;
         c.db.execute(
             "UPDATE harnesses SET negotiated=? WHERE id=?",
             params![negotiated.to_string(), entry.id],
         )?;
+        c.db.execute(
+            "UPDATE harnesses SET descriptor=? WHERE id=?",
+            params![entry.wire().to_string(), entry.id],
+        )?;
         Ok(())
     })
-    .await?;
-    let mut list = feature(&caps, "list");
-    let mut records = vec![];
+    .await
+    .is_err()
+    {
+        w.retire();
+        return;
+    }
+    run.phase.send_replace(DiscoveryPhase::Initialized);
+
+    let mut cwd_cache: HashMap<String, Option<String>> = HashMap::new();
+    let mut newest_root: Option<(i64, String)> = None;
+    let mut auth_failed = false;
+
     if list {
         let mut cursor = None;
         let mut seen = HashSet::new();
+        let mut empty_pages = 0usize;
         loop {
+            if h.retired.load(Ordering::Acquire) {
+                break;
+            }
             let mut args = json!({});
             if let Some(token) = cursor.take() {
                 args["cursor"] = json!(token);
             }
             match w.setup("session/list", args).await {
                 Ok(r) => {
-                    for v in r["sessions"].as_array().ok_or(UNAVAILABLE)? {
-                        if let Some(rec) = scanner::Record::from(v) {
-                            records.push(rec);
-                        }
-                    }
-                    let Some(next) = r["nextCursor"].as_str() else {
+                    let Some(sessions) = r["sessions"].as_array() else {
+                        tracing::warn!(harness = %e.id, "ACP discovery returned invalid sessions list");
                         break;
                     };
-                    if !seen.insert(next.to_owned()) {
+                    let records: Vec<_> =
+                        sessions.iter().filter_map(scanner::Record::from).collect();
+                    let next_cursor = r["nextCursor"]
+                        .as_str()
+                        .filter(|s| !s.is_empty())
+                        .map(str::to_owned);
+                    if records.is_empty() {
+                        empty_pages += 1;
+                    } else {
+                        empty_pages = 0;
+                        let entry = e.clone();
+                        let mut cache = std::mem::take(&mut cwd_cache);
+                        let Ok((resolved, cache_out)) = tokio::task::spawn_blocking(move || {
+                            let resolved = resolve_records(&entry, records, &mut cache);
+                            (resolved, cache)
+                        })
+                        .await
+                        else {
+                            break;
+                        };
+                        cwd_cache = cache_out;
+                        if !import_resolved_chunks(
+                            &g,
+                            &h,
+                            &e,
+                            resolved,
+                            ImportBatchOptions {
+                                chunk_size: DISCOVERY_CHUNK_LIST,
+                                can_load,
+                                can_resume,
+                            },
+                            &run.phase,
+                            &mut newest_root,
+                        )
+                        .await
+                        {
+                            break;
+                        }
+                    }
+                    if *run.phase.borrow() < DiscoveryPhase::FirstPage {
+                        run.phase.send_replace(DiscoveryPhase::FirstPage);
+                    }
+                    if empty_pages >= 5 {
+                        tracing::warn!(harness = %e.id, "ACP discovery stopped after consecutive empty pages");
+                        break;
+                    }
+                    let Some(next) = next_cursor else {
+                        break;
+                    };
+                    if !seen.insert(next.clone()) {
                         tracing::warn!(harness = %e.id, "ACP discovery repeated its cursor");
                         break;
                     }
-                    cursor = Some(next.to_owned());
+                    cursor = Some(next);
                 }
                 Err(Failure::Unsupported) => {
-                    list = false;
+                    scan = h.scanner.is_some();
+                    h.health.write().unwrap().discover = scan;
                     break;
                 }
-                Err(f) if !records.is_empty() => {
-                    tracing::warn!(harness = %e.id, failure = ?f, "ACP discovery stopped after partial results");
+                Err(Failure::Auth) => {
+                    h.failure(AUTH_REQUIRED);
+                    auth_failed = true;
                     break;
                 }
                 Err(f) => {
-                    if matches!(f, Failure::Auth | Failure::Lost) {
-                        h.failure(f.fault());
-                    }
-                    return Err(f.fault());
+                    tracing::warn!(harness = %e.id, failure = ?f, "ACP discovery stopped");
+                    break;
                 }
             }
         }
     }
-    let scan = !list && h.scanner.is_some();
-    let can_load = load(&caps);
-    let can_resume = feature(&caps, "resume");
-    h.health.write().unwrap().discover = list || scan;
+
+    w.retire();
+    if let Some(worker) = h.discovery.lock().unwrap().worker.take() {
+        worker.retire();
+    }
+    if auth_failed || h.retired.load(Ordering::Acquire) {
+        return;
+    }
+
     if scan {
         let entry = e.clone();
-        let scanned = tokio::task::spawn_blocking(move || {
+        if let Ok(Ok(scanned)) = tokio::task::spawn_blocking(move || {
             host(&entry)?.scanner.as_ref().ok_or(INTERNAL)?.scan(&entry)
         })
         .await
-        .map_err(|_| INTERNAL)??;
-        records.extend(scanned);
-    }
-    let entry = e.clone();
-    g.run(move|c|{
-        current(c,&entry)?;
-        c.commit(|tx,_|{
-            for record in records {
-                let has_history = record.transcript.is_some();
-                import(tx, &entry, record, can_load || (can_resume && has_history))?;
+        {
+            let entry = e.clone();
+            if let Ok((resolved, _)) = tokio::task::spawn_blocking(move || {
+                let resolved = resolve_records(&entry, scanned, &mut cwd_cache);
+                (resolved, cwd_cache)
+            })
+            .await
+            {
+                let _ = import_resolved_chunks(
+                    &g,
+                    &h,
+                    &e,
+                    resolved,
+                    ImportBatchOptions {
+                        chunk_size: DISCOVERY_CHUNK_SCAN,
+                        can_load,
+                        can_resume,
+                    },
+                    &run.phase,
+                    &mut newest_root,
+                )
+                .await;
+                if *run.phase.borrow() < DiscoveryPhase::FirstPage {
+                    run.phase.send_replace(DiscoveryPhase::FirstPage);
+                }
             }
-            let attached:Vec<String>=host(&entry)?.workers.lock().unwrap().iter().filter(|(_,w)|w.alive()).map(|(sid,_)|sid.clone()).collect();
-            tx.execute("UPDATE sessions SET read_only=1 WHERE harness_id=? AND native IS NOT NULL AND active IS NULL
-                AND NOT ? AND NOT (? AND history) AND id NOT IN (SELECT value FROM json_each(?))",
-                params![entry.id,can_load,can_resume,json!(attached).to_string()])?;
-            tx.execute(
-                "UPDATE harnesses SET descriptor=? WHERE id=?",
-                params![entry.wire().to_string(), entry.id],
-            )?;
-            Ok(())
+        }
+    }
+
+    if h.retired.load(Ordering::Acquire) {
+        return;
+    }
+
+    let entry = e.clone();
+    let notify_sid = if run.client_returned_early.load(Ordering::Acquire) {
+        newest_root.map(|(_, sid)| sid)
+    } else {
+        None
+    };
+    let finalized = g
+        .run(move |c| {
+            current(c, &entry)?;
+            c.commit(|tx, out| {
+                if !can_load {
+                    let attached: Vec<String> = host(&entry)?
+                        .workers
+                        .lock()
+                        .unwrap()
+                        .iter()
+                        .filter(|(_, w)| w.alive())
+                        .map(|(sid, _)| sid.clone())
+                        .collect();
+                    tx.execute(
+                        "UPDATE sessions SET read_only=1 WHERE harness_id=? AND native IS NOT NULL AND active IS NULL
+                         AND NOT (? AND history) AND id NOT IN (SELECT value FROM json_each(?))",
+                        params![entry.id, can_resume, json!(attached).to_string()],
+                    )?;
+                }
+                tx.execute(
+                    "UPDATE harnesses SET descriptor=? WHERE id=?",
+                    params![entry.wire().to_string(), entry.id],
+                )?;
+                if let Some(sid) = notify_sid {
+                    out.push(event("session.created", &entry.id, &sid, json!({})));
+                }
+                Ok(())
+            })
         })
-    })
-    .await
+        .await;
+    if finalized.is_ok() {
+        guard.completed = true;
+    }
 }
 
 pub struct Binding {

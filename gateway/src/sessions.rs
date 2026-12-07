@@ -355,8 +355,16 @@ fn page_response(
     }
     Ok(Json(response))
 }
-// Directory boundary comparison uses a literal prefix (workspace names may contain SQL wildcards).
-const VISIBLE: &str = "EXISTS(SELECT 1 FROM json_each(?1) WHERE directory=value OR substr(directory,1,length(rtrim(value,'/')||'/'))=rtrim(value,'/')||'/')";
+fn visible_dir(e: &Entry, raw: &str, cache: &mut std::collections::HashMap<String, bool>) -> bool {
+    if let Some(&ok) = cache.get(raw) {
+        return ok;
+    }
+    let path = std::path::Path::new(raw);
+    let ok = e.roots.iter().any(|r| path.starts_with(r)) && e.directory(raw).is_some();
+    cache.insert(raw.to_owned(), ok);
+    ok
+}
+
 pub async fn list(
     State(g): State<Gateway>,
     Extension(scope): Extension<Scope>,
@@ -365,41 +373,88 @@ pub async fn list(
     if page.cursor.is_none() {
         let entry = g.entry(&scope).await?;
         if entry.host.is_some() {
-            let _ = crate::acp::discover(&g, entry).await;
+            let root_list = page.archived != Some(true)
+                && page.parent.as_deref().is_none_or(|p| p == "null")
+                && page.search.as_deref().is_none_or(str::is_empty);
+            crate::acp::sync_sessions(&g, entry, root_list).await;
         }
     }
-    g.run(move|c|{
-        let e=c.scope(scope.0.as_deref())?;
-        let (cur,limit)=page.resolve(&c.db,&e.id,None)?;
-        let sql=format!("{SESSION} WHERE {VISIBLE} AND harness_id=?2 AND (?3 IS NULL OR (?3='null' AND native_parent IS NULL) OR native_parent=(SELECT native FROM sessions p WHERE p.id=?3 AND p.harness_id=?2))
-            AND (?4 IS NULL OR (archived IS NOT NULL)=?4) AND instr(lower(title),lower(coalesce(?5,'')))>0
-            AND (updated,id)<(?6,?7) ORDER BY updated DESC,id DESC");
-        let mut stmt=c.db.prepare(&sql)?;
-        let bindings = params![json!(e.roots).to_string(), e.id, cur.filters.parent,
-            cur.filters.archived, cur.filters.search, cur.key, cur.id];
-        let mut candidates=stmt.query(bindings)?;
-        let mut rows=vec![];
-        while let Some(row)=candidates.next()? {
-            if e.directory(&row.get::<_,String>(2)?).is_some(){
-                rows.push((row.get(5)?,row.get(0)?,session(row)?));
-                if rows.len() as i64>limit{break;}
+    g.run(move |c| {
+        use rusqlite::{params_from_iter, types::Value as SqlValue};
+        let e = c.scope(scope.0.as_deref())?;
+        let (cur, limit) = page.resolve(&c.db, &e.id, None)?;
+        let mut sql = format!("{SESSION} WHERE harness_id=?1");
+        let mut binds: Vec<SqlValue> = vec![e.id.clone().into()];
+        if let Some(parent) = cur.filters.parent.as_deref() {
+            if parent == "null" {
+                sql.push_str(" AND native_parent IS NULL");
+            } else {
+                let native_parent: Option<String> =
+                    c.db.query_row(
+                        "SELECT native FROM sessions WHERE id=? AND harness_id=?",
+                        params![parent, e.id],
+                        |r| r.get(0),
+                    )
+                    .optional()?
+                    .flatten();
+                let Some(native_parent) = native_parent else {
+                    return page_response(&c.db, cur, limit, vec![]);
+                };
+                binds.push(native_parent.into());
+                sql.push_str(&format!(" AND native_parent=?{}", binds.len()));
             }
         }
-        page_response(&c.db,cur,limit,rows)
-    }).await
+        match cur.filters.archived {
+            Some(true) => sql.push_str(" AND archived IS NOT NULL"),
+            Some(false) => sql.push_str(" AND archived IS NULL"),
+            None => {}
+        }
+        if let Some(search) = cur.filters.search.as_deref().filter(|s| !s.is_empty()) {
+            binds.push(search.to_owned().into());
+            sql.push_str(&format!(
+                " AND instr(lower(title),lower(?{}))>0",
+                binds.len()
+            ));
+        }
+        let key_idx = binds.len() + 1;
+        let id_idx = binds.len() + 2;
+        binds.push(cur.key.into());
+        binds.push(cur.id.clone().into());
+        sql.push_str(&format!(
+            " AND (updated,id)<(?{key_idx},?{id_idx}) ORDER BY updated DESC,id DESC"
+        ));
+        let mut stmt = c.db.prepare(&sql)?;
+        let mut candidates = stmt.query(params_from_iter(binds))?;
+        let mut dir_ok = std::collections::HashMap::new();
+        let mut rows = vec![];
+        while let Some(row) = candidates.next()? {
+            let dir: String = row.get(2)?;
+            if visible_dir(&e, &dir, &mut dir_ok) {
+                rows.push((row.get(5)?, row.get(0)?, session(row)?));
+                if rows.len() as i64 > limit {
+                    break;
+                }
+            }
+        }
+        page_response(&c.db, cur, limit, rows)
+    })
+    .await
 }
 pub async fn active(State(g): State<Gateway>, Extension(scope): Extension<Scope>) -> Output {
     g.run(move |c| {
         let e = c.scope(scope.0.as_deref())?;
-        let mut stmt = c.db.prepare(&format!(
-            "SELECT id,directory FROM sessions WHERE {VISIBLE} AND harness_id=?2 AND active IS NOT NULL"
-        ))?;
+        let mut stmt = c.db.prepare(
+            "SELECT id,directory FROM sessions WHERE harness_id=? AND active IS NOT NULL",
+        )?;
+        let mut dir_ok = std::collections::HashMap::new();
         let mut result = json!({});
-        for s in stmt.query_map(params![json!(e.roots).to_string(), e.id], |r| {
-            Ok((r.get::<_, String>(0)?,r.get::<_,String>(1)?))
+        for s in stmt.query_map([&e.id], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
         })? {
-            let (sid,dir)=s?;
-            if e.directory(&dir).is_some(){result[sid]=json!({"type":"busy"});}
+            let (sid, dir) = s?;
+            if visible_dir(&e, &dir, &mut dir_ok) {
+                result[sid] = json!({"type": "busy"});
+            }
         }
         Ok(data(result))
     })

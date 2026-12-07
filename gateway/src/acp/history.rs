@@ -5,45 +5,184 @@ use super::{
 use crate::{config::Entry, store::*};
 use rusqlite::{OptionalExtension, Transaction, params};
 use serde_json::{Value, json};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
-pub fn import(tx: &Transaction, e: &Entry, record: Record, writable: bool) -> Api<()> {
-    let Some(dir) = e.directory(&record.cwd) else {
-        return Ok(());
-    };
-    let Some(cwd) = dir.to_str() else {
-        return Ok(());
-    };
-    let native = &record.native;
-    if native.is_empty()
-        || crate::projects::suppressed(tx, &e.id, cwd)?
-        || tx.query_row(
-            "SELECT EXISTS(SELECT 1 FROM tombstones WHERE harness_id=? AND native=?)",
-            params![e.id, native],
-            |r| r.get::<_, bool>(0),
-        )?
-    {
-        return Ok(());
-    }
-    let project = crate::projects::register(tx, &e.id, cwd)?;
-    let timestamp = record.updated.unwrap_or_else(now);
-    let sid:String=tx.query_row("INSERT INTO sessions(id,harness_id,project_id,directory,title,created,updated,native,read_only,native_parent)
-        VALUES(?1,?2,?3,?4,coalesce(?5,'Terminal session'),?6,?6,?7,?8,?9)
-        ON CONFLICT(harness_id,native) DO UPDATE SET directory=excluded.directory,project_id=excluded.project_id,
-        title=CASE WHEN local_title=0 THEN coalesce(?5,title) ELSE title END,
-        updated=max(updated,coalesce(?10,updated)),native_parent=coalesce(?9,native_parent) RETURNING id",
-        params![id("ses"),e.id,project,cwd,record.title,timestamp,native,!writable,record.parent,record.updated],|r|r.get(0))?;
-    if let Some(history) = record.transcript {
-        let active: bool = tx.query_row(
-            "SELECT active IS NOT NULL FROM sessions WHERE id=?",
-            [&sid],
-            |r| r.get(0),
-        )?;
-        if !active {
-            reconcile(tx, &sid, history)?;
+/// Canonicalizes record working directories outside the global `Core` lock,
+/// caching each raw `cwd` string once per discovery pass.
+pub fn resolve_records(
+    entry: &Entry,
+    records: Vec<Record>,
+    cache: &mut HashMap<String, Option<String>>,
+) -> Vec<(Record, String)> {
+    let mut resolved = Vec::with_capacity(records.len());
+    for record in records {
+        if record.native.is_empty() {
+            continue;
+        }
+        let dir = if let Some(cached) = cache.get(&record.cwd) {
+            cached.clone()
+        } else {
+            let resolved_dir = entry
+                .directory(&record.cwd)
+                .and_then(|p| p.to_str().map(str::to_owned));
+            cache.insert(record.cwd.clone(), resolved_dir.clone());
+            resolved_dir
+        };
+        if let Some(cwd) = dir {
+            resolved.push((record, cwd));
         }
     }
-    Ok(())
+    resolved
+}
+
+/// Imports a chunk of pre-resolved `(Record, canonical_cwd)` pairs in one transaction,
+/// caching project lookups and skipping unchanged updates.
+/// Returns `(updated, sid)` for the newest newly inserted root session in this batch.
+pub fn import_batch(
+    tx: &Transaction,
+    e: &Entry,
+    records: Vec<(Record, String)>,
+    can_load: bool,
+    can_resume: bool,
+) -> Api<Option<(i64, String)>> {
+    let mut project_cache: HashMap<String, Option<String>> = HashMap::new();
+    let mut suppressed_stmt = tx.prepare_cached(
+        "SELECT EXISTS(SELECT 1 FROM project_tombstones WHERE harness_id=? AND directory=?)",
+    )?;
+    let mut project_find_stmt =
+        tx.prepare_cached("SELECT id FROM projects WHERE harness_id=? AND directory=?")?;
+    let mut tombstone_stmt = tx.prepare_cached(
+        "SELECT EXISTS(SELECT 1 FROM tombstones WHERE harness_id=? AND native=?)",
+    )?;
+    let mut existing_stmt = tx.prepare_cached(
+        "SELECT id, project_id, directory, title, local_title, updated, native_parent, active IS NOT NULL, history
+         FROM sessions WHERE harness_id=? AND native=?",
+    )?;
+    let mut update_stmt = tx.prepare_cached(
+        "UPDATE sessions SET directory=?, project_id=?, title=?, updated=?, native_parent=? WHERE id=?",
+    )?;
+    let mut insert_stmt = tx.prepare_cached(
+        "INSERT INTO sessions(id,harness_id,project_id,directory,title,created,updated,native,read_only,native_parent)
+         VALUES(?1,?2,?3,?4,?5,?6,?6,?7,?8,?9)",
+    )?;
+    let mut msg_count_stmt =
+        tx.prepare_cached("SELECT count(*) FROM messages WHERE session_id=?")?;
+
+    let mut newest_root: Option<(i64, String)> = None;
+    for (record, cwd) in records {
+        if record.native.is_empty() {
+            continue;
+        }
+        let project = if let Some(cached) = project_cache.get(&cwd) {
+            match cached {
+                Some(id) => id.clone(),
+                None => continue,
+            }
+        } else if suppressed_stmt.query_row(params![e.id, cwd], |r| r.get::<_, bool>(0))? {
+            project_cache.insert(cwd, None);
+            continue;
+        } else {
+            let pid = match project_find_stmt
+                .query_row(params![e.id, cwd], |r| r.get::<_, String>(0))
+                .optional()?
+            {
+                Some(id) => id,
+                None => crate::projects::register(tx, &e.id, &cwd)?,
+            };
+            project_cache.insert(cwd.clone(), Some(pid.clone()));
+            pid
+        };
+        if tombstone_stmt.query_row(params![e.id, record.native], |r| r.get::<_, bool>(0))? {
+            continue;
+        }
+        let existing = existing_stmt
+            .query_row(params![e.id, record.native], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, String>(2)?,
+                    r.get::<_, String>(3)?,
+                    r.get::<_, i64>(4)?,
+                    r.get::<_, i64>(5)?,
+                    r.get::<_, Option<String>>(6)?,
+                    r.get::<_, bool>(7)?,
+                    r.get::<_, bool>(8)?,
+                ))
+            })
+            .optional()?;
+        if let Some((
+            sid,
+            old_project,
+            old_dir,
+            old_title,
+            local_title,
+            old_updated,
+            old_parent,
+            active,
+            has_history,
+        )) = existing
+        {
+            let new_title = if local_title == 0 {
+                record.title.as_deref().unwrap_or(&old_title)
+            } else {
+                &old_title
+            };
+            let new_updated = record.updated.map_or(old_updated, |u| old_updated.max(u));
+            let new_parent = record.parent.as_deref().or(old_parent.as_deref());
+            if old_dir != cwd
+                || old_project != project
+                || old_title != new_title
+                || old_updated != new_updated
+                || old_parent.as_deref() != new_parent
+            {
+                update_stmt.execute(params![
+                    cwd,
+                    project,
+                    new_title,
+                    new_updated,
+                    new_parent,
+                    sid
+                ])?;
+            }
+            if let Some(history) = record.transcript
+                && !active
+            {
+                let needs_reconcile = !has_history
+                    || record.updated.is_none()
+                    || record.updated.is_some_and(|u| u > old_updated)
+                    || msg_count_stmt.query_row([&sid], |r| r.get::<_, i64>(0))?
+                        != history.len() as i64;
+                if needs_reconcile {
+                    reconcile(tx, &sid, history)?;
+                }
+            }
+        } else {
+            let sid = id("ses");
+            let timestamp = record.updated.unwrap_or_else(now);
+            let title = record.title.as_deref().unwrap_or("Terminal session");
+            let writable = can_load || (can_resume && record.transcript.is_some());
+            insert_stmt.execute(params![
+                sid,
+                e.id,
+                project,
+                cwd,
+                title,
+                timestamp,
+                record.native,
+                !writable,
+                record.parent
+            ])?;
+            if record.parent.is_none()
+                && newest_root.as_ref().is_none_or(|(ts, _)| timestamp >= *ts)
+            {
+                newest_root = Some((timestamp, sid.clone()));
+            }
+            if let Some(history) = record.transcript {
+                reconcile(tx, &sid, history)?;
+            }
+        }
+    }
+    Ok(newest_root)
 }
 struct Old {
     message: Message,

@@ -30,9 +30,11 @@ enum class ServerReachability { unreachable, signInFailed }
 data class ServerSwitchNote(
     /** The server that didn't answer. */
     val server: LiNEBREAKServer,
-    /** The name of the server it went back to. */
+    /** The name of the server or harness it went back to. */
     val returnedTo: String,
     val reason: Reason,
+    /** What to call the failed target in [detail]. */
+    val targetName: String = server.friendlyName,
 ) {
     sealed interface Reason {
         /** It didn't answer within this many seconds. */
@@ -45,7 +47,7 @@ data class ServerSwitchNote(
 
     val detail: String
         get() {
-            val name = server.friendlyName
+            val name = if (reason == Reason.SignInFailed) server.friendlyName else targetName
             return when (reason) {
                 is Reason.TimedOut -> {
                     val seconds = reason.seconds

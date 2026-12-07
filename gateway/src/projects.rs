@@ -95,10 +95,20 @@ async fn list(State(g): State<Gateway>, Extension(scope): Extension<Scope>) -> O
         )?;
         let mut rows = stmt.query([&e.id])?;
         let mut data = vec![];
+        let (home, canonical_home) = home_paths();
         while let Some(row) = rows.next()? {
             let raw: String = row.get(1)?;
             if let Some(directory) = e.directory(&raw) {
-                let deletable = Path::new(&raw) == directory && deletable_folder(c, &e, &directory);
+                let deletable = Path::new(&raw) == directory
+                    && e.roots
+                        .iter()
+                        .any(|root| directory != *root && directory.starts_with(root))
+                    && !protected_folder_with(
+                        c,
+                        &directory,
+                        home.as_deref(),
+                        canonical_home.as_deref(),
+                    );
                 data.push(wire(&row.get::<_, String>(0)?, &directory, deletable));
             }
         }
@@ -216,18 +226,32 @@ struct Session {
     active: bool,
 }
 
-fn protected_folder(c: &Core, path: &Path) -> bool {
+fn home_paths() -> (Option<PathBuf>, Option<PathBuf>) {
     let home = std::env::var_os("HOME").map(PathBuf::from);
     let canonical_home = home.as_ref().and_then(|h| h.canonicalize().ok());
+    (home, canonical_home)
+}
+
+fn protected_folder_with(
+    c: &Core,
+    path: &Path,
+    home: Option<&Path>,
+    canonical_home: Option<&Path>,
+) -> bool {
     path == Path::new("/")
         || home
-            .iter()
-            .chain(&canonical_home)
+            .into_iter()
+            .chain(canonical_home)
             .any(|h| h.starts_with(path))
         || c.entries()
             .iter()
             .flat_map(|e| &e.roots)
             .any(|root| root.starts_with(path))
+}
+
+fn protected_folder(c: &Core, path: &Path) -> bool {
+    let (home, canonical_home) = home_paths();
+    protected_folder_with(c, path, home.as_deref(), canonical_home.as_deref())
 }
 
 fn deletable_folder(c: &Core, e: &Entry, path: &Path) -> bool {
@@ -381,6 +405,10 @@ async fn remove_project(g: Gateway, scope: Scope, id: String, input: Delete) -> 
         Some(h) => Some(h.gate.lock().await),
         None => None,
     };
+    let probe_guard = match &e.host {
+        Some(h) => Some(h.probe_lock.write().await),
+        None => None,
+    };
     let entry = e.clone();
     let project_id = id.clone();
     let delete_sessions = input.delete_sessions;
@@ -421,6 +449,7 @@ async fn remove_project(g: Gateway, scope: Scope, id: String, input: Delete) -> 
         .await
     }
     .await;
+    drop(probe_guard);
     if let Err(err) = result {
         g.run(move |c| {
             c.db.execute("DELETE FROM deleting_projects WHERE id=?", [&id])?;

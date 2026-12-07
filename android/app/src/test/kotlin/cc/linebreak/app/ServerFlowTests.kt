@@ -13,6 +13,8 @@ import cc.linebreak.feature.drawer.ServerSwitchNote
 import cc.linebreak.feature.session.ServerFlowTunables
 import cc.linebreak.feature.system.NotificationDestination
 import cc.linebreak.server.CachedHomeSnapshot
+import cc.linebreak.server.HarnessInfo
+import cc.linebreak.server.HarnessStatus
 import cc.linebreak.server.LiNEBREAKClient
 import cc.linebreak.server.LiNEBREAKClientError
 import cc.linebreak.server.LiNEBREAKServer
@@ -22,6 +24,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
@@ -272,5 +275,143 @@ class ServerFlowTests {
         store.receive(delegate(HomeFeature.DelegateAction.ServerSwitchTapped(studio)), update = { switching(it, attempt = 2) })
         store.receiveCase<AppFeature.Action.HealthResponse> { switchedBack(it, ServerSwitchNote.Reason.Unreachable) }
         store.finish()
+    }
+
+    @Test
+    fun sameServerHarnessTimeoutUsesHarnessNamesAndKeepsServerReachable() = runTest {
+        val opencode = HarnessInfo("opencode", "OpenCode", null, HarnessStatus.Ready, emptyList())
+        val claude = HarnessInfo("claude", "Claude", null, HarnessStatus.Ready, emptyList())
+        val current = laptop.withHarness(opencode)
+        val target = laptop.withHarness(claude)
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(current)
+            shared(ServerSharedKeys.savedServers).set(listOf(current, studio))
+        }
+        val initial = shared.appState().copy(connection = AppFeature.State.Connection.Connected, home = home(current)).load(current)
+        val clock = TestClock()
+        val gate = GatedHome()
+        val store = store(initial, clock = clock) { client ->
+            gate.client(client).copy(health = {}, harnesses = { listOf(opencode, claude) })
+        }
+        store.exhaustive = false
+        store.send(delegate(HomeFeature.DelegateAction.ServerSwitchTapped(target)))
+        store.receiveCase<AppFeature.Action.HealthResponse>()
+        assertEquals(AppFeature.State.Connection.LoadingHome(target), store.state.connection)
+        clock.advance(ServerFlowTunables.timeout.seconds)
+        store.receiveCase<AppFeature.Action.ServerSwitchTimedOut>()
+        val home = checkNotNull(store.state.home)
+        assertEquals(current, home.server)
+        assertEquals("Switched back to OpenCode", home.serverSwitchNote?.title)
+        assertEquals("Claude didn’t answer in 8 s", home.serverSwitchNote?.detail)
+        assertTrue(home.serverReachability.isEmpty())
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun sameServerHarnessHomeFailureUsesHarnessNamesAndKeepsServerReachable() = runTest {
+        val opencode = HarnessInfo("opencode", "OpenCode", null, HarnessStatus.Ready, emptyList())
+        val claude = HarnessInfo("claude", "Claude", null, HarnessStatus.Ready, emptyList())
+        val current = laptop.withHarness(opencode)
+        val target = laptop.withHarness(claude)
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(current)
+            shared(ServerSharedKeys.savedServers).set(listOf(current, studio))
+        }
+        val initial = shared.appState().copy(connection = AppFeature.State.Connection.Connected, home = home(current)).load(current)
+        val gate = GatedHome()
+        val store = store(initial) { client ->
+            gate.client(client).copy(health = {}, harnesses = { listOf(opencode, claude) })
+        }
+        store.exhaustive = false
+        store.send(delegate(HomeFeature.DelegateAction.ServerSwitchTapped(target)))
+        store.receiveCase<AppFeature.Action.HealthResponse>()
+        gate.finish()
+        store.receiveCase<AppFeature.Action.HomeResponse>()
+        val home = checkNotNull(store.state.home)
+        assertEquals(current, home.server)
+        assertEquals("Switched back to OpenCode", home.serverSwitchNote?.title)
+        assertEquals("Couldn’t connect to Claude", home.serverSwitchNote?.detail)
+        assertTrue(home.serverReachability.isEmpty())
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun sameServerHealthFailureKeepsServerReachableUnlessSignInFailed() = runTest {
+        val opencode = HarnessInfo("opencode", "OpenCode", null, HarnessStatus.Ready, emptyList())
+        val claude = HarnessInfo("claude", "Claude", null, HarnessStatus.Ready, emptyList())
+        val current = laptop.withHarness(opencode)
+        val target = laptop.withHarness(claude)
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(current)
+            shared(ServerSharedKeys.savedServers).set(listOf(current))
+        }
+        val initial = shared.appState().copy(connection = AppFeature.State.Connection.Connected, home = home(current)).load(current)
+        val unreachableStore = store(initial) { it.copy(health = { throw LiNEBREAKClientError("Offline") }) }
+        unreachableStore.exhaustive = false
+        unreachableStore.send(delegate(HomeFeature.DelegateAction.ServerSwitchTapped(target)))
+        unreachableStore.receiveCase<AppFeature.Action.HealthResponse>()
+        assertEquals("Switched back to OpenCode", unreachableStore.state.home?.serverSwitchNote?.title)
+        assertEquals("Couldn’t connect to Laptop", unreachableStore.state.home?.serverSwitchNote?.detail)
+        assertTrue(unreachableStore.state.home?.serverReachability?.isEmpty() == true)
+        effects.skipInFlightEffects()
+
+        val authStore = store(initial) { it.copy(health = { throw LiNEBREAKClientError("Unauthorized", statusCode = 401) }) }
+        authStore.exhaustive = false
+        authStore.send(delegate(HomeFeature.DelegateAction.ServerSwitchTapped(target)))
+        authStore.receiveCase<AppFeature.Action.HealthResponse>()
+        assertEquals("Switched back to OpenCode", authStore.state.home?.serverSwitchNote?.title)
+        assertEquals("Couldn’t sign in to Laptop", authStore.state.home?.serverSwitchNote?.detail)
+        assertEquals(ServerReachability.signInFailed, authStore.state.home?.serverReachability?.get(target.persistenceID))
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun crossServerHarnessSwitchBackDistinguishesServerVsHarnessPhase() = runTest {
+        val opencode = HarnessInfo("opencode", "OpenCode", null, HarnessStatus.Ready, emptyList())
+        val claude = HarnessInfo("claude", "Claude", null, HarnessStatus.Ready, emptyList())
+        val current = laptop.withHarness(opencode)
+        val target = studio.withHarness(claude)
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(current)
+            shared(ServerSharedKeys.savedServers).set(listOf(current, target))
+        }
+        val initial = shared.appState().copy(connection = AppFeature.State.Connection.Connected, home = home(current)).load(current)
+
+        // Timeout during Connecting names the remote server.
+        val connectClock = TestClock()
+        val connectStore = store(initial, clock = connectClock) { it.copy(health = { awaitCancellation() }) }
+        connectStore.exhaustive = false
+        connectStore.send(delegate(HomeFeature.DelegateAction.ServerSwitchTapped(target)))
+        connectClock.advance(ServerFlowTunables.timeout.seconds)
+        connectStore.receiveCase<AppFeature.Action.ServerSwitchTimedOut>()
+        assertEquals("Switched back to OpenCode · Laptop", connectStore.state.home?.serverSwitchNote?.title)
+        assertEquals("Studio didn’t answer in 8 s", connectStore.state.home?.serverSwitchNote?.detail)
+        assertEquals(ServerReachability.unreachable, connectStore.state.home?.serverReachability?.get(target.persistenceID))
+        effects.skipInFlightEffects()
+
+        // Timeout during LoadingHome names the remote harness + server.
+        val homeClock = TestClock()
+        val gate = GatedHome()
+        val homeStore = store(initial, clock = homeClock) { client ->
+            gate.client(client).copy(health = {}, harnesses = { listOf(claude) })
+        }
+        homeStore.exhaustive = false
+        homeStore.send(delegate(HomeFeature.DelegateAction.ServerSwitchTapped(target)))
+        homeStore.receiveCase<AppFeature.Action.HealthResponse>()
+        homeClock.advance(ServerFlowTunables.timeout.seconds)
+        homeStore.receiveCase<AppFeature.Action.ServerSwitchTimedOut>()
+        assertEquals("Switched back to OpenCode · Laptop", homeStore.state.home?.serverSwitchNote?.title)
+        assertEquals("Claude · Studio didn’t answer in 8 s", homeStore.state.home?.serverSwitchNote?.detail)
+        assertEquals(ServerReachability.unreachable, homeStore.state.home?.serverReachability?.get(target.persistenceID))
+        effects.skipInFlightEffects()
+
+        // SignInFailed names only the remote server.
+        val authStore = store(initial) { it.copy(health = { throw LiNEBREAKClientError("Unauthorized", statusCode = 401) }) }
+        authStore.exhaustive = false
+        authStore.send(delegate(HomeFeature.DelegateAction.ServerSwitchTapped(target)))
+        authStore.receiveCase<AppFeature.Action.HealthResponse>()
+        assertEquals("Switched back to OpenCode · Laptop", authStore.state.home?.serverSwitchNote?.title)
+        assertEquals("Couldn’t sign in to Studio", authStore.state.home?.serverSwitchNote?.detail)
+        effects.skipInFlightEffects()
     }
 }

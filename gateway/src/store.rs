@@ -102,6 +102,12 @@ pub fn open(dir: &Path) -> Result<Connection> {
             .map_err(|_| anyhow::anyhow!("could not migrate user attachments"))?;
         tx.pragma_update(None, "user_version", 8)?;
     }
+    tx.execute_batch(
+        "CREATE INDEX IF NOT EXISTS session_active ON sessions(harness_id) WHERE active IS NOT NULL;
+         CREATE INDEX IF NOT EXISTS session_children ON sessions(harness_id, native_parent, updated DESC, id DESC) WHERE native_parent IS NOT NULL;
+         CREATE INDEX IF NOT EXISTS session_archived ON sessions(harness_id, updated DESC, id DESC) WHERE archived IS NOT NULL;
+         CREATE INDEX IF NOT EXISTS session_project ON sessions(project_id);",
+    )?;
     tx.commit()?;
     Ok(db)
 }
@@ -298,8 +304,8 @@ impl Core {
             .map_err(|_| anyhow::anyhow!("could not persist turn recovery"))?;
         }
         tx.commit()?;
-        // Room for a full mock turn (admission, content frames, completion) plus a create.
-        let (events, _) = broadcast::channel(12);
+        // Room for bursts of SSE events (such as bulk deletions or busy runs) without lagging clients.
+        let (events, _) = broadcast::channel(1024);
         let mut core = Self {
             db,
             waiters: Default::default(),
