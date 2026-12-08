@@ -1,11 +1,19 @@
 use crate::{
     service,
+    store::Gateway,
     tui::{self, Output, Tone},
 };
 use anyhow::{Context, Result, ensure};
+use axum::{
+    Json, Router,
+    extract::{Query, State},
+    http::StatusCode as HttpStatus,
+    response::{IntoResponse, Response},
+    routing::get,
+};
 use clap::Args;
 use flate2::read::GzDecoder;
-use reqwest::{Client, RequestBuilder, Response, StatusCode, header::ACCEPT};
+use reqwest::{Client, RequestBuilder, Response as ReqwestResponse, StatusCode, header::ACCEPT};
 use semver::Version;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -17,6 +25,10 @@ use std::{
     io::{self, IsTerminal, Seek, Write},
     os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    },
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 use tempfile::NamedTempFile;
@@ -46,6 +58,8 @@ impl UpdateNotice {
 struct UpdateCache {
     checked_at: i64,
     latest: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    notes: Option<String>,
 }
 
 fn disabled_by_env_value(value: Option<&OsStr>) -> bool {
@@ -78,16 +92,24 @@ fn now_unix_secs() -> i64 {
         .as_secs() as i64
 }
 
-fn read_fresh_cache(path: &Path, now_secs: i64) -> Option<Version> {
+fn read_fresh_cache_entry(path: &Path, now_secs: i64) -> Option<(Version, Option<String>)> {
     let raw = fs::read_to_string(path).ok()?;
     let cache: UpdateCache = serde_json::from_str(&raw).ok()?;
     if now_secs < cache.checked_at || now_secs - cache.checked_at >= UPDATE_CHECK_TTL_SECS {
         return None;
     }
-    release_version(&cache.latest).ok()
+    Some((release_version(&cache.latest).ok()?, cache.notes))
+}
+
+fn read_fresh_cache(path: &Path, now_secs: i64) -> Option<Version> {
+    read_fresh_cache_entry(path, now_secs).map(|(version, _)| version)
 }
 
 fn write_cache(path: &Path, now_secs: i64, latest: &Version) {
+    write_cache_with_notes(path, now_secs, latest, None);
+}
+
+fn write_cache_with_notes(path: &Path, now_secs: i64, latest: &Version, notes: Option<&str>) {
     let Some(parent) = path.parent() else {
         return;
     };
@@ -100,6 +122,10 @@ fn write_cache(path: &Path, now_secs: i64, latest: &Version) {
     let payload = UpdateCache {
         checked_at: now_secs,
         latest: latest.to_string(),
+        notes: notes
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned),
     };
     let Ok(bytes) = serde_json::to_vec(&payload) else {
         return;
@@ -198,6 +224,8 @@ pub struct Options {
 #[derive(Deserialize)]
 struct Release {
     tag_name: String,
+    #[serde(default)]
+    body: Option<String>,
     assets: Vec<Asset>,
 }
 
@@ -267,12 +295,12 @@ async fn download(
     Ok(())
 }
 
-async fn send(request: RequestBuilder) -> reqwest::Result<Response> {
+async fn send(request: RequestBuilder) -> reqwest::Result<ReqwestResponse> {
     // Redirects to GitHub's asset CDN can contain signed query parameters.
     request.send().await.map_err(reqwest::Error::without_url)
 }
 
-fn successful(response: &Response, label: &str) -> Result<()> {
+fn successful(response: &ReqwestResponse, label: &str) -> Result<()> {
     ensure!(
         response.status().is_success(),
         "GitHub returned {} for {label}.",
@@ -626,6 +654,471 @@ pub async fn run(options: Options, config: Option<PathBuf>, out: &Output) -> Res
         }))?;
     }
     Ok(code)
+}
+
+#[derive(Deserialize, Default)]
+struct StatusQuery {
+    #[serde(default)]
+    refresh: bool,
+}
+
+#[derive(Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+struct ApplyUpdateRequest {
+    #[serde(default)]
+    allow_active_sessions: bool,
+    #[serde(default)]
+    force: bool,
+}
+
+struct InProgressGuard {
+    flag: Arc<AtomicBool>,
+    armed: bool,
+}
+
+impl InProgressGuard {
+    fn try_acquire(flag: &Arc<AtomicBool>) -> Option<Self> {
+        flag.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
+            .ok()
+            .map(|_| Self {
+                flag: flag.clone(),
+                armed: true,
+            })
+    }
+
+    fn disarm(&mut self) {
+        self.armed = false;
+    }
+}
+
+impl Drop for InProgressGuard {
+    fn drop(&mut self) {
+        if self.armed {
+            self.flag.store(false, Ordering::SeqCst);
+        }
+    }
+}
+
+fn api_error(status: HttpStatus, tag: &str, message: impl Into<String>) -> Response {
+    (
+        status,
+        Json(json!({"_tag": tag, "message": message.into()})),
+    )
+        .into_response()
+}
+
+fn check_stageable_executable() -> Result<PathBuf> {
+    ensure!(
+        env::consts::OS == "linux",
+        "Remote self-update requires Linux."
+    );
+    archive_name(env::consts::ARCH)?;
+    let executable = env::current_exe()?.canonicalize()?;
+    let parent = executable
+        .parent()
+        .context("Could not find the executable directory.")?;
+    let probe = NamedTempFile::with_prefix_in(".linebreak-update-probe-", parent).with_context(
+        || {
+            format!(
+                "No write access to {}. Install linebreak in ~/.local/bin to enable remote updates.",
+                parent.display()
+            )
+        },
+    )?;
+    drop(probe);
+    Ok(executable)
+}
+
+async fn detect_restart_mode() -> &'static str {
+    if service::is_current_process_managed().await {
+        "systemd"
+    } else if env::consts::OS == "linux" {
+        "exec"
+    } else {
+        "unsupported"
+    }
+}
+
+async fn status_handler(State(g): State<Gateway>, Query(q): Query<StatusQuery>) -> Response {
+    let Ok((config_path, active_sessions)) = g
+        .run(|c| Ok((c.config_path().to_path_buf(), c.active_sessions()?)))
+        .await
+    else {
+        return api_error(
+            HttpStatus::INTERNAL_SERVER_ERROR,
+            "GatewayError",
+            "Could not inspect gateway state.",
+        );
+    };
+    let current = match Version::parse(CURRENT) {
+        Ok(version) => version,
+        Err(_) => {
+            return api_error(
+                HttpStatus::INTERNAL_SERVER_ERROR,
+                "GatewayError",
+                "Invalid gateway version.",
+            );
+        }
+    };
+    let in_progress = g.update_in_progress.load(Ordering::SeqCst);
+    let can_self_update = check_stageable_executable().is_ok();
+    let restart_mode = detect_restart_mode().await;
+    let cache = cache_path(Some(&config_path));
+    let now_secs = now_unix_secs();
+
+    let (latest, notes) = if !q.refresh
+        && let Some(ref path) = cache
+        && let Some(cached) = read_fresh_cache_entry(path, now_secs)
+    {
+        cached
+    } else {
+        let http = match Client::builder()
+            .https_only(true)
+            .timeout(Duration::from_secs(10))
+            .user_agent(concat!("linebreak/", env!("CARGO_PKG_VERSION")))
+            .build()
+        {
+            Ok(client) => client,
+            Err(_) => {
+                return api_error(
+                    HttpStatus::INTERNAL_SERVER_ERROR,
+                    "GatewayError",
+                    "Could not initialize HTTP client.",
+                );
+            }
+        };
+        let release = match latest_release(&http).await {
+            Ok(release) => release,
+            Err(error) => {
+                tracing::info!(error = %error, "Gateway update check failed");
+                return api_error(
+                    HttpStatus::BAD_GATEWAY,
+                    "UpdateCheckFailed",
+                    "Could not check GitHub for updates.",
+                );
+            }
+        };
+        let latest = match release_version(&release.tag_name) {
+            Ok(version) => version,
+            Err(_) => {
+                return api_error(
+                    HttpStatus::BAD_GATEWAY,
+                    "UpdateCheckFailed",
+                    "GitHub returned an invalid release version.",
+                );
+            }
+        };
+        let notes = release
+            .body
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned);
+        if let Some(ref path) = cache {
+            write_cache_with_notes(path, now_secs, &latest, notes.as_deref());
+        }
+        (latest, notes)
+    };
+
+    let available = latest.cmp_precedence(&current).is_gt();
+    (
+        HttpStatus::OK,
+        Json(json!({
+            "current": CURRENT,
+            "latest": latest.to_string(),
+            "updateAvailable": available,
+            "canSelfUpdate": can_self_update,
+            "restartMode": restart_mode,
+            "inProgress": in_progress,
+            "activeSessions": active_sessions,
+            "notes": notes,
+        })),
+    )
+        .into_response()
+}
+
+async fn apply_handler(
+    State(g): State<Gateway>,
+    body: Option<Json<ApplyUpdateRequest>>,
+) -> Response {
+    let req = body.map(|Json(v)| v).unwrap_or_default();
+    let Some(mut guard) = InProgressGuard::try_acquire(&g.update_in_progress) else {
+        return api_error(
+            HttpStatus::CONFLICT,
+            "UpdateInProgress",
+            "An update is already in progress.",
+        );
+    };
+
+    let Ok((config_path, active_sessions)) = g
+        .run(|c| Ok((c.config_path().to_path_buf(), c.active_sessions()?)))
+        .await
+    else {
+        return api_error(
+            HttpStatus::INTERNAL_SERVER_ERROR,
+            "GatewayError",
+            "Could not inspect gateway state.",
+        );
+    };
+
+    if active_sessions > 0 && !req.allow_active_sessions {
+        return (
+            HttpStatus::CONFLICT,
+            Json(json!({
+                "_tag": "ActiveSessionsRunning",
+                "message": "One or more agent sessions are currently running.",
+                "activeSessions": active_sessions,
+            })),
+        )
+            .into_response();
+    }
+
+    let executable = match check_stageable_executable() {
+        Ok(path) => path,
+        Err(error) => {
+            return api_error(
+                HttpStatus::UNPROCESSABLE_ENTITY,
+                "SelfUpdateUnsupported",
+                error.to_string(),
+            );
+        }
+    };
+    let parent = match executable.parent() {
+        Some(dir) => dir,
+        None => {
+            return api_error(
+                HttpStatus::UNPROCESSABLE_ENTITY,
+                "SelfUpdateUnsupported",
+                "Could not locate the gateway executable directory.",
+            );
+        }
+    };
+    let asset_name = match archive_name(env::consts::ARCH) {
+        Ok(name) => name,
+        Err(error) => {
+            return api_error(
+                HttpStatus::UNPROCESSABLE_ENTITY,
+                "SelfUpdateUnsupported",
+                error.to_string(),
+            );
+        }
+    };
+
+    let http = match Client::builder()
+        .https_only(true)
+        .connect_timeout(Duration::from_secs(15))
+        .timeout(Duration::from_secs(75))
+        .user_agent(concat!("linebreak/", env!("CARGO_PKG_VERSION")))
+        .build()
+    {
+        Ok(client) => client,
+        Err(_) => {
+            return api_error(
+                HttpStatus::INTERNAL_SERVER_ERROR,
+                "GatewayError",
+                "Could not initialize HTTP client.",
+            );
+        }
+    };
+
+    let release = match latest_release(&http).await {
+        Ok(release) => release,
+        Err(error) => {
+            tracing::warn!(error = %error, "Remote gateway update failed to check release");
+            return api_error(
+                HttpStatus::BAD_GATEWAY,
+                "UpdateCheckFailed",
+                "Could not check GitHub for updates.",
+            );
+        }
+    };
+    let current = match Version::parse(CURRENT) {
+        Ok(version) => version,
+        Err(_) => {
+            return api_error(
+                HttpStatus::INTERNAL_SERVER_ERROR,
+                "GatewayError",
+                "Invalid gateway version.",
+            );
+        }
+    };
+    let latest = match release_version(&release.tag_name) {
+        Ok(version) => version,
+        Err(_) => {
+            return api_error(
+                HttpStatus::BAD_GATEWAY,
+                "UpdateCheckFailed",
+                "GitHub returned an invalid release version.",
+            );
+        }
+    };
+    if let Some(path) = cache_path(Some(&config_path)) {
+        write_cache_with_notes(&path, now_unix_secs(), &latest, release.body.as_deref());
+    }
+    let available = latest.cmp_precedence(&current).is_gt();
+    let restart_mode = detect_restart_mode().await;
+    if !available && !req.force {
+        return (
+            HttpStatus::OK,
+            Json(json!({
+                "updated": false,
+                "from": CURRENT,
+                "to": latest.to_string(),
+                "restarting": false,
+                "restartMode": restart_mode,
+                "pid": std::process::id(),
+            })),
+        )
+            .into_response();
+    }
+
+    let asset = match release.asset(asset_name) {
+        Ok(asset) => asset,
+        Err(error) => {
+            return api_error(
+                HttpStatus::BAD_GATEWAY,
+                "UpdateAssetMissing",
+                error.to_string(),
+            );
+        }
+    };
+    let checksum = match release.asset(&format!("{asset_name}.sha256")) {
+        Ok(asset) => asset,
+        Err(error) => {
+            return api_error(
+                HttpStatus::BAD_GATEWAY,
+                "UpdateAssetMissing",
+                error.to_string(),
+            );
+        }
+    };
+    let staged = match NamedTempFile::with_prefix_in(".linebreak-update-", parent) {
+        Ok(file) => file,
+        Err(_) => {
+            return api_error(
+                HttpStatus::FORBIDDEN,
+                "SelfUpdateUnsupported",
+                format!("No write access to {}.", parent.display()),
+            );
+        }
+    };
+
+    let mut archive = match tempfile::tempfile() {
+        Ok(file) => file,
+        Err(_) => {
+            return api_error(
+                HttpStatus::INTERNAL_SERVER_ERROR,
+                "GatewayError",
+                "Could not create temporary download file.",
+            );
+        }
+    };
+    let mut digest = Sha256::new();
+    if let Err(error) = download(&http, &release.tag_name, asset, |chunk, _| {
+        archive.write_all(chunk)?;
+        digest.update(chunk);
+        Ok(())
+    })
+    .await
+    {
+        tracing::warn!(error = %error, "Remote gateway update download failed");
+        return api_error(
+            HttpStatus::BAD_GATEWAY,
+            "UpdateDownloadFailed",
+            "Could not download the gateway release archive.",
+        );
+    }
+
+    let mut checksum_bytes = Vec::new();
+    if let Err(error) = download(&http, &release.tag_name, checksum, |chunk, _| {
+        checksum_bytes.extend_from_slice(chunk);
+        Ok(())
+    })
+    .await
+    {
+        tracing::warn!(error = %error, "Remote gateway checksum download failed");
+        return api_error(
+            HttpStatus::BAD_GATEWAY,
+            "UpdateDownloadFailed",
+            "Could not download the release checksum.",
+        );
+    }
+    let expected = match parse_checksum(&checksum_bytes, &asset.name) {
+        Ok(expected) => expected,
+        Err(_) => {
+            return api_error(
+                HttpStatus::BAD_GATEWAY,
+                "UpdateChecksumMismatch",
+                "The release checksum file is invalid.",
+            );
+        }
+    };
+    if verify_checksum(expected, digest.finalize().into()).is_err() {
+        return api_error(
+            HttpStatus::BAD_GATEWAY,
+            "UpdateChecksumMismatch",
+            "SHA-256 checksum mismatch. The installed binary was not changed.",
+        );
+    }
+
+    if let Err(error) = install_archive(&mut archive, staged, &executable, &latest).await {
+        tracing::warn!(error = %error, "Remote gateway binary install failed");
+        return api_error(
+            HttpStatus::INTERNAL_SERVER_ERROR,
+            "UpdateInstallFailed",
+            "Could not verify or replace the gateway binary.",
+        );
+    }
+
+    let restarting = restart_mode == "systemd" || restart_mode == "exec";
+    if restarting {
+        guard.disarm();
+        let gateway_handle = g.clone();
+        let mode = restart_mode;
+        let target_exe = executable.clone();
+        tracing::info!(from = CURRENT, to = %latest, restart_mode = mode, "Installed gateway update; scheduling restart");
+        tokio::spawn(async move {
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            match mode {
+                "systemd" => {
+                    if let Err(error) = service::restart_nonblocking().await {
+                        tracing::error!(error = %error, "Could not restart linebreak.service after remote update");
+                        gateway_handle
+                            .update_in_progress
+                            .store(false, Ordering::SeqCst);
+                    }
+                }
+                "exec" => {
+                    if let Ok(mut slot) = gateway_handle.reexec.lock() {
+                        *slot = Some(target_exe);
+                    }
+                    let _ = gateway_handle.shutdown.send(true);
+                }
+                _ => {
+                    gateway_handle
+                        .update_in_progress
+                        .store(false, Ordering::SeqCst);
+                }
+            }
+        });
+    }
+
+    (
+        HttpStatus::OK,
+        Json(json!({
+            "updated": true,
+            "from": CURRENT,
+            "to": latest.to_string(),
+            "restarting": restarting,
+            "restartMode": restart_mode,
+            "pid": std::process::id(),
+        })),
+    )
+        .into_response()
+}
+
+pub fn routes() -> Router<Gateway> {
+    Router::new().route("/api/update", get(status_handler).post(apply_handler))
 }
 
 #[cfg(test)]

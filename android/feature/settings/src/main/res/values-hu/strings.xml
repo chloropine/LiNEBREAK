@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">A letöltött fájl ellenőrzése sikertelen volt.</string>
     <string name="settings_update_error_permission">A telepítési engedély nem lett megadva.</string>
     <string name="settings_update_error_install">Nem sikerült megnyitni az Android telepítőjét.</string>
+    <string name="settings_gateway_update_row_title">Átjáró frissítése</string>
+    <string name="settings_gateway_update_up_to_date_message">Az átjáró v%1$s a legújabb verzió.</string>
+    <string name="settings_gateway_update_action">Átjáró frissítése</string>
+    <string name="settings_gateway_update_unsupported_title">A távoli frissítés nem érhető el</string>
+    <string name="settings_gateway_update_unsupported_message">Futtasd a linebreak update parancsot a számítógépeden az átjáró frissítéséhez.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktív munkamenet fut</string>
+    <string name="settings_gateway_update_active_sessions_message">Az átjáró újraindítása megszakítja az aktív ügynök-munkameneteket. Folytatod ennek ellenére?</string>
+    <string name="settings_gateway_update_continue_action">Frissítés és újraindítás</string>
+    <string name="settings_gateway_update_updating">Átjáró frissítése…</string>
+    <string name="settings_gateway_update_updating_message">A(z) v%1$s letöltése és ellenőrzése az átjárón.</string>
+    <string name="settings_gateway_update_restarting">Átjáró újraindítása…</string>
+    <string name="settings_gateway_update_restarting_message">Várakozás, amíg az átjáró újra elérhető lesz.</string>
+    <string name="settings_gateway_update_succeeded_title">Átjáró frissítve</string>
+    <string name="settings_gateway_update_succeeded_message">Az átjáród újra online a(z) v%1$s verzióval.</string>
+    <string name="settings_gateway_update_manual_restart_title">Újraindítás szükséges</string>
+    <string name="settings_gateway_update_manual_restart_message">Az átjáró v%1$s telepítve lett. A befejezéshez indítsd újra az átjárót a számítógépeden.</string>
+    <string name="settings_gateway_update_error_apply">Nem sikerült frissíteni az átjárót.</string>
+    <string name="settings_gateway_update_error_timeout">Az átjáró nem tért vissza időben. Ellenőrizd a linebreak service status parancsot a számítógépeden.</string>
 </resources>

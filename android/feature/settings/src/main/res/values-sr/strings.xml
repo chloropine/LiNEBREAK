@@ -221,4 +221,22 @@
     <string name="settings_update_error_checksum">Преузета датотека није прошла проверу.</string>
     <string name="settings_update_error_permission">Дозвола за инсталацију није одобрена.</string>
     <string name="settings_update_error_install">Није могуће отворити Android инсталер.</string>
+    <string name="settings_gateway_update_row_title">Ажурирање мрежног пролаза</string>
+    <string name="settings_gateway_update_up_to_date_message">Мрежни пролаз v%1$s је најновија верзија.</string>
+    <string name="settings_gateway_update_action">Ажурирај мрежни пролаз</string>
+    <string name="settings_gateway_update_unsupported_title">Даљинско ажурирање није доступно</string>
+    <string name="settings_gateway_update_unsupported_message">Покрените linebreak update на рачунару да бисте надоградили овај мрежни пролаз.</string>
+    <string name="settings_gateway_update_active_sessions_title">Активна сесија је у току</string>
+    <string name="settings_gateway_update_active_sessions_message">Поновно покретање мрежног пролаза прекинуће активне сесије агената. Наставити ипак?</string>
+    <string name="settings_gateway_update_continue_action">Ажурирај и поново покрени</string>
+    <string name="settings_gateway_update_updating">Ажурирање мрежног пролаза…</string>
+    <string name="settings_gateway_update_updating_message">Преузимање и провера верзије v%1$s на вашем мрежном пролазу.</string>
+    <string name="settings_gateway_update_restarting">Поновно покретање мрежног пролаза…</string>
+    <string name="settings_gateway_update_restarting_message">Чекање да мрежни пролаз поново буде на мрежи.</string>
+    <string name="settings_gateway_update_succeeded_title">Мрежни пролаз је ажуриран</string>
+    <string name="settings_gateway_update_succeeded_message">Ваш мрежни пролаз је поново на мрежи на верзији v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Потребно је поновно покретање</string>
+    <string name="settings_gateway_update_manual_restart_message">Мрежни пролаз v%1$s је инсталиран. Поново покрените мрежни пролаз на рачунару да бисте завршили.</string>
+    <string name="settings_gateway_update_error_apply">Није могуће ажурирати мрежни пролаз.</string>
+    <string name="settings_gateway_update_error_timeout">Мрежни пролаз се није вратио на мрежу на време. Проверите linebreak service status на рачунару.</string>
 </resources>

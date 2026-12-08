@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">ダウンロードしたファイルの検証に失敗しました。</string>
     <string name="settings_update_error_permission">インストールの権限が許可されませんでした。</string>
     <string name="settings_update_error_install">Androidインストーラーを開けませんでした。</string>
+    <string name="settings_gateway_update_row_title">ゲートウェイのアップデート</string>
+    <string name="settings_gateway_update_up_to_date_message">ゲートウェイ v%1$s は最新バージョンです。</string>
+    <string name="settings_gateway_update_action">ゲートウェイをアップデート</string>
+    <string name="settings_gateway_update_unsupported_title">リモートアップデート利用不可</string>
+    <string name="settings_gateway_update_unsupported_message">このゲートウェイをアップグレードするには、コンピューターで linebreak update を実行してください。</string>
+    <string name="settings_gateway_update_active_sessions_title">アクティブなセッションが実行中</string>
+    <string name="settings_gateway_update_active_sessions_message">ゲートウェイを再起動すると、実行中のエージェントセッションが中断されます。続行しますか？</string>
+    <string name="settings_gateway_update_continue_action">アップデートして再起動</string>
+    <string name="settings_gateway_update_updating">ゲートウェイをアップデート中…</string>
+    <string name="settings_gateway_update_updating_message">ゲートウェイで v%1$s をダウンロードして検証しています。</string>
+    <string name="settings_gateway_update_restarting">ゲートウェイを再起動中…</string>
+    <string name="settings_gateway_update_restarting_message">ゲートウェイがオンラインに戻るのを待っています。</string>
+    <string name="settings_gateway_update_succeeded_title">ゲートウェイをアップデートしました</string>
+    <string name="settings_gateway_update_succeeded_message">ゲートウェイが v%1$s でオンラインに戻りました。</string>
+    <string name="settings_gateway_update_manual_restart_title">再起動が必要です</string>
+    <string name="settings_gateway_update_manual_restart_message">ゲートウェイ v%1$s がインストールされました。完了するにはコンピューターでゲートウェイを再起動してください。</string>
+    <string name="settings_gateway_update_error_apply">ゲートウェイをアップデートできませんでした。</string>
+    <string name="settings_gateway_update_error_timeout">ゲートウェイが時間内にオンラインに戻りませんでした。コンピューターで linebreak service status を確認してください。</string>
 </resources>

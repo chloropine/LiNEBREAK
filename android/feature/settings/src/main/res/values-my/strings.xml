@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">ဒေါင်းလုဒ်လုပ်ထားသော ဖိုင်သည် အတည်ပြုချက် မအောင်မြင်ပါ။</string>
     <string name="settings_update_error_permission">ထည့်သွင်းခွင့် မပေးခဲ့ပါ။</string>
     <string name="settings_update_error_install">Android ထည့်သွင်းသည့်စနစ်ကို ဖွင့်၍မရပါ။</string>
+    <string name="settings_gateway_update_row_title">ဂိတ်ဝေးအပ်ဒိတ်</string>
+    <string name="settings_gateway_update_up_to_date_message">ဂိတ်ဝေး v%1$s သည် နောက်ဆုံးဗားရှင်း ဖြစ်ပါသည်။</string>
+    <string name="settings_gateway_update_action">ဂိတ်ဝေး အပ်ဒိတ်လုပ်ပါ</string>
+    <string name="settings_gateway_update_unsupported_title">အဝေးထိန်းအပ်ဒိတ် မရနိုင်ပါ</string>
+    <string name="settings_gateway_update_unsupported_message">ဤဂိတ်ဝေးကို အဆင့်မြှင့်ရန် သင့်ကွန်ပျူတာတွင် linebreak update ကို လုပ်ဆောင်ပါ။</string>
+    <string name="settings_gateway_update_active_sessions_title">လက်ရှိအလုပ်လုပ်နေသော ဆက်ရှင်ရှိသည်</string>
+    <string name="settings_gateway_update_active_sessions_message">ဂိတ်ဝေးကို ပြန်စပါက လက်ရှိအေးဂျင့်ဆက်ရှင်များ ပြတ်တောက်ပါမည်။ ဆက်လုပ်မည်လား?</string>
+    <string name="settings_gateway_update_continue_action">အပ်ဒိတ်လုပ်ပြီး ပြန်စပါ</string>
+    <string name="settings_gateway_update_updating">ဂိတ်ဝေးကို အပ်ဒိတ်လုပ်နေသည်…</string>
+    <string name="settings_gateway_update_updating_message">သင့်ဂိတ်ဝေးတွင် v%1$s ကို ဒေါင်းလုဒ်လုပ်ပြီး အတည်ပြုနေပါသည်။</string>
+    <string name="settings_gateway_update_restarting">ဂိတ်ဝေးကို ပြန်စနေသည်…</string>
+    <string name="settings_gateway_update_restarting_message">ဂိတ်ဝေး အွန်လိုင်းပြန်တက်လာရန် စောင့်နေပါသည်။</string>
+    <string name="settings_gateway_update_succeeded_title">ဂိတ်ဝေး အပ်ဒိတ်ပြီးပါပြီ</string>
+    <string name="settings_gateway_update_succeeded_message">သင့်ဂိတ်ဝေးသည် v%1$s ဖြင့် အွန်လိုင်းပြန်တက်လာပါပြီ။</string>
+    <string name="settings_gateway_update_manual_restart_title">ပြန်စရန် လိုအပ်သည်</string>
+    <string name="settings_gateway_update_manual_restart_message">ဂိတ်ဝေး v%1$s ကို ထည့်သွင်းပြီးပါပြီ။ ပြီးဆုံးရန် သင့်ကွန်ပျူတာတွင် ဂိတ်ဝေးကို ပြန်စပါ။</string>
+    <string name="settings_gateway_update_error_apply">ဂိတ်ဝေးကို အပ်ဒိတ်လုပ်၍မရပါ။</string>
+    <string name="settings_gateway_update_error_timeout">ဂိတ်ဝေးသည် အချိန်မီ အွန်လိုင်းပြန်မတက်လာပါ။ သင့်ကွန်ပျူတာတွင် linebreak service status ကို စစ်ဆေးပါ။</string>
 </resources>

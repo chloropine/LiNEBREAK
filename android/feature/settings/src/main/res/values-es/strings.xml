@@ -221,4 +221,22 @@
     <string name="settings_update_error_checksum">El archivo descargado no superó la verificación.</string>
     <string name="settings_update_error_permission">No se concedió el permiso de instalación.</string>
     <string name="settings_update_error_install">No se pudo abrir el instalador de Android.</string>
+    <string name="settings_gateway_update_row_title">Actualización de la pasarela</string>
+    <string name="settings_gateway_update_up_to_date_message">La pasarela v%1$s es la versión más reciente.</string>
+    <string name="settings_gateway_update_action">Actualizar pasarela</string>
+    <string name="settings_gateway_update_unsupported_title">Actualización remota no disponible</string>
+    <string name="settings_gateway_update_unsupported_message">Ejecuta linebreak update en tu ordenador para actualizar esta pasarela.</string>
+    <string name="settings_gateway_update_active_sessions_title">Sesión activa en curso</string>
+    <string name="settings_gateway_update_active_sessions_message">Reiniciar la pasarela interrumpirá las sesiones activas de agentes. ¿Continuar de todos modos?</string>
+    <string name="settings_gateway_update_continue_action">Actualizar y reiniciar</string>
+    <string name="settings_gateway_update_updating">Actualizando pasarela…</string>
+    <string name="settings_gateway_update_updating_message">Descargando y verificando v%1$s en tu pasarela.</string>
+    <string name="settings_gateway_update_restarting">Reiniciando pasarela…</string>
+    <string name="settings_gateway_update_restarting_message">Esperando a que la pasarela vuelva a estar en línea.</string>
+    <string name="settings_gateway_update_succeeded_title">Pasarela actualizada</string>
+    <string name="settings_gateway_update_succeeded_message">Tu pasarela volvió a estar en línea con v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Reinicio necesario</string>
+    <string name="settings_gateway_update_manual_restart_message">Se instaló la pasarela v%1$s. Reinicia la pasarela en tu ordenador para terminar.</string>
+    <string name="settings_gateway_update_error_apply">No se pudo actualizar la pasarela.</string>
+    <string name="settings_gateway_update_error_timeout">La pasarela no volvió a estar en línea a tiempo. Revisa linebreak service status en tu ordenador.</string>
 </resources>

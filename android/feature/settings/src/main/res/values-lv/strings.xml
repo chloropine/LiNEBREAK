@@ -221,4 +221,22 @@
     <string name="settings_update_error_checksum">Lejupielādētā faila pārbaude neizdevās.</string>
     <string name="settings_update_error_permission">Instalēšanas atļauja netika piešķirta.</string>
     <string name="settings_update_error_install">Nevarēja atvērt Android instalētāju.</string>
+    <string name="settings_gateway_update_row_title">Vārtejas atjauninājums</string>
+    <string name="settings_gateway_update_up_to_date_message">Vārteja v%1$s ir jaunākā versija.</string>
+    <string name="settings_gateway_update_action">Atjaunināt vārteju</string>
+    <string name="settings_gateway_update_unsupported_title">Attālā atjaunināšana nav pieejama</string>
+    <string name="settings_gateway_update_unsupported_message">Lai jauninātu šo vārteju, datorā palaidiet linebreak update.</string>
+    <string name="settings_gateway_update_active_sessions_title">Notiek aktīva sesija</string>
+    <string name="settings_gateway_update_active_sessions_message">Vārtejas restartēšana pārtrauks aktīvās aģentu sesijas. Vai tomēr turpināt?</string>
+    <string name="settings_gateway_update_continue_action">Atjaunināt un restartēt</string>
+    <string name="settings_gateway_update_updating">Atjaunina vārteju…</string>
+    <string name="settings_gateway_update_updating_message">Lejupielādē un pārbauda v%1$s jūsu vārtejā.</string>
+    <string name="settings_gateway_update_restarting">Restartē vārteju…</string>
+    <string name="settings_gateway_update_restarting_message">Gaida, līdz vārteja atkal būs tiešsaistē.</string>
+    <string name="settings_gateway_update_succeeded_title">Vārteja atjaunināta</string>
+    <string name="settings_gateway_update_succeeded_message">Jūsu vārteja atkal ir tiešsaistē ar v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Nepieciešama restartēšana</string>
+    <string name="settings_gateway_update_manual_restart_message">Vārteja v%1$s ir instalēta. Lai pabeigtu, restartējiet vārteju savā datorā.</string>
+    <string name="settings_gateway_update_error_apply">Nevarēja atjaunināt vārteju.</string>
+    <string name="settings_gateway_update_error_timeout">Vārteja savlaicīgi neatgriezās tiešsaistē. Datorā pārbaudiet linebreak service status.</string>
 </resources>

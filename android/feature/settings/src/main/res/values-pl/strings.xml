@@ -223,4 +223,22 @@
     <string name="settings_update_error_checksum">Pobrany plik nie przeszedł weryfikacji.</string>
     <string name="settings_update_error_permission">Nie udzielono zgody na instalację.</string>
     <string name="settings_update_error_install">Nie udało się otworzyć instalatora Androida.</string>
+    <string name="settings_gateway_update_row_title">Aktualizacja bramy</string>
+    <string name="settings_gateway_update_up_to_date_message">Brama v%1$s jest najnowszą wersją.</string>
+    <string name="settings_gateway_update_action">Zaktualizuj bramę</string>
+    <string name="settings_gateway_update_unsupported_title">Zdalna aktualizacja niedostępna</string>
+    <string name="settings_gateway_update_unsupported_message">Uruchom linebreak update na komputerze, aby zaktualizować tę bramę.</string>
+    <string name="settings_gateway_update_active_sessions_title">Trwa aktywna sesja</string>
+    <string name="settings_gateway_update_active_sessions_message">Ponowne uruchomienie bramy przerwie aktywne sesje agentów. Kontynuować mimo to?</string>
+    <string name="settings_gateway_update_continue_action">Zaktualizuj i uruchom ponownie</string>
+    <string name="settings_gateway_update_updating">Aktualizowanie bramy…</string>
+    <string name="settings_gateway_update_updating_message">Pobieranie i weryfikacja v%1$s na bramie.</string>
+    <string name="settings_gateway_update_restarting">Ponowne uruchamianie bramy…</string>
+    <string name="settings_gateway_update_restarting_message">Oczekiwanie na powrót bramy do trybu online.</string>
+    <string name="settings_gateway_update_succeeded_title">Brama zaktualizowana</string>
+    <string name="settings_gateway_update_succeeded_message">Twoja brama znów jest online w wersji v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Wymagany restart</string>
+    <string name="settings_gateway_update_manual_restart_message">Zainstalowano bramę v%1$s. Uruchom ją ponownie na komputerze, aby zakończyć.</string>
+    <string name="settings_gateway_update_error_apply">Nie udało się zaktualizować bramy.</string>
+    <string name="settings_gateway_update_error_timeout">Brama nie wróciła na czas do trybu online. Sprawdź linebreak service status na komputerze.</string>
 </resources>

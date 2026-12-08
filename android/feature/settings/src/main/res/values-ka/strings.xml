@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">ჩამოტვირთულმა ფაილმა შემოწმება ვერ გაიარა.</string>
     <string name="settings_update_error_permission">დაყენების ნებართვა არ იქნა გაცემული.</string>
     <string name="settings_update_error_install">Android-ის დამყენებლის გახსნა ვერ მოხერხდა.</string>
+    <string name="settings_gateway_update_row_title">შლუზის განახლება</string>
+    <string name="settings_gateway_update_up_to_date_message">შლუზი v%1$s უახლესი ვერსიაა.</string>
+    <string name="settings_gateway_update_action">შლუზის განახლება</string>
+    <string name="settings_gateway_update_unsupported_title">დისტანციური განახლება მიუწვდომელია</string>
+    <string name="settings_gateway_update_unsupported_message">ამ შლუზის განახლებისთვის გაუშვით linebreak update თქვენს კომპიუტერზე.</string>
+    <string name="settings_gateway_update_active_sessions_title">მიმდინარეობს აქტიური სესია</string>
+    <string name="settings_gateway_update_active_sessions_message">შლუზის გადატვირთვა შეწყვეტს აგენტის აქტიურ სესიებს. მაინც გაგრძელდეს?</string>
+    <string name="settings_gateway_update_continue_action">განახლება და გადატვირთვა</string>
+    <string name="settings_gateway_update_updating">შლუზის განახლება…</string>
+    <string name="settings_gateway_update_updating_message">მიმდინარეობს v%1$s-ის ჩამოტვირთვა და შემოწმება თქვენს შლუზზე.</string>
+    <string name="settings_gateway_update_restarting">შლუზის გადატვირთვა…</string>
+    <string name="settings_gateway_update_restarting_message">ველოდებით შლუზის ონლაინ დაბრუნებას.</string>
+    <string name="settings_gateway_update_succeeded_title">შლუზი განახლდა</string>
+    <string name="settings_gateway_update_succeeded_message">თქვენი შლუზი კვლავ ონლაინაა ვერსიით v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">საჭიროა გადატვირთვა</string>
+    <string name="settings_gateway_update_manual_restart_message">შლუზი v%1$s დაინსტალირდა. დასასრულებლად გადატვირთეთ შლუზი თქვენს კომპიუტერზე.</string>
+    <string name="settings_gateway_update_error_apply">შლუზის განახლება ვერ მოხერხდა.</string>
+    <string name="settings_gateway_update_error_timeout">შლუზი დროულად ვერ დაბრუნდა ონლაინ. შეამოწმეთ linebreak service status თქვენს კომპიუტერზე.</string>
 </resources>

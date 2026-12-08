@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Το ληφθέν αρχείο απέτυχε στην επαλήθευση.</string>
     <string name="settings_update_error_permission">Δεν χορηγήθηκε άδεια εγκατάστασης.</string>
     <string name="settings_update_error_install">Δεν ήταν δυνατό το άνοιγμα του προγράμματος εγκατάστασης Android.</string>
+    <string name="settings_gateway_update_row_title">Ενημέρωση πύλης</string>
+    <string name="settings_gateway_update_up_to_date_message">Η πύλη v%1$s είναι η πιο πρόσφατη έκδοση.</string>
+    <string name="settings_gateway_update_action">Ενημέρωση πύλης</string>
+    <string name="settings_gateway_update_unsupported_title">Η απομακρυσμένη ενημέρωση δεν είναι διαθέσιμη</string>
+    <string name="settings_gateway_update_unsupported_message">Εκτελέστε linebreak update στον υπολογιστή σας για να αναβαθμίσετε αυτήν την πύλη.</string>
+    <string name="settings_gateway_update_active_sessions_title">Ενεργή συνεδρία σε εξέλιξη</string>
+    <string name="settings_gateway_update_active_sessions_message">Η επανεκκίνηση της πύλης θα διακόψει τις ενεργές συνεδρίες πρακτόρων. Συνέχεια ούτως ή άλλως;</string>
+    <string name="settings_gateway_update_continue_action">Ενημέρωση και επανεκκίνηση</string>
+    <string name="settings_gateway_update_updating">Ενημέρωση πύλης…</string>
+    <string name="settings_gateway_update_updating_message">Λήψη και επαλήθευση της έκδοσης v%1$s στην πύλη σας.</string>
+    <string name="settings_gateway_update_restarting">Επανεκκίνηση πύλης…</string>
+    <string name="settings_gateway_update_restarting_message">Αναμονή επανασύνδεσης της πύλης.</string>
+    <string name="settings_gateway_update_succeeded_title">Η πύλη ενημερώθηκε</string>
+    <string name="settings_gateway_update_succeeded_message">Η πύλη σας είναι ξανά συνδεδεμένη στην έκδοση v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Απαιτείται επανεκκίνηση</string>
+    <string name="settings_gateway_update_manual_restart_message">Η πύλη v%1$s εγκαταστάθηκε. Επανεκκινήστε την πύλη στον υπολογιστή σας για να ολοκληρωθεί.</string>
+    <string name="settings_gateway_update_error_apply">Δεν ήταν δυνατή η ενημέρωση της πύλης.</string>
+    <string name="settings_gateway_update_error_timeout">Η πύλη δεν επανήλθε εγκαίρως. Ελέγξτε linebreak service status στον υπολογιστή σας.</string>
 </resources>

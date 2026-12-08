@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Den hämtade filen klarade inte verifieringen.</string>
     <string name="settings_update_error_permission">Installationstillåtelse beviljades inte.</string>
     <string name="settings_update_error_install">Det gick inte att öppna Androids installationsprogram.</string>
+    <string name="settings_gateway_update_row_title">Gateway-uppdatering</string>
+    <string name="settings_gateway_update_up_to_date_message">Gateway v%1$s är den senaste versionen.</string>
+    <string name="settings_gateway_update_action">Uppdatera gateway</string>
+    <string name="settings_gateway_update_unsupported_title">Fjärruppdatering inte tillgänglig</string>
+    <string name="settings_gateway_update_unsupported_message">Kör linebreak update på din dator för att uppgradera denna gateway.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktiv session pågår</string>
+    <string name="settings_gateway_update_active_sessions_message">Att starta om gatewayen avbryter aktiva agentsessioner. Fortsätt ändå?</string>
+    <string name="settings_gateway_update_continue_action">Uppdatera och starta om</string>
+    <string name="settings_gateway_update_updating">Uppdaterar gateway…</string>
+    <string name="settings_gateway_update_updating_message">Hämtar och verifierar v%1$s på din gateway.</string>
+    <string name="settings_gateway_update_restarting">Startar om gateway…</string>
+    <string name="settings_gateway_update_restarting_message">Väntar på att gatewayen ska komma online igen.</string>
+    <string name="settings_gateway_update_succeeded_title">Gateway uppdaterad</string>
+    <string name="settings_gateway_update_succeeded_message">Din gateway är online igen på v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Omstart krävs</string>
+    <string name="settings_gateway_update_manual_restart_message">Gateway v%1$s installerades. Starta om gatewayen på din dator för att slutföra.</string>
+    <string name="settings_gateway_update_error_apply">Det gick inte att uppdatera gatewayen.</string>
+    <string name="settings_gateway_update_error_timeout">Gatewayen kom inte online i tid. Kontrollera linebreak service status på din dator.</string>
 </resources>

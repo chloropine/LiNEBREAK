@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">File yang diunduh gagal diverifikasi.</string>
     <string name="settings_update_error_permission">Izin pemasangan tidak diberikan.</string>
     <string name="settings_update_error_install">Tidak dapat membuka pemasang Android.</string>
+    <string name="settings_gateway_update_row_title">Pembaruan Gateway</string>
+    <string name="settings_gateway_update_up_to_date_message">Gateway v%1$s adalah versi terbaru.</string>
+    <string name="settings_gateway_update_action">Perbarui Gateway</string>
+    <string name="settings_gateway_update_unsupported_title">Pembaruan Jarak Jauh Tidak Tersedia</string>
+    <string name="settings_gateway_update_unsupported_message">Jalankan linebreak update di komputer Anda untuk memperbarui gateway ini.</string>
+    <string name="settings_gateway_update_active_sessions_title">Sesi Aktif Sedang Berjalan</string>
+    <string name="settings_gateway_update_active_sessions_message">Memulai ulang gateway akan menghentikan sesi agen yang aktif. Tetap lanjutkan?</string>
+    <string name="settings_gateway_update_continue_action">Perbarui &amp; Mulai Ulang</string>
+    <string name="settings_gateway_update_updating">Memperbarui gateway…</string>
+    <string name="settings_gateway_update_updating_message">Mengunduh dan memverifikasi v%1$s di gateway Anda.</string>
+    <string name="settings_gateway_update_restarting">Memulai ulang gateway…</string>
+    <string name="settings_gateway_update_restarting_message">Menunggu gateway kembali online.</string>
+    <string name="settings_gateway_update_succeeded_title">Gateway Diperbarui</string>
+    <string name="settings_gateway_update_succeeded_message">Gateway Anda kembali online pada v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Perlu Mulai Ulang</string>
+    <string name="settings_gateway_update_manual_restart_message">Gateway v%1$s telah dipasang. Mulai ulang gateway di komputer Anda untuk menyelesaikan.</string>
+    <string name="settings_gateway_update_error_apply">Tidak dapat memperbarui gateway.</string>
+    <string name="settings_gateway_update_error_timeout">Gateway tidak kembali online tepat waktu. Periksa linebreak service status di komputer Anda.</string>
 </resources>

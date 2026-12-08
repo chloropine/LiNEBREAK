@@ -285,7 +285,7 @@ linebreak service install &amp;&amp; linebreak service start</code></pre>
             </div>
             <div>
               <dt><code>[push]</code></dt>
-              <dd>Set <code>relay_origin = "https://relay.linebreak.cc"</code> to enable end-to-end encrypted push alerts.</dd>
+              <dd>Sends end-to-end encrypted push notifications to Android. Leave <code>relay_origin = "https://relay.linebreak.cc"</code> unless you host your own relay, or remove <code>[push]</code> to disable notifications.</dd>
             </div>
             <div>
               <dt><code>[harnesses.&lt;id&gt;]</code></dt>
@@ -315,8 +315,9 @@ password_env = <span class="toml-string">"LINEBREAK_BASIC_PASSWORD"</span>
 <span class="toml-comment"># [auth.bearer]
 # token_env = "LINEBREAK_BEARER_TOKEN"
 
-# [push]
-# relay_origin = "https://relay.linebreak.cc"</span>
+# Push notifications for Android (keep https://relay.linebreak.cc unless hosting your own relay)</span>
+<span class="toml-section">[push]</span>
+relay_origin = <span class="toml-string">"https://relay.linebreak.cc"</span>
 
 <span class="toml-section">[harnesses.opencode]</span>
 command = <span class="toml-string">"opencode"</span>

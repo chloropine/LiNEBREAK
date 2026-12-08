@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Niðurtikna fílan stóð ikki váttanina.</string>
     <string name="settings_update_error_permission">Innleggingarloyvi varð ikki givið.</string>
     <string name="settings_update_error_install">Bar ikki til at lata Android-innleggjaran upp.</string>
+    <string name="settings_gateway_update_row_title">Portursdagføring</string>
+    <string name="settings_gateway_update_up_to_date_message">Portur v%1$s er nýggjasta útgávan.</string>
+    <string name="settings_gateway_update_action">Dagfør portur</string>
+    <string name="settings_gateway_update_unsupported_title">Fjardagføring ikki tøk</string>
+    <string name="settings_gateway_update_unsupported_message">Koyr linebreak update á tíni teldu fyri at dagføra henda portur.</string>
+    <string name="settings_gateway_update_active_sessions_title">Virkin seta koyrir</string>
+    <string name="settings_gateway_update_active_sessions_message">At endurbyrja porturin steðgar virknum umboðssetum. Halt fram kortini?</string>
+    <string name="settings_gateway_update_continue_action">Dagfør og endurbyrja</string>
+    <string name="settings_gateway_update_updating">Dagføri portur…</string>
+    <string name="settings_gateway_update_updating_message">Taki niður og vátti v%1$s á tínum portri.</string>
+    <string name="settings_gateway_update_restarting">Endurbyrji portur…</string>
+    <string name="settings_gateway_update_restarting_message">Bíði eftir, at porturin kemur aftur á netið.</string>
+    <string name="settings_gateway_update_succeeded_title">Portur dagførdur</string>
+    <string name="settings_gateway_update_succeeded_message">Tín portur er aftur á netinum við v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Endurbyrjan krevst</string>
+    <string name="settings_gateway_update_manual_restart_message">Portur v%1$s er lagdur inn. Endurbyrja porturin á tíni teldu fyri at fullføra.</string>
+    <string name="settings_gateway_update_error_apply">Bar ikki til at dagføra porturin.</string>
+    <string name="settings_gateway_update_error_timeout">Porturin kom ikki aftur á netið í tíð. Kanna linebreak service status á tíni teldu.</string>
 </resources>

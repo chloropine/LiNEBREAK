@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Skedari i shkarkuar nuk e kaloi verifikimin.</string>
     <string name="settings_update_error_permission">Leja e instalimit nuk u dha.</string>
     <string name="settings_update_error_install">Nuk u hap dot instaluesi i Android.</string>
+    <string name="settings_gateway_update_row_title">Përditësim i portës</string>
+    <string name="settings_gateway_update_up_to_date_message">Porta v%1$s është versioni më i fundit.</string>
+    <string name="settings_gateway_update_action">Përditëso portën</string>
+    <string name="settings_gateway_update_unsupported_title">Përditësimi në distancë nuk ofrohet</string>
+    <string name="settings_gateway_update_unsupported_message">Ekzekuto linebreak update në kompjuterin tënd për të përditësuar këtë portë.</string>
+    <string name="settings_gateway_update_active_sessions_title">Seancë aktive në punë</string>
+    <string name="settings_gateway_update_active_sessions_message">Rinisja e portës do të ndërpresë seancat aktive të agjentëve. Të vazhdohet gjithsesi?</string>
+    <string name="settings_gateway_update_continue_action">Përditëso dhe rinis</string>
+    <string name="settings_gateway_update_updating">Duke përditësuar portën…</string>
+    <string name="settings_gateway_update_updating_message">Duke shkarkuar dhe verifikuar v%1$s në portën tënde.</string>
+    <string name="settings_gateway_update_restarting">Duke rinisur portën…</string>
+    <string name="settings_gateway_update_restarting_message">Duke pritur që porta të kthehet në linjë.</string>
+    <string name="settings_gateway_update_succeeded_title">Porta u përditësua</string>
+    <string name="settings_gateway_update_succeeded_message">Porta jote u kthye në linjë në v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Kërkohet rinisje</string>
+    <string name="settings_gateway_update_manual_restart_message">Porta v%1$s u instalua. Rinis portën në kompjuterin tënd për të përfunduar.</string>
+    <string name="settings_gateway_update_error_apply">Nuk u përditësua dot porta.</string>
+    <string name="settings_gateway_update_error_timeout">Porta nuk u kthye në linjë në kohë. Kontrollo linebreak service status në kompjuterin tënd.</string>
 </resources>

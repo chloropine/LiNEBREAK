@@ -223,4 +223,22 @@
     <string name="settings_update_error_checksum">Завантажений файл не пройшов перевірку.</string>
     <string name="settings_update_error_permission">Дозвіл на встановлення не надано.</string>
     <string name="settings_update_error_install">Не вдалося відкрити установник Android.</string>
+    <string name="settings_gateway_update_row_title">Оновлення шлюзу</string>
+    <string name="settings_gateway_update_up_to_date_message">Шлюз v%1$s — найновіша версія.</string>
+    <string name="settings_gateway_update_action">Оновити шлюз</string>
+    <string name="settings_gateway_update_unsupported_title">Віддалене оновлення недоступне</string>
+    <string name="settings_gateway_update_unsupported_message">Виконайте linebreak update на комп’ютері, щоб оновити цей шлюз.</string>
+    <string name="settings_gateway_update_active_sessions_title">Триває активна сесія</string>
+    <string name="settings_gateway_update_active_sessions_message">Перезапуск шлюзу перерве активні сесії агентів. Продовжити попри це?</string>
+    <string name="settings_gateway_update_continue_action">Оновити й перезапустити</string>
+    <string name="settings_gateway_update_updating">Оновлення шлюзу…</string>
+    <string name="settings_gateway_update_updating_message">Завантаження та перевірка v%1$s на вашому шлюзі.</string>
+    <string name="settings_gateway_update_restarting">Перезапуск шлюзу…</string>
+    <string name="settings_gateway_update_restarting_message">Очікування повернення шлюзу в мережу.</string>
+    <string name="settings_gateway_update_succeeded_title">Шлюз оновлено</string>
+    <string name="settings_gateway_update_succeeded_message">Ваш шлюз знову в мережі на версії v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Потрібен перезапуск</string>
+    <string name="settings_gateway_update_manual_restart_message">Шлюз v%1$s встановлено. Перезапустіть шлюз на комп’ютері, щоб завершити.</string>
+    <string name="settings_gateway_update_error_apply">Не вдалося оновити шлюз.</string>
+    <string name="settings_gateway_update_error_timeout">Шлюз не повернувся в мережу вчасно. Перевірте linebreak service status на комп’ютері.</string>
 </resources>

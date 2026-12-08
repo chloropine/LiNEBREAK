@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">다운로드한 파일이 검증에 실패했습니다.</string>
     <string name="settings_update_error_permission">설치 권한이 허용되지 않았습니다.</string>
     <string name="settings_update_error_install">Android 설치 프로그램을 열 수 없습니다.</string>
+    <string name="settings_gateway_update_row_title">게이트웨이 업데이트</string>
+    <string name="settings_gateway_update_up_to_date_message">게이트웨이 v%1$s 버전이 최신 버전입니다.</string>
+    <string name="settings_gateway_update_action">게이트웨이 업데이트</string>
+    <string name="settings_gateway_update_unsupported_title">원격 업데이트 사용 불가</string>
+    <string name="settings_gateway_update_unsupported_message">이 게이트웨이를 업그레이드하려면 컴퓨터에서 linebreak update 명령을 실행하세요.</string>
+    <string name="settings_gateway_update_active_sessions_title">활성 세션 실행 중</string>
+    <string name="settings_gateway_update_active_sessions_message">게이트웨이를 다시 시작하면 실행 중인 에이전트 세션이 중단됩니다. 계속할까요?</string>
+    <string name="settings_gateway_update_continue_action">업데이트 및 재시작</string>
+    <string name="settings_gateway_update_updating">게이트웨이 업데이트 중…</string>
+    <string name="settings_gateway_update_updating_message">게이트웨이에서 v%1$s 버전을 다운로드하고 검증하는 중입니다.</string>
+    <string name="settings_gateway_update_restarting">게이트웨이 재시작 중…</string>
+    <string name="settings_gateway_update_restarting_message">게이트웨이가 다시 온라인 상태가 되기를 기다리는 중입니다.</string>
+    <string name="settings_gateway_update_succeeded_title">게이트웨이 업데이트 완료</string>
+    <string name="settings_gateway_update_succeeded_message">게이트웨이가 v%1$s 버전으로 다시 온라인 상태가 되었습니다.</string>
+    <string name="settings_gateway_update_manual_restart_title">재시작 필요</string>
+    <string name="settings_gateway_update_manual_restart_message">게이트웨이 v%1$s 버전이 설치되었습니다. 완료하려면 컴퓨터에서 게이트웨이를 다시 시작하세요.</string>
+    <string name="settings_gateway_update_error_apply">게이트웨이를 업데이트할 수 없습니다.</string>
+    <string name="settings_gateway_update_error_timeout">게이트웨이가 시간 내에 다시 온라인 상태가 되지 않았습니다. 컴퓨터에서 linebreak service status 명령을 확인하세요.</string>
 </resources>

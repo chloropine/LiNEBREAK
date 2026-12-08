@@ -90,7 +90,7 @@ class WireRequestTests {
                 assertTrue(!request.header("X-LiNEBREAK-Req").isNullOrEmpty())
                 assertEquals("experimental-media-uri", request.header("X-LiNEBREAK-Capabilities"))
             }
-            for (path in listOf("/api/event", "/api/info", "/auth/connect/example", "/api/experimental/push")) {
+            for (path in listOf("/api/event", "/api/info", "/auth/connect/example", "/api/experimental/push", "/api/update")) {
                 val request = server.authorize(okhttp3.Request.Builder().url(server.endpoint(path)!!)).build()
                 assertNull(request.header(LiNEBREAKServer.HARNESS_HEADER))
             }
@@ -110,6 +110,52 @@ class WireRequestTests {
             assertEquals("/api/session/ses_1/model", request.path)
             assertEquals("codex", request.header(LiNEBREAKServer.HARNESS_HEADER))
             assertEquals(json("""{"model":{"id":"gpt","providerID":"codex","variant":"xhigh"}}"""), request.json())
+        }
+    }
+
+    @Test
+    fun gatewayUpdateEndpointsOmitHarnessHeaderAndEncodeBody() = runTest {
+        withFixture(WireFixture { request ->
+            when (request.route) {
+                "GET /api/update" -> Reply.Json(
+                    200,
+                    """{"current":"0.2.0","latest":"0.3.0","updateAvailable":true,"canSelfUpdate":true,"restartMode":"systemd","inProgress":false,"activeSessions":1,"notes":"Highlights"}""",
+                )
+                "POST /api/update" -> Reply.Json(
+                    200,
+                    """{"updated":true,"from":"0.2.0","to":"0.3.0","restarting":true,"restartMode":"systemd","pid":4242}""",
+                )
+                "GET /api/info" -> Reply.Json(
+                    200,
+                    """{"version":"0.3.0","pid":5151,"urls":[],"paths":{"tmp":"/tmp"}}""",
+                )
+                else -> Reply.status(404)
+            }
+        }) { fixture ->
+            val server = fixture.server.copy(harnessID = "codex")
+            val client = LiNEBREAKClient.liveValue
+
+            val status = client.gatewayUpdateStatus(server, true)
+            assertEquals("0.2.0", status.current)
+            assertEquals("0.3.0", status.latest)
+            assertTrue(status.updateAvailable)
+            assertTrue(status.canSelfUpdate)
+            assertEquals(1, status.activeSessions)
+            assertEquals("Highlights", status.notes)
+
+            val applied = client.applyGatewayUpdate(server, true)
+            assertTrue(applied.updated)
+            assertTrue(applied.restarting)
+            assertEquals("0.3.0", applied.to)
+            assertEquals(4242L, applied.pid)
+
+            val info = client.serverInfo(server)
+            assertEquals("0.3.0", info.version)
+            assertEquals(5151L, info.pid)
+
+            assertEquals(listOf(null, null, null), fixture.requests.map { it.header(LiNEBREAKServer.HARNESS_HEADER) })
+            assertEquals("refresh=true", fixture.requests[0].query)
+            assertEquals(json("""{"allowActiveSessions":true}"""), fixture.requests[1].json())
         }
     }
 

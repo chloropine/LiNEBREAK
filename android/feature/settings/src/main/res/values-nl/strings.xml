@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Het gedownloade bestand is niet door de controle gekomen.</string>
     <string name="settings_update_error_permission">Installatietoestemming is niet verleend.</string>
     <string name="settings_update_error_install">Kan het Android-installatieprogramma niet openen.</string>
+    <string name="settings_gateway_update_row_title">Gateway-update</string>
+    <string name="settings_gateway_update_up_to_date_message">Gateway v%1$s is de nieuwste versie.</string>
+    <string name="settings_gateway_update_action">Gateway bijwerken</string>
+    <string name="settings_gateway_update_unsupported_title">Update op afstand niet beschikbaar</string>
+    <string name="settings_gateway_update_unsupported_message">Voer linebreak update uit op je computer om deze gateway bij te werken.</string>
+    <string name="settings_gateway_update_active_sessions_title">Actieve sessie bezig</string>
+    <string name="settings_gateway_update_active_sessions_message">Het herstarten van de gateway onderbreekt actieve agentsessies. Toch doorgaan?</string>
+    <string name="settings_gateway_update_continue_action">Bijwerken en herstarten</string>
+    <string name="settings_gateway_update_updating">Gateway bijwerken…</string>
+    <string name="settings_gateway_update_updating_message">v%1$s wordt gedownload en geverifieerd op je gateway.</string>
+    <string name="settings_gateway_update_restarting">Gateway herstarten…</string>
+    <string name="settings_gateway_update_restarting_message">Wachten tot de gateway weer online is.</string>
+    <string name="settings_gateway_update_succeeded_title">Gateway bijgewerkt</string>
+    <string name="settings_gateway_update_succeeded_message">Je gateway is weer online op v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Herstart vereist</string>
+    <string name="settings_gateway_update_manual_restart_message">Gateway v%1$s is geïnstalleerd. Herstart de gateway op je computer om te voltooien.</string>
+    <string name="settings_gateway_update_error_apply">Kan de gateway niet bijwerken.</string>
+    <string name="settings_gateway_update_error_timeout">De gateway kwam niet op tijd weer online. Controleer linebreak service status op je computer.</string>
 </resources>

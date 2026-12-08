@@ -139,6 +139,7 @@ pub fn router(g: Gateway) -> Router {
         .route_layer(middleware::from_fn(scope));
     let protected = scoped
         .merge(crate::push::routes())
+        .merge(crate::update::routes())
         .route("/api/info", get(info))
         .route("/api/harnesses", get(harnesses))
         .route("/api/event", get(events))
@@ -247,21 +248,29 @@ async fn default_model(
 
 async fn events(State(g): State<Gateway>) -> Api<Response> {
     let rx = g.run(|c| Ok(c.events.subscribe())).await?;
+    let stop = g.shutdown.subscribe();
     let cadence = Duration::from_secs(15);
     let mut timer = interval_at(Instant::now() + cadence, cadence);
     timer.set_missed_tick_behavior(MissedTickBehavior::Skip);
-    let feed = stream::unfold((true, rx, timer), |(first, mut rx, mut timer)| async move {
-        let bytes = if first {
-            Bytes::from_static(b"data: {\"type\":\"server.connected\"}\n\n")
-        } else {
-            tokio::select! {
-                biased;
-                _=timer.tick()=>Bytes::from_static(b": heartbeat\n\n"),
-                event=rx.recv()=>Bytes::from(format!("data: {}\n\n",event.ok()?)),
+    let feed = stream::unfold(
+        (true, rx, timer, stop),
+        |(first, mut rx, mut timer, mut stop)| async move {
+            if *stop.borrow() {
+                return None;
             }
-        };
-        Some((Ok::<_, Infallible>(bytes), (false, rx, timer)))
-    });
+            let bytes = if first {
+                Bytes::from_static(b"data: {\"type\":\"server.connected\"}\n\n")
+            } else {
+                tokio::select! {
+                    biased;
+                    _=stop.changed()=>return None,
+                    _=timer.tick()=>Bytes::from_static(b": heartbeat\n\n"),
+                    event=rx.recv()=>Bytes::from(format!("data: {}\n\n",event.ok()?)),
+                }
+            };
+            Some((Ok::<_, Infallible>(bytes), (false, rx, timer, stop)))
+        },
+    );
     Ok((
         [
             (header::CONTENT_TYPE, "text/event-stream"),

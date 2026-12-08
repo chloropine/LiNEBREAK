@@ -221,4 +221,22 @@
     <string name="settings_update_error_checksum">O arquivo baixado falhou na verificação.</string>
     <string name="settings_update_error_permission">A permissão de instalação não foi concedida.</string>
     <string name="settings_update_error_install">Não foi possível abrir o instalador do Android.</string>
+    <string name="settings_gateway_update_row_title">Atualização do gateway</string>
+    <string name="settings_gateway_update_up_to_date_message">O gateway v%1$s é a versão mais recente.</string>
+    <string name="settings_gateway_update_action">Atualizar gateway</string>
+    <string name="settings_gateway_update_unsupported_title">Atualização remota indisponível</string>
+    <string name="settings_gateway_update_unsupported_message">Execute linebreak update no seu computador para atualizar este gateway.</string>
+    <string name="settings_gateway_update_active_sessions_title">Sessão ativa em andamento</string>
+    <string name="settings_gateway_update_active_sessions_message">Reiniciar o gateway vai interromper as sessões ativas de agentes. Continuar mesmo assim?</string>
+    <string name="settings_gateway_update_continue_action">Atualizar e reiniciar</string>
+    <string name="settings_gateway_update_updating">Atualizando gateway…</string>
+    <string name="settings_gateway_update_updating_message">Baixando e verificando a v%1$s no seu gateway.</string>
+    <string name="settings_gateway_update_restarting">Reiniciando gateway…</string>
+    <string name="settings_gateway_update_restarting_message">Aguardando o gateway voltar a ficar online.</string>
+    <string name="settings_gateway_update_succeeded_title">Gateway atualizado</string>
+    <string name="settings_gateway_update_succeeded_message">Seu gateway voltou a ficar online na v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Reinicialização necessária</string>
+    <string name="settings_gateway_update_manual_restart_message">O gateway v%1$s foi instalado. Reinicie o gateway no seu computador para concluir.</string>
+    <string name="settings_gateway_update_error_apply">Não foi possível atualizar o gateway.</string>
+    <string name="settings_gateway_update_error_timeout">O gateway não voltou a ficar online a tempo. Verifique linebreak service status no seu computador.</string>
 </resources>

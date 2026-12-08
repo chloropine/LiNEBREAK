@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">የወረደው ፋይል ማረጋገጫውን አላለፈም።</string>
     <string name="settings_update_error_permission">የመጫን ፈቃድ አልተሰጠም።</string>
     <string name="settings_update_error_install">የAndroid ጫኚውን መክፈት አልተቻለም።</string>
+    <string name="settings_gateway_update_row_title">የጌትዌይ ዝማኔ</string>
+    <string name="settings_gateway_update_up_to_date_message">ጌትዌይ v%1$s የቅርብ ጊዜው ስሪት ነው።</string>
+    <string name="settings_gateway_update_action">ጌትዌይን አዘምን</string>
+    <string name="settings_gateway_update_unsupported_title">የርቀት ዝማኔ አይገኝም</string>
+    <string name="settings_gateway_update_unsupported_message">ይህን ጌትዌይ ለማዘመን በኮምፒውተርዎ ላይ linebreak update ያሂዱ።</string>
+    <string name="settings_gateway_update_active_sessions_title">ንቁ ክፍለ ጊዜ እየሰራ ነው</string>
+    <string name="settings_gateway_update_active_sessions_message">ጌትዌይን እንደገና ማስጀመር ንቁ የወኪል ክፍለ ጊዜዎችን ያቋርጣል። ለማንኛውም ይቀጥሉ?</string>
+    <string name="settings_gateway_update_continue_action">አዘምንና እንደገና አስጀምር</string>
+    <string name="settings_gateway_update_updating">ጌትዌይን በማዘመን ላይ…</string>
+    <string name="settings_gateway_update_updating_message">v%1$s በጌትዌይዎ ላይ እየወረደ እና እየተረጋገጠ ነው።</string>
+    <string name="settings_gateway_update_restarting">ጌትዌይን እንደገና በማስጀመር ላይ…</string>
+    <string name="settings_gateway_update_restarting_message">ጌትዌይ ተመልሶ መስመር ላይ እስኪገባ በመጠበቅ ላይ።</string>
+    <string name="settings_gateway_update_succeeded_title">ጌትዌይ ተዘምኗል</string>
+    <string name="settings_gateway_update_succeeded_message">ጌትዌይዎ በv%1$s ተመልሶ መስመር ላይ ገብቷል።</string>
+    <string name="settings_gateway_update_manual_restart_title">እንደገና ማስጀመር ያስፈልጋል</string>
+    <string name="settings_gateway_update_manual_restart_message">ጌትዌይ v%1$s ተጭኗል። ለመጨረስ ጌትዌይን በኮምፒውተርዎ ላይ እንደገና ያስጀምሩ።</string>
+    <string name="settings_gateway_update_error_apply">ጌትዌይን ማዘመን አልተቻለም።</string>
+    <string name="settings_gateway_update_error_timeout">ጌትዌይ በጊዜው መስመር ላይ አልተመለሰም። በኮምፒውተርዎ ላይ linebreak service status ያረጋግጡ።</string>
 </resources>

@@ -393,6 +393,22 @@ pub async fn restart_if_running(
     Ok(None)
 }
 
+/// Returns true only when this exact process is the active MainPID of `linebreak.service`.
+pub async fn is_current_process_managed() -> bool {
+    let pid = std::process::id();
+    query_state()
+        .await
+        .ok()
+        .flatten()
+        .is_some_and(|state| state.exit_code() == 0 && state.pid == Some(pid))
+}
+
+/// Requests a non-blocking systemd restart so the gateway can finish flushing its HTTP response
+/// before systemd stops this process and starts the newly installed binary.
+pub async fn restart_nonblocking() -> Result<()> {
+    checked(&["restart", "--no-block", UNIT]).await
+}
+
 async fn readiness(config: Option<PathBuf>, state: &State, started: Instant) -> Result<()> {
     let gateway = LocalGateway::from_config(&gateway_config(config, state.pid)?)?;
     let mut pid = state.pid;

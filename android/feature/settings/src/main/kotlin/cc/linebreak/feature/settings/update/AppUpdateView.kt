@@ -444,7 +444,7 @@ private fun AppUpdateContent(
 }
 
 @Composable
-private fun ReleaseNotesBox(notes: String) {
+internal fun ReleaseNotesBox(notes: String) {
     if (notes.isBlank()) return
     val colors = LiNEBREAKTheme.colors
     val scroll = rememberScrollState()

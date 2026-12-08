@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Die heruntergeladene Datei konnte nicht verifiziert werden.</string>
     <string name="settings_update_error_permission">Die Installationsberechtigung wurde nicht erteilt.</string>
     <string name="settings_update_error_install">Das Android-Installationsprogramm konnte nicht geöffnet werden.</string>
+    <string name="settings_gateway_update_row_title">Gateway-Update</string>
+    <string name="settings_gateway_update_up_to_date_message">Gateway v%1$s ist die neueste Version.</string>
+    <string name="settings_gateway_update_action">Gateway aktualisieren</string>
+    <string name="settings_gateway_update_unsupported_title">Remote-Update nicht verfügbar</string>
+    <string name="settings_gateway_update_unsupported_message">Führe linebreak update auf deinem Computer aus, um dieses Gateway zu aktualisieren.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktive Sitzung läuft</string>
+    <string name="settings_gateway_update_active_sessions_message">Ein Neustart des Gateways unterbricht aktive Agenten-Sitzungen. Trotzdem fortfahren?</string>
+    <string name="settings_gateway_update_continue_action">Aktualisieren &amp; neu starten</string>
+    <string name="settings_gateway_update_updating">Gateway wird aktualisiert…</string>
+    <string name="settings_gateway_update_updating_message">v%1$s wird auf deinem Gateway geladen und geprüft.</string>
+    <string name="settings_gateway_update_restarting">Gateway wird neu gestartet…</string>
+    <string name="settings_gateway_update_restarting_message">Warte darauf, dass das Gateway wieder online ist.</string>
+    <string name="settings_gateway_update_succeeded_title">Gateway aktualisiert</string>
+    <string name="settings_gateway_update_succeeded_message">Dein Gateway ist mit v%1$s wieder online.</string>
+    <string name="settings_gateway_update_manual_restart_title">Neustart erforderlich</string>
+    <string name="settings_gateway_update_manual_restart_message">Gateway v%1$s wurde installiert. Starte das Gateway auf deinem Computer neu, um abzuschließen.</string>
+    <string name="settings_gateway_update_error_apply">Das Gateway konnte nicht aktualisiert werden.</string>
+    <string name="settings_gateway_update_error_timeout">Das Gateway war nicht rechtzeitig wieder online. Prüfe linebreak service status auf deinem Computer.</string>
 </resources>

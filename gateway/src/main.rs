@@ -166,6 +166,31 @@ async fn serve(path: PathBuf, enable_mock: bool) -> Result<()> {
         .context("cannot bind LiNEBREAK listener")?;
     tracing::info!(address=%listener.local_addr()?,"LiNEBREAK listening");
     update::spawn_startup_check(Some(update_config));
-    axum::serve(listener, http::router(gateway)).await?;
+    let mut shutdown_rx = gateway.shutdown.subscribe();
+    let mut server = Box::pin(std::future::IntoFuture::into_future(
+        axum::serve(listener, http::router(gateway.clone())).with_graceful_shutdown(async move {
+            let _ = shutdown_rx.wait_for(|v| *v).await;
+        }),
+    ));
+    let mut drain_rx = gateway.shutdown.subscribe();
+    tokio::select! {
+        res = &mut server => {
+            res?;
+        }
+        _ = drain_rx.wait_for(|v| *v) => {
+            let _ = tokio::time::timeout(std::time::Duration::from_millis(1500), &mut server).await;
+        }
+    }
+    drop(server);
+    let reexec = gateway.reexec.lock().ok().and_then(|mut slot| slot.take());
+    drop(gateway);
+    if let Some(executable) = reexec {
+        use std::os::unix::process::CommandExt;
+        tracing::info!(executable = %executable.display(), "Re-executing updated LiNEBREAK gateway");
+        let err = std::process::Command::new(&executable)
+            .args(std::env::args_os().skip(1))
+            .exec();
+        return Err(anyhow::Error::new(err).context("could not exec updated linebreak binary"));
+    }
     Ok(())
 }
