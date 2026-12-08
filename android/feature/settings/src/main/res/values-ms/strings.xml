@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">Fail yang dimuat turun gagal pengesahan.</string>
     <string name="settings_update_error_permission">Kebenaran pemasangan tidak diberikan.</string>
     <string name="settings_update_error_install">Tidak dapat membuka pemasang Android.</string>
+    <string name="settings_gateway_update_row_title">Kemas Kini Gerbang</string>
+    <string name="settings_gateway_update_up_to_date_message">Gerbang v%1$s ialah versi terkini.</string>
+    <string name="settings_gateway_update_action">Kemas Kini Gerbang</string>
+    <string name="settings_gateway_update_unsupported_title">Kemas Kini Jauh Tidak Tersedia</string>
+    <string name="settings_gateway_update_unsupported_message">Jalankan linebreak update pada komputer anda untuk menaik taraf gerbang ini.</string>
+    <string name="settings_gateway_update_active_sessions_title">Sesi Aktif Sedang Berjalan</string>
+    <string name="settings_gateway_update_active_sessions_message">Memulakan semula gerbang akan mengganggu sesi ejen yang aktif. Teruskan juga?</string>
+    <string name="settings_gateway_update_continue_action">Kemas Kini &amp; Mula Semula</string>
+    <string name="settings_gateway_update_updating">Mengemas kini gerbang…</string>
+    <string name="settings_gateway_update_updating_message">Memuat turun dan mengesahkan v%1$s pada gerbang anda.</string>
+    <string name="settings_gateway_update_restarting">Memulakan semula gerbang…</string>
+    <string name="settings_gateway_update_restarting_message">Menunggu gerbang kembali dalam talian.</string>
+    <string name="settings_gateway_update_succeeded_title">Gerbang Dikemas Kini</string>
+    <string name="settings_gateway_update_succeeded_message">Gerbang anda kembali dalam talian pada v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Mula Semula Diperlukan</string>
+    <string name="settings_gateway_update_manual_restart_message">Gerbang v%1$s telah dipasang. Mulakan semula gerbang pada komputer anda untuk selesai.</string>
+    <string name="settings_gateway_update_error_apply">Tidak dapat mengemas kini gerbang.</string>
+    <string name="settings_gateway_update_error_timeout">Gerbang tidak kembali dalam talian tepat pada masanya. Semak linebreak service status pada komputer anda.</string>
 </resources>

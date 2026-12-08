@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Ladattu tiedosto ei läpäissyt tarkistusta.</string>
     <string name="settings_update_error_permission">Asennuslupaa ei myönnetty.</string>
     <string name="settings_update_error_install">Androidin asennusohjelmaa ei voitu avata.</string>
+    <string name="settings_gateway_update_row_title">Yhdyskäytävän päivitys</string>
+    <string name="settings_gateway_update_up_to_date_message">Yhdyskäytävä v%1$s on uusin versio.</string>
+    <string name="settings_gateway_update_action">Päivitä yhdyskäytävä</string>
+    <string name="settings_gateway_update_unsupported_title">Etäpäivitys ei ole käytettävissä</string>
+    <string name="settings_gateway_update_unsupported_message">Päivitä tämä yhdyskäytävä suorittamalla tietokoneellasi linebreak update.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktiivinen istunto käynnissä</string>
+    <string name="settings_gateway_update_active_sessions_message">Yhdyskäytävän uudelleenkäynnistys keskeyttää aktiiviset agentti-istunnot. Jatketaanko silti?</string>
+    <string name="settings_gateway_update_continue_action">Päivitä ja käynnistä uudelleen</string>
+    <string name="settings_gateway_update_updating">Päivitetään yhdyskäytävää…</string>
+    <string name="settings_gateway_update_updating_message">Ladataan ja vahvistetaan versiota v%1$s yhdyskäytävälläsi.</string>
+    <string name="settings_gateway_update_restarting">Käynnistetään yhdyskäytävää uudelleen…</string>
+    <string name="settings_gateway_update_restarting_message">Odotetaan yhdyskäytävän paluuta verkkoon.</string>
+    <string name="settings_gateway_update_succeeded_title">Yhdyskäytävä päivitetty</string>
+    <string name="settings_gateway_update_succeeded_message">Yhdyskäytäväsi on taas verkossa versiolla v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Uudelleenkäynnistys vaaditaan</string>
+    <string name="settings_gateway_update_manual_restart_message">Yhdyskäytävä v%1$s asennettiin. Viimeistele käynnistämällä yhdyskäytävä uudelleen tietokoneellasi.</string>
+    <string name="settings_gateway_update_error_apply">Yhdyskäytävää ei voitu päivittää.</string>
+    <string name="settings_gateway_update_error_timeout">Yhdyskäytävä ei palannut verkkoon ajoissa. Tarkista tietokoneellasi linebreak service status.</string>
 </resources>

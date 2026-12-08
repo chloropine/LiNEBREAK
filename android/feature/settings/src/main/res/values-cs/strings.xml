@@ -223,4 +223,22 @@
     <string name="settings_update_error_checksum">Stažený soubor neprošel ověřením.</string>
     <string name="settings_update_error_permission">Oprávnění k instalaci nebylo uděleno.</string>
     <string name="settings_update_error_install">Nepodařilo se otevřít instalátor Androidu.</string>
+    <string name="settings_gateway_update_row_title">Aktualizace brány</string>
+    <string name="settings_gateway_update_up_to_date_message">Brána v%1$s je nejnovější verze.</string>
+    <string name="settings_gateway_update_action">Aktualizovat bránu</string>
+    <string name="settings_gateway_update_unsupported_title">Vzdálená aktualizace není dostupná</string>
+    <string name="settings_gateway_update_unsupported_message">Spusťte na počítači linebreak update a tuto bránu aktualizujte.</string>
+    <string name="settings_gateway_update_active_sessions_title">Probíhá aktivní relace</string>
+    <string name="settings_gateway_update_active_sessions_message">Restartování brány přeruší aktivní relace agentů. Přesto pokračovat?</string>
+    <string name="settings_gateway_update_continue_action">Aktualizovat a restartovat</string>
+    <string name="settings_gateway_update_updating">Aktualizuje se brána…</string>
+    <string name="settings_gateway_update_updating_message">Stahuje a ověřuje se v%1$s na vaší bráně.</string>
+    <string name="settings_gateway_update_restarting">Restartuje se brána…</string>
+    <string name="settings_gateway_update_restarting_message">Čekání, až bude brána znovu online.</string>
+    <string name="settings_gateway_update_succeeded_title">Brána aktualizována</string>
+    <string name="settings_gateway_update_succeeded_message">Vaše brána je znovu online ve verzi v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Vyžadován restart</string>
+    <string name="settings_gateway_update_manual_restart_message">Brána v%1$s byla nainstalována. Dokončete restartováním brány na počítači.</string>
+    <string name="settings_gateway_update_error_apply">Bránu se nepodařilo aktualizovat.</string>
+    <string name="settings_gateway_update_error_timeout">Brána nebyla včas znovu online. Zkontrolujte linebreak service status na počítači.</string>
 </resources>

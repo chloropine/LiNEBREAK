@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">ไฟล์ที่ดาวน์โหลดไม่ผ่านการตรวจสอบความถูกต้อง</string>
     <string name="settings_update_error_permission">ไม่ได้รับอนุญาตสิทธิ์การติดตั้ง</string>
     <string name="settings_update_error_install">ไม่สามารถเปิดตัวติดตั้งของ Android ได้</string>
+    <string name="settings_gateway_update_row_title">อัปเดตเกตเวย์</string>
+    <string name="settings_gateway_update_up_to_date_message">เกตเวย์ v%1$s เป็นเวอร์ชันล่าสุดแล้ว</string>
+    <string name="settings_gateway_update_action">อัปเดตเกตเวย์</string>
+    <string name="settings_gateway_update_unsupported_title">ไม่สามารถอัปเดตระยะไกลได้</string>
+    <string name="settings_gateway_update_unsupported_message">รัน linebreak update บนคอมพิวเตอร์ของคุณเพื่ออัปเกรดเกตเวย์นี้</string>
+    <string name="settings_gateway_update_active_sessions_title">มีเซสชันที่กำลังทำงานอยู่</string>
+    <string name="settings_gateway_update_active_sessions_message">การรีสตาร์ตเกตเวย์จะหยุดเซสชันเอเจนต์ที่กำลังทำงานอยู่ ดำเนินการต่อหรือไม่?</string>
+    <string name="settings_gateway_update_continue_action">อัปเดตและรีสตาร์ต</string>
+    <string name="settings_gateway_update_updating">กำลังอัปเดตเกตเวย์…</string>
+    <string name="settings_gateway_update_updating_message">กำลังดาวน์โหลดและตรวจสอบ v%1$s บนเกตเวย์ของคุณ</string>
+    <string name="settings_gateway_update_restarting">กำลังรีสตาร์ตเกตเวย์…</string>
+    <string name="settings_gateway_update_restarting_message">กำลังรอให้เกตเวย์กลับมาออนไลน์</string>
+    <string name="settings_gateway_update_succeeded_title">อัปเดตเกตเวย์แล้ว</string>
+    <string name="settings_gateway_update_succeeded_message">เกตเวย์ของคุณกลับมาออนไลน์แล้วในเวอร์ชัน v%1$s</string>
+    <string name="settings_gateway_update_manual_restart_title">ต้องรีสตาร์ต</string>
+    <string name="settings_gateway_update_manual_restart_message">ติดตั้งเกตเวย์ v%1$s แล้ว รีสตาร์ตเกตเวย์บนคอมพิวเตอร์ของคุณเพื่อเสร็จสิ้น</string>
+    <string name="settings_gateway_update_error_apply">ไม่สามารถอัปเดตเกตเวย์ได้</string>
+    <string name="settings_gateway_update_error_timeout">เกตเวย์ไม่กลับมาออนไลน์ภายในเวลาที่กำหนด ตรวจสอบ linebreak service status บนคอมพิวเตอร์ของคุณ</string>
 </resources>

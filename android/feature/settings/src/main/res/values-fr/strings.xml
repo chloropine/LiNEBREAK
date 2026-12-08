@@ -221,4 +221,22 @@
     <string name="settings_update_error_checksum">Le fichier téléchargé a échoué à la vérification.</string>
     <string name="settings_update_error_permission">L’autorisation d’installation n’a pas été accordée.</string>
     <string name="settings_update_error_install">Impossible d’ouvrir l’installateur Android.</string>
+    <string name="settings_gateway_update_row_title">Mise à jour de la passerelle</string>
+    <string name="settings_gateway_update_up_to_date_message">La passerelle v%1$s est la dernière version.</string>
+    <string name="settings_gateway_update_action">Mettre à jour la passerelle</string>
+    <string name="settings_gateway_update_unsupported_title">Mise à jour à distance indisponible</string>
+    <string name="settings_gateway_update_unsupported_message">Exécutez linebreak update sur votre ordinateur pour mettre à niveau cette passerelle.</string>
+    <string name="settings_gateway_update_active_sessions_title">Session active en cours</string>
+    <string name="settings_gateway_update_active_sessions_message">Redémarrer la passerelle interrompra les sessions d’agent actives. Continuer quand même ?</string>
+    <string name="settings_gateway_update_continue_action">Mettre à jour et redémarrer</string>
+    <string name="settings_gateway_update_updating">Mise à jour de la passerelle…</string>
+    <string name="settings_gateway_update_updating_message">Téléchargement et vérification de v%1$s sur votre passerelle.</string>
+    <string name="settings_gateway_update_restarting">Redémarrage de la passerelle…</string>
+    <string name="settings_gateway_update_restarting_message">En attente du retour en ligne de la passerelle.</string>
+    <string name="settings_gateway_update_succeeded_title">Passerelle mise à jour</string>
+    <string name="settings_gateway_update_succeeded_message">Votre passerelle est de nouveau en ligne en v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Redémarrage requis</string>
+    <string name="settings_gateway_update_manual_restart_message">La passerelle v%1$s a été installée. Redémarrez la passerelle sur votre ordinateur pour terminer.</string>
+    <string name="settings_gateway_update_error_apply">Impossible de mettre à jour la passerelle.</string>
+    <string name="settings_gateway_update_error_timeout">La passerelle n’est pas revenue en ligne à temps. Vérifiez linebreak service status sur votre ordinateur.</string>
 </resources>

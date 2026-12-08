@@ -223,4 +223,22 @@
     <string name="settings_update_error_checksum">Preverjanje prenesene datoteke ni uspelo.</string>
     <string name="settings_update_error_permission">Dovoljenje za namestitev ni bilo odobreno.</string>
     <string name="settings_update_error_install">Namestitvenega programa za Android ni bilo mogoče odpreti.</string>
+    <string name="settings_gateway_update_row_title">Posodobitev prehoda</string>
+    <string name="settings_gateway_update_up_to_date_message">Prehod v%1$s je najnovejša različica.</string>
+    <string name="settings_gateway_update_action">Posodobi prehod</string>
+    <string name="settings_gateway_update_unsupported_title">Oddaljena posodobitev ni na voljo</string>
+    <string name="settings_gateway_update_unsupported_message">Za nadgradnjo tega prehoda v računalniku zaženite linebreak update.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktivna seja teče</string>
+    <string name="settings_gateway_update_active_sessions_message">Ponovni zagon prehoda bo prekinil aktivne seje agentov. Vseeno nadaljujete?</string>
+    <string name="settings_gateway_update_continue_action">Posodobi in znova zaženi</string>
+    <string name="settings_gateway_update_updating">Posodabljanje prehoda…</string>
+    <string name="settings_gateway_update_updating_message">Prenašanje in preverjanje različice v%1$s na vašem prehodu.</string>
+    <string name="settings_gateway_update_restarting">Ponovni zagon prehoda…</string>
+    <string name="settings_gateway_update_restarting_message">Čakanje, da bo prehod spet povezan.</string>
+    <string name="settings_gateway_update_succeeded_title">Prehod posodobljen</string>
+    <string name="settings_gateway_update_succeeded_message">Vaš prehod je spet povezan z različico v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Potreben je ponovni zagon</string>
+    <string name="settings_gateway_update_manual_restart_message">Prehod v%1$s je bil nameščen. Za dokončanje znova zaženite prehod v računalniku.</string>
+    <string name="settings_gateway_update_error_apply">Prehoda ni bilo mogoče posodobiti.</string>
+    <string name="settings_gateway_update_error_timeout">Prehod se ni pravočasno vrnil na splet. V računalniku preverite linebreak service status.</string>
 </resources>

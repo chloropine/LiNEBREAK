@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">已下載的檔案未通過驗證。</string>
     <string name="settings_update_error_permission">未授予安裝權限。</string>
     <string name="settings_update_error_install">無法開啟 Android 安裝程式。</string>
+    <string name="settings_gateway_update_row_title">閘道更新</string>
+    <string name="settings_gateway_update_up_to_date_message">閘道 v%1$s 已是最新版本。</string>
+    <string name="settings_gateway_update_action">更新閘道</string>
+    <string name="settings_gateway_update_unsupported_title">無法遠端更新</string>
+    <string name="settings_gateway_update_unsupported_message">請在電腦上執行 linebreak update 以升級此閘道。</string>
+    <string name="settings_gateway_update_active_sessions_title">有進行中的工作階段</string>
+    <string name="settings_gateway_update_active_sessions_message">重新啟動閘道會中斷正在執行的代理程式工作階段。仍要繼續嗎？</string>
+    <string name="settings_gateway_update_continue_action">更新並重新啟動</string>
+    <string name="settings_gateway_update_updating">正在更新閘道…</string>
+    <string name="settings_gateway_update_updating_message">正在閘道上下載並驗證 v%1$s。</string>
+    <string name="settings_gateway_update_restarting">正在重新啟動閘道…</string>
+    <string name="settings_gateway_update_restarting_message">正在等待閘道重新上線。</string>
+    <string name="settings_gateway_update_succeeded_title">閘道已更新</string>
+    <string name="settings_gateway_update_succeeded_message">您的閘道已重新上線，目前版本為 v%1$s。</string>
+    <string name="settings_gateway_update_manual_restart_title">需要重新啟動</string>
+    <string name="settings_gateway_update_manual_restart_message">已安裝閘道 v%1$s。請在電腦上重新啟動閘道以完成更新。</string>
+    <string name="settings_gateway_update_error_apply">無法更新閘道。</string>
+    <string name="settings_gateway_update_error_timeout">閘道未能及時重新上線。請在電腦上檢查 linebreak service status。</string>
 </resources>

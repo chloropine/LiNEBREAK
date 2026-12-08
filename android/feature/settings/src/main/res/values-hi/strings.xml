@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">डाउनलोड की गई फ़ाइल सत्यापन में विफल रही।</string>
     <string name="settings_update_error_permission">इंस्टॉल अनुमति नहीं दी गई।</string>
     <string name="settings_update_error_install">Android इंस्टॉलर नहीं खुल सका।</string>
+    <string name="settings_gateway_update_row_title">गेटवे अपडेट</string>
+    <string name="settings_gateway_update_up_to_date_message">गेटवे v%1$s नवीनतम संस्करण है।</string>
+    <string name="settings_gateway_update_action">गेटवे अपडेट करें</string>
+    <string name="settings_gateway_update_unsupported_title">रिमोट अपडेट उपलब्ध नहीं</string>
+    <string name="settings_gateway_update_unsupported_message">इस गेटवे को अपग्रेड करने के लिए अपने कंप्यूटर पर linebreak update चलाएँ।</string>
+    <string name="settings_gateway_update_active_sessions_title">सक्रिय सत्र चल रहा है</string>
+    <string name="settings_gateway_update_active_sessions_message">गेटवे को पुनरारंभ करने से सक्रिय एजेंट सत्र बाधित हो जाएँगे। क्या फिर भी जारी रखें?</string>
+    <string name="settings_gateway_update_continue_action">अपडेट और पुनरारंभ करें</string>
+    <string name="settings_gateway_update_updating">गेटवे अपडेट हो रहा है…</string>
+    <string name="settings_gateway_update_updating_message">आपके गेटवे पर v%1$s डाउनलोड और सत्यापित हो रहा है।</string>
+    <string name="settings_gateway_update_restarting">गेटवे पुनरारंभ हो रहा है…</string>
+    <string name="settings_gateway_update_restarting_message">गेटवे के वापस ऑनलाइन आने की प्रतीक्षा हो रही है।</string>
+    <string name="settings_gateway_update_succeeded_title">गेटवे अपडेट हो गया</string>
+    <string name="settings_gateway_update_succeeded_message">आपका गेटवे v%1$s पर वापस ऑनलाइन आ गया है।</string>
+    <string name="settings_gateway_update_manual_restart_title">पुनरारंभ आवश्यक है</string>
+    <string name="settings_gateway_update_manual_restart_message">गेटवे v%1$s इंस्टॉल हो गया है। पूरा करने के लिए अपने कंप्यूटर पर गेटवे को पुनरारंभ करें।</string>
+    <string name="settings_gateway_update_error_apply">गेटवे अपडेट नहीं हो सका।</string>
+    <string name="settings_gateway_update_error_timeout">गेटवे समय पर वापस ऑनलाइन नहीं आया। अपने कंप्यूटर पर linebreak service status जाँचें।</string>
 </resources>

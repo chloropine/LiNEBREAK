@@ -221,4 +221,22 @@
     <string name="settings_update_error_checksum">Fișierul descărcat nu a trecut verificarea.</string>
     <string name="settings_update_error_permission">Permisiunea de instalare nu a fost acordată.</string>
     <string name="settings_update_error_install">Nu s-a putut deschide programul de instalare Android.</string>
+    <string name="settings_gateway_update_row_title">Actualizare gateway</string>
+    <string name="settings_gateway_update_up_to_date_message">Gateway v%1$s este cea mai recentă versiune.</string>
+    <string name="settings_gateway_update_action">Actualizează gateway-ul</string>
+    <string name="settings_gateway_update_unsupported_title">Actualizare la distanță indisponibilă</string>
+    <string name="settings_gateway_update_unsupported_message">Rulează linebreak update pe computerul tău pentru a actualiza acest gateway.</string>
+    <string name="settings_gateway_update_active_sessions_title">Sesiune activă în desfășurare</string>
+    <string name="settings_gateway_update_active_sessions_message">Repornirea gateway-ului va întrerupe sesiunile active ale agenților. Continui oricum?</string>
+    <string name="settings_gateway_update_continue_action">Actualizează și repornește</string>
+    <string name="settings_gateway_update_updating">Se actualizează gateway-ul…</string>
+    <string name="settings_gateway_update_updating_message">Se descarcă și se verifică v%1$s pe gateway-ul tău.</string>
+    <string name="settings_gateway_update_restarting">Se repornește gateway-ul…</string>
+    <string name="settings_gateway_update_restarting_message">Se așteaptă ca gateway-ul să revină online.</string>
+    <string name="settings_gateway_update_succeeded_title">Gateway actualizat</string>
+    <string name="settings_gateway_update_succeeded_message">Gateway-ul tău este din nou online pe v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Repornire necesară</string>
+    <string name="settings_gateway_update_manual_restart_message">Gateway v%1$s a fost instalat. Repornește gateway-ul pe computerul tău pentru a finaliza.</string>
+    <string name="settings_gateway_update_error_apply">Nu s-a putut actualiza gateway-ul.</string>
+    <string name="settings_gateway_update_error_timeout">Gateway-ul nu a revenit online la timp. Verifică linebreak service status pe computerul tău.</string>
 </resources>

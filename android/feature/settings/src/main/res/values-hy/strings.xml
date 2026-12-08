@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Ներբեռնված ֆայլը չանցավ ստուգումը։</string>
     <string name="settings_update_error_permission">Տեղադրման թույլտվությունը չի տրվել։</string>
     <string name="settings_update_error_install">Չհաջողվեց բացել Android տեղադրիչը։</string>
+    <string name="settings_gateway_update_row_title">Դարպասի թարմացում</string>
+    <string name="settings_gateway_update_up_to_date_message">Դարպաս v%1$s-ը վերջին տարբերակն է։</string>
+    <string name="settings_gateway_update_action">Թարմացնել դարպասը</string>
+    <string name="settings_gateway_update_unsupported_title">Հեռակա թարմացումն անհասանելի է</string>
+    <string name="settings_gateway_update_unsupported_message">Այս դարպասը թարմացնելու համար ձեր համակարգչում գործարկեք linebreak update։</string>
+    <string name="settings_gateway_update_active_sessions_title">Ակտիվ սեանս է ընթանում</string>
+    <string name="settings_gateway_update_active_sessions_message">Դարպասը վերագործարկելը կընդհատի գործակալի ակտիվ սեանսները։ Ամեն դեպքում շարունակե՞լ։</string>
+    <string name="settings_gateway_update_continue_action">Թարմացնել և վերագործարկել</string>
+    <string name="settings_gateway_update_updating">Դարպասը թարմացվում է…</string>
+    <string name="settings_gateway_update_updating_message">v%1$s-ը ներբեռնվում և ստուգվում է ձեր դարպասում։</string>
+    <string name="settings_gateway_update_restarting">Դարպասը վերագործարկվում է…</string>
+    <string name="settings_gateway_update_restarting_message">Սպասում ենք, որ դարպասը նորից առցանց դառնա։</string>
+    <string name="settings_gateway_update_succeeded_title">Դարպասը թարմացվեց</string>
+    <string name="settings_gateway_update_succeeded_message">Ձեր դարպասը կրկին առցանց է v%1$s տարբերակով։</string>
+    <string name="settings_gateway_update_manual_restart_title">Պահանջվում է վերագործարկում</string>
+    <string name="settings_gateway_update_manual_restart_message">Դարպաս v%1$s-ը տեղադրված է։ Ավարտելու համար վերագործարկեք դարպասը ձեր համակարգչում։</string>
+    <string name="settings_gateway_update_error_apply">Չհաջողվեց թարմացնել դարպասը։</string>
+    <string name="settings_gateway_update_error_timeout">Դարպասը ժամանակին չվերադարձավ առցանց։ Ստուգեք linebreak service status ձեր համակարգչում։</string>
 </resources>

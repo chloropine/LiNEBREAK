@@ -927,5 +927,64 @@ async fn serve_logs_cached_update_notice_on_startup() {
     assert!(saw_update, "missing update notice log:\n{seen}");
 }
 
+#[tokio::test]
+async fn update_endpoint_reports_cached_status_and_guards_active_sessions() {
+    let f = Fixture::new();
+    f.write(AUTH, MOCK, "http://127.0.0.1");
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs();
+    fs::write(
+        f.dir.path().join("update-check.json"),
+        json!({
+            "checked_at": now,
+            "latest": "99.0.0",
+            "notes": "Release highlights"
+        })
+        .to_string(),
+    )
+    .unwrap();
+    let s = f.start(true);
+
+    status(s.raw(Method::GET, "/api/update"), 401).await;
+    let info = json_body(s.get("/api/update")).await;
+    assert_eq!(info["current"], env!("CARGO_PKG_VERSION"));
+    assert_eq!(info["latest"], "99.0.0");
+    assert_eq!(info["updateAvailable"], true);
+    assert_eq!(info["canSelfUpdate"], true);
+    assert_eq!(info["restartMode"], "exec");
+    assert_eq!(info["inProgress"], false);
+    assert_eq!(info["activeSessions"], 0);
+    assert_eq!(info["notes"], "Release highlights");
+
+    let sid = json_body(
+        s.req(Method::POST, "/api/session")
+            .json(&json!({"id":"ses_busy","location":{"directory":f.root()}})),
+    )
+    .await["data"]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    status(
+        s.req(Method::POST, &format!("/api/session/{sid}/prompt"))
+            .json(&json!({"id":"m1","text":"slow"})),
+        204,
+    )
+    .await;
+
+    let busy = status(
+        s.req(Method::POST, "/api/update")
+            .json(&json!({"allowActiveSessions": false})),
+        409,
+    )
+    .await
+    .json::<Value>()
+    .await
+    .unwrap();
+    assert_eq!(busy["_tag"], "ActiveSessionsRunning");
+    assert_eq!(busy["activeSessions"], 1);
+}
+
 #[path = "acp/suite.rs"]
 mod acp;

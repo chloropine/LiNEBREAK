@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">ឯកសារដែលបានទាញយកមិនបានឆ្លងកាត់ការផ្ទៀងផ្ទាត់ទេ។</string>
     <string name="settings_update_error_permission">មិនបានផ្តល់ការអនុញ្ញាតដំឡើងទេ។</string>
     <string name="settings_update_error_install">មិនអាចបើកកម្មវិធីដំឡើង Android បានទេ។</string>
+    <string name="settings_gateway_update_row_title">ការធ្វើបច្ចុប្បន្នភាពច្រកផ្លូវ</string>
+    <string name="settings_gateway_update_up_to_date_message">ច្រកផ្លូវ v%1$s គឺជាកំណែចុងក្រោយបំផុត។</string>
+    <string name="settings_gateway_update_action">ធ្វើបច្ចុប្បន្នភាពច្រកផ្លូវ</string>
+    <string name="settings_gateway_update_unsupported_title">មិនអាចធ្វើបច្ចុប្បន្នភាពពីចម្ងាយបានទេ</string>
+    <string name="settings_gateway_update_unsupported_message">ដំណើរការ linebreak update នៅលើកុំព្យូទ័ររបស់អ្នក ដើម្បីដំឡើងកំណែច្រកផ្លូវនេះ។</string>
+    <string name="settings_gateway_update_active_sessions_title">មានវគ្គកំពុងដំណើរការ</string>
+    <string name="settings_gateway_update_active_sessions_message">ការចាប់ផ្តើមច្រកផ្លូវឡើងវិញនឹងរំខានដល់វគ្គភ្នាក់ងារដែលកំពុងដំណើរការ។ បន្តទៀតឬ?</string>
+    <string name="settings_gateway_update_continue_action">ធ្វើបច្ចុប្បន្នភាព និងចាប់ផ្តើមឡើងវិញ</string>
+    <string name="settings_gateway_update_updating">កំពុងធ្វើបច្ចុប្បន្នភាពច្រកផ្លូវ…</string>
+    <string name="settings_gateway_update_updating_message">កំពុងទាញយក និងផ្ទៀងផ្ទាត់ v%1$s នៅលើច្រកផ្លូវរបស់អ្នក។</string>
+    <string name="settings_gateway_update_restarting">កំពុងចាប់ផ្តើមច្រកផ្លូវឡើងវិញ…</string>
+    <string name="settings_gateway_update_restarting_message">កំពុងរង់ចាំច្រកផ្លូវត្រឡប់មកអនឡាញវិញ។</string>
+    <string name="settings_gateway_update_succeeded_title">បានធ្វើបច្ចុប្បន្នភាពច្រកផ្លូវ</string>
+    <string name="settings_gateway_update_succeeded_message">ច្រកផ្លូវរបស់អ្នកត្រឡប់មកអនឡាញវិញលើ v%1$s ហើយ។</string>
+    <string name="settings_gateway_update_manual_restart_title">ត្រូវការចាប់ផ្តើមឡើងវិញ</string>
+    <string name="settings_gateway_update_manual_restart_message">បានដំឡើងច្រកផ្លូវ v%1$s ហើយ។ សូមចាប់ផ្តើមច្រកផ្លូវឡើងវិញនៅលើកុំព្យូទ័ររបស់អ្នកដើម្បីបញ្ចប់។</string>
+    <string name="settings_gateway_update_error_apply">មិនអាចធ្វើបច្ចុប្បន្នភាពច្រកផ្លូវបានទេ។</string>
+    <string name="settings_gateway_update_error_timeout">ច្រកផ្លូវមិនបានត្រឡប់មកអនឡាញទាន់ពេលទេ។ សូមពិនិត្យ linebreak service status នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
 </resources>

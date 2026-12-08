@@ -344,6 +344,17 @@ impl Core {
     pub fn config(&self) -> &Config {
         &self.settings.config
     }
+    pub fn config_path(&self) -> &Path {
+        &self.path
+    }
+    pub fn active_sessions(&self) -> Api<usize> {
+        let count: i64 = self.db.query_row(
+            "SELECT COUNT(*) FROM sessions WHERE active IS NOT NULL",
+            [],
+            |r| r.get(0),
+        )?;
+        Ok(count.max(0) as usize)
+    }
     pub fn entries(&self) -> &[Entry] {
         &self.settings.entries
     }
@@ -445,12 +456,19 @@ pub fn event(kind: &str, h: &str, sid: &str, mut fields: Value) -> Value {
 pub struct Gateway {
     core: Arc<Mutex<Core>>,
     pub project_gate: Arc<tokio::sync::Mutex<()>>,
+    pub update_in_progress: Arc<std::sync::atomic::AtomicBool>,
+    pub shutdown: tokio::sync::watch::Sender<bool>,
+    pub reexec: Arc<Mutex<Option<PathBuf>>>,
 }
 impl Gateway {
     pub fn new(core: Core) -> Self {
+        let (shutdown, _) = tokio::sync::watch::channel(false);
         Self {
             core: Arc::new(Mutex::new(core)),
             project_gate: Default::default(),
+            update_in_progress: Arc::new(std::sync::atomic::AtomicBool::new(false)),
+            shutdown,
+            reexec: Arc::new(Mutex::new(None)),
         }
     }
     pub async fn entry(&self, scope: &crate::http::Scope) -> Api<Entry> {

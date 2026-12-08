@@ -223,4 +223,22 @@
     <string name="settings_update_error_checksum">Atsisiųstas failas nepraėjo patikros.</string>
     <string name="settings_update_error_permission">Diegimo leidimas nesuteiktas.</string>
     <string name="settings_update_error_install">Nepavyko atidaryti Android diegimo programos.</string>
+    <string name="settings_gateway_update_row_title">Tinklų sietuvo naujinys</string>
+    <string name="settings_gateway_update_up_to_date_message">Sietuvas v%1$s yra naujausia versija.</string>
+    <string name="settings_gateway_update_action">Atnaujinti sietuvą</string>
+    <string name="settings_gateway_update_unsupported_title">Nuotolinis naujinimas nepasiekiamas</string>
+    <string name="settings_gateway_update_unsupported_message">Norėdami atnaujinti šį sietuvą, kompiuteryje paleiskite linebreak update.</string>
+    <string name="settings_gateway_update_active_sessions_title">Vyksta aktyvi sesija</string>
+    <string name="settings_gateway_update_active_sessions_message">Paleidus sietuvą iš naujo, aktyvios agentų sesijos bus nutrauktos. Vis tiek tęsti?</string>
+    <string name="settings_gateway_update_continue_action">Atnaujinti ir paleisti iš naujo</string>
+    <string name="settings_gateway_update_updating">Atnaujinamas sietuvas…</string>
+    <string name="settings_gateway_update_updating_message">Sietuve atsisiunčiama ir tikrinama v%1$s.</string>
+    <string name="settings_gateway_update_restarting">Sietuvas paleidžiamas iš naujo…</string>
+    <string name="settings_gateway_update_restarting_message">Laukiama, kol sietuvas vėl prisijungs.</string>
+    <string name="settings_gateway_update_succeeded_title">Sietuvas atnaujintas</string>
+    <string name="settings_gateway_update_succeeded_message">Jūsų sietuvas vėl veikia su v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Reikalingas paleidimas iš naujo</string>
+    <string name="settings_gateway_update_manual_restart_message">Sietuvas v%1$s įdiegtas. Norėdami užbaigti, paleiskite sietuvą iš naujo savo kompiuteryje.</string>
+    <string name="settings_gateway_update_error_apply">Nepavyko atnaujinti sietuvo.</string>
+    <string name="settings_gateway_update_error_timeout">Sietuvas laiku negrįžo į tinklą. Kompiuteryje patikrinkite linebreak service status.</string>
 </resources>

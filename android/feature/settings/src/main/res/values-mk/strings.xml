@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Преземената датотека не ја помина проверката.</string>
     <string name="settings_update_error_permission">Дозволата за инсталирање не беше дадена.</string>
     <string name="settings_update_error_install">Инсталерот на Android не можеше да се отвори.</string>
+    <string name="settings_gateway_update_row_title">Ажурирање на порталот</string>
+    <string name="settings_gateway_update_up_to_date_message">Порталот v%1$s е најновата верзија.</string>
+    <string name="settings_gateway_update_action">Ажурирај портал</string>
+    <string name="settings_gateway_update_unsupported_title">Далечинското ажурирање не е достапно</string>
+    <string name="settings_gateway_update_unsupported_message">Извршете linebreak update на вашиот компјутер за да го надградите овој портал.</string>
+    <string name="settings_gateway_update_active_sessions_title">Активна сесија е во тек</string>
+    <string name="settings_gateway_update_active_sessions_message">Рестартирањето на порталот ќе ги прекине активните сесии на агентите. Да продолжите сепак?</string>
+    <string name="settings_gateway_update_continue_action">Ажурирај и рестартирај</string>
+    <string name="settings_gateway_update_updating">Се ажурира порталот…</string>
+    <string name="settings_gateway_update_updating_message">Се презема и проверува v%1$s на вашиот портал.</string>
+    <string name="settings_gateway_update_restarting">Се рестартира порталот…</string>
+    <string name="settings_gateway_update_restarting_message">Се чека порталот повторно да се поврзе.</string>
+    <string name="settings_gateway_update_succeeded_title">Порталот е ажуриран</string>
+    <string name="settings_gateway_update_succeeded_message">Вашиот портал е повторно онлајн на v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Потребно е рестартирање</string>
+    <string name="settings_gateway_update_manual_restart_message">Порталот v%1$s е инсталиран. Рестартирајте го порталот на вашиот компјутер за да завршите.</string>
+    <string name="settings_gateway_update_error_apply">Не можеше да се ажурира порталот.</string>
+    <string name="settings_gateway_update_error_timeout">Порталот не се врати онлајн навреме. Проверете linebreak service status на вашиот компјутер.</string>
 </resources>

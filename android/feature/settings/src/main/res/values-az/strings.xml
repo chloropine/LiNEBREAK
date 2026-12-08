@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Endirilmiş fayl yoxlamadan keçmədi.</string>
     <string name="settings_update_error_permission">Quraşdırma icazəsi verilmədi.</string>
     <string name="settings_update_error_install">Android quraşdırıcısını açmaq olmadı.</string>
+    <string name="settings_gateway_update_row_title">Şlüz yeniləməsi</string>
+    <string name="settings_gateway_update_up_to_date_message">Şlüz v%1$s ən son versiyadır.</string>
+    <string name="settings_gateway_update_action">Şlüzü yenilə</string>
+    <string name="settings_gateway_update_unsupported_title">Uzaqdan yeniləmə əlçatan deyil</string>
+    <string name="settings_gateway_update_unsupported_message">Bu şlüzü yeniləmək üçün kompüterinizdə linebreak update əmrini işə salın.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktiv sessiya işləyir</string>
+    <string name="settings_gateway_update_active_sessions_message">Şlüzün yenidən başladılması aktiv agent sessiyalarını kəsəcək. Yenə də davam edilsin?</string>
+    <string name="settings_gateway_update_continue_action">Yenilə və yenidən başlat</string>
+    <string name="settings_gateway_update_updating">Şlüz yenilənir…</string>
+    <string name="settings_gateway_update_updating_message">Şlüzünüzdə v%1$s endirilir və yoxlanılır.</string>
+    <string name="settings_gateway_update_restarting">Şlüz yenidən başladılır…</string>
+    <string name="settings_gateway_update_restarting_message">Şlüzün yenidən onlayn olması gözlənilir.</string>
+    <string name="settings_gateway_update_succeeded_title">Şlüz yeniləndi</string>
+    <string name="settings_gateway_update_succeeded_message">Şlüzünüz v%1$s versiyası ilə yenidən onlayndır.</string>
+    <string name="settings_gateway_update_manual_restart_title">Yenidən başlatma tələb olunur</string>
+    <string name="settings_gateway_update_manual_restart_message">Şlüz v%1$s quraşdırıldı. Tamamlamaq üçün kompüterinizdə şlüzü yenidən başladın.</string>
+    <string name="settings_gateway_update_error_apply">Şlüzü yeniləmək olmadı.</string>
+    <string name="settings_gateway_update_error_timeout">Şlüz vaxtında onlayn olmadı. Kompüterinizdə linebreak service status əmrini yoxlayın.</string>
 </resources>

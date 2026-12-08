@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Yuklab olingan fayl tekshiruvdan o‘tmadi.</string>
     <string name="settings_update_error_permission">O‘rnatish ruxsati berilmadi.</string>
     <string name="settings_update_error_install">Android o‘rnatuvchisini ochib bo‘lmadi.</string>
+    <string name="settings_gateway_update_row_title">Shlyuz yangilanishi</string>
+    <string name="settings_gateway_update_up_to_date_message">Shlyuz v%1$s — eng so‘nggi versiya.</string>
+    <string name="settings_gateway_update_action">Shlyuzni yangilash</string>
+    <string name="settings_gateway_update_unsupported_title">Masofaviy yangilash mavjud emas</string>
+    <string name="settings_gateway_update_unsupported_message">Ushbu shlyuzni yangilash uchun kompyuteringizda linebreak update buyrug‘ini ishga tushiring.</string>
+    <string name="settings_gateway_update_active_sessions_title">Faol sessiya ishlamoqda</string>
+    <string name="settings_gateway_update_active_sessions_message">Shlyuzni qayta ishga tushirish faol agent sessiyalarini to‘xtatadi. Baribir davom etilsinmi?</string>
+    <string name="settings_gateway_update_continue_action">Yangilash va qayta ishga tushirish</string>
+    <string name="settings_gateway_update_updating">Shlyuz yangilanmoqda…</string>
+    <string name="settings_gateway_update_updating_message">Shlyuzingizda v%1$s yuklab olinmoqda va tekshirilmoqda.</string>
+    <string name="settings_gateway_update_restarting">Shlyuz qayta ishga tushirilmoqda…</string>
+    <string name="settings_gateway_update_restarting_message">Shlyuz yana onlayn bo‘lishi kutilmoqda.</string>
+    <string name="settings_gateway_update_succeeded_title">Shlyuz yangilandi</string>
+    <string name="settings_gateway_update_succeeded_message">Shlyuzingiz v%1$s versiyasida yana onlayn.</string>
+    <string name="settings_gateway_update_manual_restart_title">Qayta ishga tushirish kerak</string>
+    <string name="settings_gateway_update_manual_restart_message">Shlyuz v%1$s o‘rnatildi. Yakunlash uchun kompyuteringizda shlyuzni qayta ishga tushiring.</string>
+    <string name="settings_gateway_update_error_apply">Shlyuzni yangilab bo‘lmadi.</string>
+    <string name="settings_gateway_update_error_timeout">Shlyuz o‘z vaqtida onlayn bo‘lmadi. Kompyuteringizda linebreak service status buyrug‘ini tekshiring.</string>
 </resources>

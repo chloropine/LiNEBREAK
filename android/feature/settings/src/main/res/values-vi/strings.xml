@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">Tệp đã tải xuống không vượt qua xác minh.</string>
     <string name="settings_update_error_permission">Quyền cài đặt chưa được cấp.</string>
     <string name="settings_update_error_install">Không thể mở trình cài đặt Android.</string>
+    <string name="settings_gateway_update_row_title">Cập nhật cổng kết nối</string>
+    <string name="settings_gateway_update_up_to_date_message">Cổng kết nối v%1$s là phiên bản mới nhất.</string>
+    <string name="settings_gateway_update_action">Cập nhật cổng kết nối</string>
+    <string name="settings_gateway_update_unsupported_title">Không thể cập nhật từ xa</string>
+    <string name="settings_gateway_update_unsupported_message">Chạy linebreak update trên máy tính của bạn để nâng cấp cổng kết nối này.</string>
+    <string name="settings_gateway_update_active_sessions_title">Đang có phiên hoạt động</string>
+    <string name="settings_gateway_update_active_sessions_message">Khởi động lại cổng kết nối sẽ làm gián đoạn các phiên tác nhân đang hoạt động. Vẫn tiếp tục?</string>
+    <string name="settings_gateway_update_continue_action">Cập nhật và khởi động lại</string>
+    <string name="settings_gateway_update_updating">Đang cập nhật cổng kết nối…</string>
+    <string name="settings_gateway_update_updating_message">Đang tải xuống và xác minh v%1$s trên cổng kết nối của bạn.</string>
+    <string name="settings_gateway_update_restarting">Đang khởi động lại cổng kết nối…</string>
+    <string name="settings_gateway_update_restarting_message">Đang chờ cổng kết nối trực tuyến trở lại.</string>
+    <string name="settings_gateway_update_succeeded_title">Đã cập nhật cổng kết nối</string>
+    <string name="settings_gateway_update_succeeded_message">Cổng kết nối của bạn đã trực tuyến trở lại ở phiên bản v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Cần khởi động lại</string>
+    <string name="settings_gateway_update_manual_restart_message">Đã cài đặt cổng kết nối v%1$s. Hãy khởi động lại cổng kết nối trên máy tính để hoàn tất.</string>
+    <string name="settings_gateway_update_error_apply">Không thể cập nhật cổng kết nối.</string>
+    <string name="settings_gateway_update_error_timeout">Cổng kết nối không trực tuyến trở lại kịp thời. Hãy kiểm tra linebreak service status trên máy tính.</string>
 </resources>

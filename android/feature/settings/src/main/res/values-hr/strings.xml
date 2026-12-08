@@ -221,4 +221,22 @@
     <string name="settings_update_error_checksum">Preuzeta datoteka nije prošla provjeru.</string>
     <string name="settings_update_error_permission">Dopuštenje za instalaciju nije odobreno.</string>
     <string name="settings_update_error_install">Nije moguće otvoriti instalater Androida.</string>
+    <string name="settings_gateway_update_row_title">Ažuriranje pristupnika</string>
+    <string name="settings_gateway_update_up_to_date_message">Pristupnik v%1$s je najnovija verzija.</string>
+    <string name="settings_gateway_update_action">Ažuriraj pristupnik</string>
+    <string name="settings_gateway_update_unsupported_title">Udaljeno ažuriranje nije dostupno</string>
+    <string name="settings_gateway_update_unsupported_message">Pokrenite linebreak update na svom računalu za nadogradnju ovog pristupnika.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktivna sesija je u tijeku</string>
+    <string name="settings_gateway_update_active_sessions_message">Ponovno pokretanje pristupnika prekinut će aktivne sesije agenata. Svejedno nastaviti?</string>
+    <string name="settings_gateway_update_continue_action">Ažuriraj i ponovno pokreni</string>
+    <string name="settings_gateway_update_updating">Ažuriranje pristupnika…</string>
+    <string name="settings_gateway_update_updating_message">Preuzimanje i provjera verzije v%1$s na vašem pristupniku.</string>
+    <string name="settings_gateway_update_restarting">Ponovno pokretanje pristupnika…</string>
+    <string name="settings_gateway_update_restarting_message">Čekanje da pristupnik ponovno bude na mreži.</string>
+    <string name="settings_gateway_update_succeeded_title">Pristupnik ažuriran</string>
+    <string name="settings_gateway_update_succeeded_message">Vaš pristupnik ponovno je na mreži na verziji v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Potrebno ponovno pokretanje</string>
+    <string name="settings_gateway_update_manual_restart_message">Pristupnik v%1$s je instaliran. Ponovno pokrenite pristupnik na računalu za dovršetak.</string>
+    <string name="settings_gateway_update_error_apply">Nije moguće ažurirati pristupnik.</string>
+    <string name="settings_gateway_update_error_timeout">Pristupnik se nije vratio na mrežu na vrijeme. Provjerite linebreak service status na računalu.</string>
 </resources>

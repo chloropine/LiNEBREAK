@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Татсан файл шалгалтад тэнцсэнгүй.</string>
     <string name="settings_update_error_permission">Суулгах зөвшөөрөл олгогдсонгүй.</string>
     <string name="settings_update_error_install">Android суулгагчийг нээж чадсангүй.</string>
+    <string name="settings_gateway_update_row_title">Гейтвэй шинэчлэл</string>
+    <string name="settings_gateway_update_up_to_date_message">Гейтвэй v%1$s нь хамгийн сүүлийн хувилбар юм.</string>
+    <string name="settings_gateway_update_action">Гейтвэйг шинэчлэх</string>
+    <string name="settings_gateway_update_unsupported_title">Алсын шинэчлэл боломжгүй</string>
+    <string name="settings_gateway_update_unsupported_message">Энэ гейтвэйг шинэчлэхийн тулд компьютер дээрээ linebreak update командыг ажиллуулна уу.</string>
+    <string name="settings_gateway_update_active_sessions_title">Идэвхтэй сешн ажиллаж байна</string>
+    <string name="settings_gateway_update_active_sessions_message">Гейтвэйг дахин асаавал идэвхтэй агентын сешнүүд тасалдана. Үргэлжлүүлэх үү?</string>
+    <string name="settings_gateway_update_continue_action">Шинэчлээд дахин асаах</string>
+    <string name="settings_gateway_update_updating">Гейтвэйг шинэчилж байна…</string>
+    <string name="settings_gateway_update_updating_message">Таны гейтвэй дээр v%1$s хувилбарыг татаж, шалгаж байна.</string>
+    <string name="settings_gateway_update_restarting">Гейтвэйг дахин асааж байна…</string>
+    <string name="settings_gateway_update_restarting_message">Гейтвэй буцаад онлайн болохыг хүлээж байна.</string>
+    <string name="settings_gateway_update_succeeded_title">Гейтвэй шинэчлэгдлээ</string>
+    <string name="settings_gateway_update_succeeded_message">Таны гейтвэй v%1$s дээр буцаад онлайн боллоо.</string>
+    <string name="settings_gateway_update_manual_restart_title">Дахин асаах шаардлагатай</string>
+    <string name="settings_gateway_update_manual_restart_message">Гейтвэй v%1$s суугдлаа. Дуусгахын тулд компьютер дээрээ гейтвэйг дахин асаана уу.</string>
+    <string name="settings_gateway_update_error_apply">Гейтвэйг шинэчилж чадсангүй.</string>
+    <string name="settings_gateway_update_error_timeout">Гейтвэй хугацаандаа буцаад онлайн болсонгүй. Компьютер дээрээ linebreak service status шалгана уу.</string>
 </resources>

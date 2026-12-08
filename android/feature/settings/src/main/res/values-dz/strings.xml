@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">ཕབ་ལེན་འབད་མི་ཡིག་སྣོད་བདེན་དཔྱད་འཐུས་ཤོར་བྱུང་ཡོད།</string>
     <string name="settings_update_error_permission">གཞི་བཙུགས་གནང་བ་མ་བྱིན།</string>
     <string name="settings_update_error_install">Android གཞི་བཙུགས་འཕྲུལ་ཆས་ཁ་ཕྱེ་མ་ཚུགས།</string>
+    <string name="settings_gateway_update_row_title">གེཊི་ཝེ་དུས་མཐུན།</string>
+    <string name="settings_gateway_update_up_to_date_message">གེཊི་ཝེ་ v%1$s འདི་ཐོན་རིམ་གསར་ཤོས་ཨིན།</string>
+    <string name="settings_gateway_update_action">གེཊི་ཝེ་དུས་མཐུན་བཟོ།</string>
+    <string name="settings_gateway_update_unsupported_title">རྒྱང་བསྟེན་དུས་མཐུན་མི་འཐོབ།</string>
+    <string name="settings_gateway_update_unsupported_message">གེཊི་ཝེ་འདི་དུས་མཐུན་བཟོ་ནིའི་དོན་ལུ་ ཁྱོད་ཀྱི་གློག་རིག་ནང་ linebreak update གཡོག་བཀོལ།</string>
+    <string name="settings_gateway_update_active_sessions_title">ཤུགས་ལྡན་ཚོགས་ཐུན་གཡོག་བཀོལ་དོ།</string>
+    <string name="settings_gateway_update_active_sessions_message">གེཊི་ཝེ་ལོག་འགོ་བཙུགས་པ་ཅིན་ ཤུགས་ལྡན་ངོ་ཚབ་ཚོགས་ཐུན་ཚུ་བར་ཆད་འབྱུང་འོང་། འཕྲོ་མཐུད་ནི་ཨིན་ན?</string>
+    <string name="settings_gateway_update_continue_action">དུས་མཐུན་བཟོ་སྟེ་ལོག་འགོ་བཙུགས།</string>
+    <string name="settings_gateway_update_updating">གེཊི་ཝེ་དུས་མཐུན་བཟོ་དོ…</string>
+    <string name="settings_gateway_update_updating_message">ཁྱོད་ཀྱི་གེཊི་ཝེ་ནང་ v%1$s ཕབ་ལེན་དང་བདེན་དཔྱད་འབད་དོ།</string>
+    <string name="settings_gateway_update_restarting">གེཊི་ཝེ་ལོག་འགོ་བཙུགས་དོ…</string>
+    <string name="settings_gateway_update_restarting_message">གེཊི་ཝེ་ལོག་གློག་ཐོག་ལུ་འོང་ནི་བསྒུག་དོ།</string>
+    <string name="settings_gateway_update_succeeded_title">གེཊི་ཝེ་དུས་མཐུན་བཟོ་ཡོད།</string>
+    <string name="settings_gateway_update_succeeded_message">ཁྱོད་ཀྱི་གེཊི་ཝེ་ v%1$s ནང་ལོག་གློག་ཐོག་ལུ་འོང་ཡོད།</string>
+    <string name="settings_gateway_update_manual_restart_title">ལོག་འགོ་བཙུགས་དགོ</string>
+    <string name="settings_gateway_update_manual_restart_message">གེཊི་ཝེ་ v%1$s གཞི་བཙུགས་འབད་ཡོད། མཇུག་བསྡུ་ནིའི་དོན་ལུ་ གློག་རིག་ནང་གེཊི་ཝེ་ལོག་འགོ་བཙུགས།</string>
+    <string name="settings_gateway_update_error_apply">གེཊི་ཝེ་དུས་མཐུན་བཟོ་མ་ཚུགས།</string>
+    <string name="settings_gateway_update_error_timeout">གེཊི་ཝེ་དུས་ཚོད་ཁར་ལོག་གློག་ཐོག་ལུ་མ་འོངས། གློག་རིག་ནང་ linebreak service status ཞིབ་དཔྱད་འབད།</string>
 </resources>

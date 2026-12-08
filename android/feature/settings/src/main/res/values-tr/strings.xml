@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">İndirilen dosya doğrulamadan geçemedi.</string>
     <string name="settings_update_error_permission">Yükleme izni verilmedi.</string>
     <string name="settings_update_error_install">Android yükleyicisi açılamadı.</string>
+    <string name="settings_gateway_update_row_title">Ağ Geçidi Güncellemesi</string>
+    <string name="settings_gateway_update_up_to_date_message">Ağ geçidi v%1$s en güncel sürümdür.</string>
+    <string name="settings_gateway_update_action">Ağ Geçidini Güncelle</string>
+    <string name="settings_gateway_update_unsupported_title">Uzaktan Güncelleme Kullanılamıyor</string>
+    <string name="settings_gateway_update_unsupported_message">Bu ağ geçidini yükseltmek için bilgisayarınızda linebreak update komutunu çalıştırın.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktif Oturum Çalışıyor</string>
+    <string name="settings_gateway_update_active_sessions_message">Ağ geçidini yeniden başlatmak aktif aracı oturumlarını kesecektir. Yine de devam edilsin mi?</string>
+    <string name="settings_gateway_update_continue_action">Güncelle ve Yeniden Başlat</string>
+    <string name="settings_gateway_update_updating">Ağ geçidi güncelleniyor…</string>
+    <string name="settings_gateway_update_updating_message">Ağ geçidinizde v%1$s indiriliyor ve doğrulanıyor.</string>
+    <string name="settings_gateway_update_restarting">Ağ geçidi yeniden başlatılıyor…</string>
+    <string name="settings_gateway_update_restarting_message">Ağ geçidinin yeniden çevrimiçi olması bekleniyor.</string>
+    <string name="settings_gateway_update_succeeded_title">Ağ Geçidi Güncellendi</string>
+    <string name="settings_gateway_update_succeeded_message">Ağ geçidiniz v%1$s sürümüyle yeniden çevrimiçi.</string>
+    <string name="settings_gateway_update_manual_restart_title">Yeniden Başlatma Gerekli</string>
+    <string name="settings_gateway_update_manual_restart_message">Ağ geçidi v%1$s yüklendi. Tamamlamak için bilgisayarınızda ağ geçidini yeniden başlatın.</string>
+    <string name="settings_gateway_update_error_apply">Ağ geçidi güncellenemedi.</string>
+    <string name="settings_gateway_update_error_timeout">Ağ geçidi zamanında çevrimiçi olmadı. Bilgisayarınızda linebreak service status çıktısını kontrol edin.</string>
 </resources>

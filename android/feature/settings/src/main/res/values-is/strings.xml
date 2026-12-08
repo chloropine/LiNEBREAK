@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Sótta skráin stóðst ekki staðfestingu.</string>
     <string name="settings_update_error_permission">Uppsetningarleyfi var ekki veitt.</string>
     <string name="settings_update_error_install">Ekki tókst að opna uppsetningarforrit Android.</string>
+    <string name="settings_gateway_update_row_title">Uppfærsla gáttar</string>
+    <string name="settings_gateway_update_up_to_date_message">Gátt v%1$s er nýjasta útgáfan.</string>
+    <string name="settings_gateway_update_action">Uppfæra gátt</string>
+    <string name="settings_gateway_update_unsupported_title">Fjaruppfærsla ekki í boði</string>
+    <string name="settings_gateway_update_unsupported_message">Keyrðu linebreak update á tölvunni þinni til að uppfæra þessa gátt.</string>
+    <string name="settings_gateway_update_active_sessions_title">Virk lota í gangi</string>
+    <string name="settings_gateway_update_active_sessions_message">Að endurræsa gáttina mun rjúfa virkar þjónslotur. Halda áfram samt?</string>
+    <string name="settings_gateway_update_continue_action">Uppfæra og endurræsa</string>
+    <string name="settings_gateway_update_updating">Uppfæri gátt…</string>
+    <string name="settings_gateway_update_updating_message">Sæki og staðfesti v%1$s á gáttinni þinni.</string>
+    <string name="settings_gateway_update_restarting">Endurræsi gátt…</string>
+    <string name="settings_gateway_update_restarting_message">Bíð eftir að gáttin komist aftur á netið.</string>
+    <string name="settings_gateway_update_succeeded_title">Gátt uppfærð</string>
+    <string name="settings_gateway_update_succeeded_message">Gáttin þín er aftur komin á netið á v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Endurræsing nauðsynleg</string>
+    <string name="settings_gateway_update_manual_restart_message">Gátt v%1$s var sett upp. Endurræstu gáttina á tölvunni þinni til að ljúka.</string>
+    <string name="settings_gateway_update_error_apply">Ekki tókst að uppfæra gáttina.</string>
+    <string name="settings_gateway_update_error_timeout">Gáttin komst ekki aftur á netið í tíma. Athugaðu linebreak service status á tölvunni þinni.</string>
 </resources>

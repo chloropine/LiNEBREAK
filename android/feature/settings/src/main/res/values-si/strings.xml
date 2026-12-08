@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">බාගත කළ ගොනුව සත්‍යාපනයෙන් අසමත් විය.</string>
     <string name="settings_update_error_permission">ස්ථාපන අවසරය ලබා දී නැත.</string>
     <string name="settings_update_error_install">Android ස්ථාපකය විවෘත කළ නොහැකි විය.</string>
+    <string name="settings_gateway_update_row_title">ගේට්වේ යාවත්කාලීනය</string>
+    <string name="settings_gateway_update_up_to_date_message">ගේට්වේ v%1$s නවතම අනුවාදයයි.</string>
+    <string name="settings_gateway_update_action">ගේට්වේ යාවත්කාලීන කරන්න</string>
+    <string name="settings_gateway_update_unsupported_title">දුරස්ථ යාවත්කාලීනය නොමැත</string>
+    <string name="settings_gateway_update_unsupported_message">මෙම ගේට්වේ යාවත්කාලීන කිරීමට ඔබේ පරිගණකයේ linebreak update ධාවනය කරන්න.</string>
+    <string name="settings_gateway_update_active_sessions_title">සක්‍රිය සැසියක් ක්‍රියාත්මක වේ</string>
+    <string name="settings_gateway_update_active_sessions_message">ගේට්වේ නැවත ආරම්භ කිරීමෙන් සක්‍රිය නියෝජිත සැසි බාධා වේ. කෙසේ හෝ ඉදිරියට යන්නද?</string>
+    <string name="settings_gateway_update_continue_action">යාවත්කාලීන කර නැවත අරඹන්න</string>
+    <string name="settings_gateway_update_updating">ගේට්වේ යාවත්කාලීන කරමින්…</string>
+    <string name="settings_gateway_update_updating_message">ඔබේ ගේට්වේ මත v%1$s බාගත කර සත්‍යාපනය කරමින් පවතී.</string>
+    <string name="settings_gateway_update_restarting">ගේට්වේ නැවත ආරම්භ කරමින්…</string>
+    <string name="settings_gateway_update_restarting_message">ගේට්වේ නැවත සබැඳි වන තෙක් රැඳී සිටී.</string>
+    <string name="settings_gateway_update_succeeded_title">ගේට්වේ යාවත්කාලීන විය</string>
+    <string name="settings_gateway_update_succeeded_message">ඔබේ ගේට්වේ v%1$s මත නැවත සබැඳි විය.</string>
+    <string name="settings_gateway_update_manual_restart_title">නැවත ආරම්භ කිරීම අවශ්‍යයි</string>
+    <string name="settings_gateway_update_manual_restart_message">ගේට්වේ v%1$s ස්ථාපනය විය. අවසන් කිරීමට ඔබේ පරිගණකයේ ගේට්වේ නැවත ආරම්භ කරන්න.</string>
+    <string name="settings_gateway_update_error_apply">ගේට්වේ යාවත්කාලීන කළ නොහැකි විය.</string>
+    <string name="settings_gateway_update_error_timeout">ගේට්වේ නියමිත වේලාවට නැවත සබැඳි නොවීය. ඔබේ පරිගණකයේ linebreak service status පරීක්ෂා කරන්න.</string>
 </resources>

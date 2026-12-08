@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Den hentede fil bestod ikke verifikationen.</string>
     <string name="settings_update_error_permission">Installationstilladelse blev ikke givet.</string>
     <string name="settings_update_error_install">Kunne ikke åbne Androids installationsprogram.</string>
+    <string name="settings_gateway_update_row_title">Gateway-opdatering</string>
+    <string name="settings_gateway_update_up_to_date_message">Gateway v%1$s er den nyeste version.</string>
+    <string name="settings_gateway_update_action">Opdater gateway</string>
+    <string name="settings_gateway_update_unsupported_title">Fjernopdatering utilgængelig</string>
+    <string name="settings_gateway_update_unsupported_message">Kør linebreak update på din computer for at opgradere denne gateway.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktiv session kører</string>
+    <string name="settings_gateway_update_active_sessions_message">Genstart af gatewayen vil afbryde aktive agentsessioner. Fortsæt alligevel?</string>
+    <string name="settings_gateway_update_continue_action">Opdater og genstart</string>
+    <string name="settings_gateway_update_updating">Opdaterer gateway…</string>
+    <string name="settings_gateway_update_updating_message">Henter og bekræfter v%1$s på din gateway.</string>
+    <string name="settings_gateway_update_restarting">Genstarter gateway…</string>
+    <string name="settings_gateway_update_restarting_message">Venter på, at gatewayen kommer online igen.</string>
+    <string name="settings_gateway_update_succeeded_title">Gateway opdateret</string>
+    <string name="settings_gateway_update_succeeded_message">Din gateway er online igen på v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Genstart påkrævet</string>
+    <string name="settings_gateway_update_manual_restart_message">Gateway v%1$s blev installeret. Genstart gatewayen på din computer for at afslutte.</string>
+    <string name="settings_gateway_update_error_apply">Kunne ikke opdatere gatewayen.</string>
+    <string name="settings_gateway_update_error_timeout">Gatewayen kom ikke online igen i tide. Tjek linebreak service status på din computer.</string>
 </resources>

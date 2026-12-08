@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">ໄຟລ໌ທີ່ດາວໂຫຼດມາບໍ່ຜ່ານການກວດສອບ.</string>
     <string name="settings_update_error_permission">ບໍ່ໄດ້ຮັບອະນຸຍາດໃນການຕິດຕັ້ງ.</string>
     <string name="settings_update_error_install">ເປີດຕົວຕິດຕັ້ງ Android ບໍ່ໄດ້.</string>
+    <string name="settings_gateway_update_row_title">ອັບເດດເກດເວ</string>
+    <string name="settings_gateway_update_up_to_date_message">ເກດເວ v%1$s ແມ່ນເວີຊັນຫຼ້າສຸດແລ້ວ.</string>
+    <string name="settings_gateway_update_action">ອັບເດດເກດເວ</string>
+    <string name="settings_gateway_update_unsupported_title">ບໍ່ສາມາດອັບເດດທາງໄກໄດ້</string>
+    <string name="settings_gateway_update_unsupported_message">ລັນ linebreak update ໃນຄອມພິວເຕີຂອງເຈົ້າເພື່ອອັບເກຣດເກດເວນີ້.</string>
+    <string name="settings_gateway_update_active_sessions_title">ມີເຊດຊັນກຳລັງເຮັດວຽກຢູ່</string>
+    <string name="settings_gateway_update_active_sessions_message">ການຣີສະຕາດເກດເວຈະຢຸດເຊດຊັນເອເຈັນທີ່ກຳລັງເຮັດວຽກຢູ່. ຍັງຈະດຳເນີນການຕໍ່ບໍ່?</string>
+    <string name="settings_gateway_update_continue_action">ອັບເດດ ແລະ ຣີສະຕາດ</string>
+    <string name="settings_gateway_update_updating">ກຳລັງອັບເດດເກດເວ…</string>
+    <string name="settings_gateway_update_updating_message">ກຳລັງດາວໂຫຼດ ແລະ ກວດສອບ v%1$s ຢູ່ເກດເວຂອງເຈົ້າ.</string>
+    <string name="settings_gateway_update_restarting">ກຳລັງຣີສະຕາດເກດເວ…</string>
+    <string name="settings_gateway_update_restarting_message">ກຳລັງລໍຖ້າໃຫ້ເກດເວກັບມາອອນລາຍ.</string>
+    <string name="settings_gateway_update_succeeded_title">ອັບເດດເກດເວແລ້ວ</string>
+    <string name="settings_gateway_update_succeeded_message">ເກດເວຂອງເຈົ້າກັບມາອອນລາຍໃນ v%1$s ແລ້ວ.</string>
+    <string name="settings_gateway_update_manual_restart_title">ຕ້ອງຣີສະຕາດ</string>
+    <string name="settings_gateway_update_manual_restart_message">ຕິດຕັ້ງເກດເວ v%1$s ແລ້ວ. ກະລຸນາຣີສະຕາດເກດເວໃນຄອມພິວເຕີຂອງເຈົ້າເພື່ອສຳເລັດ.</string>
+    <string name="settings_gateway_update_error_apply">ອັບເດດເກດເວບໍ່ໄດ້.</string>
+    <string name="settings_gateway_update_error_timeout">ເກດເວບໍ່ກັບມາອອນລາຍພາຍໃນເວລາທີ່ກຳນົດ. ກວດສອບ linebreak service status ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
 </resources>

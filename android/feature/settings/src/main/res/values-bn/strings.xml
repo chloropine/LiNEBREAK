@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">ডাউনলোড করা ফাইলটি যাচাইয়ে ব্যর্থ হয়েছে।</string>
     <string name="settings_update_error_permission">ইনস্টল করার অনুমতি দেওয়া হয়নি।</string>
     <string name="settings_update_error_install">Android ইনস্টলার খোলা যায়নি।</string>
+    <string name="settings_gateway_update_row_title">গেটওয়ে আপডেট</string>
+    <string name="settings_gateway_update_up_to_date_message">গেটওয়ে v%1$s হলো সর্বশেষ সংস্করণ।</string>
+    <string name="settings_gateway_update_action">গেটওয়ে আপডেট করুন</string>
+    <string name="settings_gateway_update_unsupported_title">দূরবর্তী আপডেট অনুপলব্ধ</string>
+    <string name="settings_gateway_update_unsupported_message">এই গেটওয়ে আপগ্রেড করতে আপনার কম্পিউটারে linebreak update চালান।</string>
+    <string name="settings_gateway_update_active_sessions_title">সক্রিয় সেশন চলছে</string>
+    <string name="settings_gateway_update_active_sessions_message">গেটওয়ে পুনরায় চালু করলে সক্রিয় এজেন্ট সেশনগুলো ব্যাহত হবে। তবুও চালিয়ে যাবেন?</string>
+    <string name="settings_gateway_update_continue_action">আপডেট ও রিস্টার্ট করুন</string>
+    <string name="settings_gateway_update_updating">গেটওয়ে আপডেট হচ্ছে…</string>
+    <string name="settings_gateway_update_updating_message">আপনার গেটওয়েতে v%1$s ডাউনলোড ও যাচাই করা হচ্ছে।</string>
+    <string name="settings_gateway_update_restarting">গেটওয়ে রিস্টার্ট হচ্ছে…</string>
+    <string name="settings_gateway_update_restarting_message">গেটওয়ে আবার অনলাইনে ফেরার অপেক্ষা করা হচ্ছে।</string>
+    <string name="settings_gateway_update_succeeded_title">গেটওয়ে আপডেট হয়েছে</string>
+    <string name="settings_gateway_update_succeeded_message">আপনার গেটওয়ে v%1$s-এ আবার অনলাইন হয়েছে।</string>
+    <string name="settings_gateway_update_manual_restart_title">রিস্টার্ট প্রয়োজন</string>
+    <string name="settings_gateway_update_manual_restart_message">গেটওয়ে v%1$s ইনস্টল হয়েছে। শেষ করতে আপনার কম্পিউটারে গেটওয়ে রিস্টার্ট করুন।</string>
+    <string name="settings_gateway_update_error_apply">গেটওয়ে আপডেট করা যায়নি।</string>
+    <string name="settings_gateway_update_error_timeout">গেটওয়ে সময়মতো অনলাইনে ফেরেনি। আপনার কম্পিউটারে linebreak service status দেখুন।</string>
 </resources>

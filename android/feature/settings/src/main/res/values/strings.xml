@@ -221,4 +221,24 @@
     <string name="settings_update_error_checksum">The downloaded file failed verification.</string>
     <string name="settings_update_error_permission">Install permission wasn’t granted.</string>
     <string name="settings_update_error_install">Couldn’t open the Android installer.</string>
+
+    <!-- Remote gateway updates -->
+    <string name="settings_gateway_update_row_title">Gateway Update</string>
+    <string name="settings_gateway_update_up_to_date_message">Gateway v%1$s is the latest version.</string>
+    <string name="settings_gateway_update_action">Update Gateway</string>
+    <string name="settings_gateway_update_unsupported_title">Remote Update Unavailable</string>
+    <string name="settings_gateway_update_unsupported_message">Run linebreak update on your computer to upgrade this gateway.</string>
+    <string name="settings_gateway_update_active_sessions_title">Active Session Running</string>
+    <string name="settings_gateway_update_active_sessions_message">Restarting the gateway will interrupt active agent sessions. Continue anyway?</string>
+    <string name="settings_gateway_update_continue_action">Update &amp; Restart</string>
+    <string name="settings_gateway_update_updating">Updating gateway…</string>
+    <string name="settings_gateway_update_updating_message">Downloading and verifying v%1$s on your gateway.</string>
+    <string name="settings_gateway_update_restarting">Restarting gateway…</string>
+    <string name="settings_gateway_update_restarting_message">Waiting for the gateway to come back online.</string>
+    <string name="settings_gateway_update_succeeded_title">Gateway Updated</string>
+    <string name="settings_gateway_update_succeeded_message">Your gateway is back online on v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Restart Required</string>
+    <string name="settings_gateway_update_manual_restart_message">Gateway v%1$s was installed. Restart the gateway on your computer to finish.</string>
+    <string name="settings_gateway_update_error_apply">Couldn’t update the gateway.</string>
+    <string name="settings_gateway_update_error_timeout">The gateway didn’t come back online in time. Check linebreak service status on your computer.</string>
 </resources>

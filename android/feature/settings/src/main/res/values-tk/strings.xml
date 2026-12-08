@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Ýüklenen faýl barlagdan geçmedi.</string>
     <string name="settings_update_error_permission">Gurmak rugsady berilmedi.</string>
     <string name="settings_update_error_install">Android gurnaýjysyny açyp bolmady.</string>
+    <string name="settings_gateway_update_row_title">Şlýuz täzelemesi</string>
+    <string name="settings_gateway_update_up_to_date_message">Şlýuz v%1$s iň soňky wersiýadyr.</string>
+    <string name="settings_gateway_update_action">Şlýuzy täzele</string>
+    <string name="settings_gateway_update_unsupported_title">Uzakdan täzeleme elýeterli däl</string>
+    <string name="settings_gateway_update_unsupported_message">Bu şlýuzy täzelemek üçin kompýuteriňizde linebreak update buýrugyny işlediň.</string>
+    <string name="settings_gateway_update_active_sessions_title">Işjeň sessiýa dowam edýär</string>
+    <string name="settings_gateway_update_active_sessions_message">Şlýuzy täzeden işletmek işjeň agent sessiýalaryny keser. Şonda-da dowam edilsinmi?</string>
+    <string name="settings_gateway_update_continue_action">Täzele we täzeden işlet</string>
+    <string name="settings_gateway_update_updating">Şlýuz täzelenýär…</string>
+    <string name="settings_gateway_update_updating_message">Şlýuzyňyzda v%1$s ýüklenýär we barlanýar.</string>
+    <string name="settings_gateway_update_restarting">Şlýuz täzeden işledilýär…</string>
+    <string name="settings_gateway_update_restarting_message">Şlýuzyň gaýtadan onlaýn bolmagyna garaşylýar.</string>
+    <string name="settings_gateway_update_succeeded_title">Şlýuz täzelendi</string>
+    <string name="settings_gateway_update_succeeded_message">Şlýuzyňyz v%1$s wersiýasynda gaýtadan onlaýn boldy.</string>
+    <string name="settings_gateway_update_manual_restart_title">Täzeden işletmek gerek</string>
+    <string name="settings_gateway_update_manual_restart_message">Şlýuz v%1$s guruldy. Tamamlamak üçin kompýuteriňizde şlýuzy täzeden işlediň.</string>
+    <string name="settings_gateway_update_error_apply">Şlýuzy täzeläp bolmady.</string>
+    <string name="settings_gateway_update_error_timeout">Şlýuz wagtynda gaýtadan onlaýn bolmady. Kompýuteriňizde linebreak service status buýrugyny barlaň.</string>
 </resources>

@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">डाउनलोड गरिएको फाइल प्रमाणीकरणमा असफल भयो।</string>
     <string name="settings_update_error_permission">स्थापना अनुमति दिइएन।</string>
     <string name="settings_update_error_install">Android स्थापनाकर्ता खोल्न सकिएन।</string>
+    <string name="settings_gateway_update_row_title">गेटवे अपडेट</string>
+    <string name="settings_gateway_update_up_to_date_message">गेटवे v%1$s नै पछिल्लो संस्करण हो।</string>
+    <string name="settings_gateway_update_action">गेटवे अपडेट गर्नुहोस्</string>
+    <string name="settings_gateway_update_unsupported_title">रिमोट अपडेट उपलब्ध छैन</string>
+    <string name="settings_gateway_update_unsupported_message">यो गेटवे अपग्रेड गर्न आफ्नो कम्प्युटरमा linebreak update चलाउनुहोस्।</string>
+    <string name="settings_gateway_update_active_sessions_title">सक्रिय सत्र चलिरहेको छ</string>
+    <string name="settings_gateway_update_active_sessions_message">गेटवे पुनः सुरु गर्दा सक्रिय एजेन्ट सत्रहरू अवरुद्ध हुनेछन्। तैपनि जारी राख्ने?</string>
+    <string name="settings_gateway_update_continue_action">अपडेट र पुनः सुरु गर्नुहोस्</string>
+    <string name="settings_gateway_update_updating">गेटवे अपडेट हुँदै छ…</string>
+    <string name="settings_gateway_update_updating_message">तपाईंको गेटवेमा v%1$s डाउनलोड र प्रमाणित गरिँदै छ।</string>
+    <string name="settings_gateway_update_restarting">गेटवे पुनः सुरु हुँदै छ…</string>
+    <string name="settings_gateway_update_restarting_message">गेटवे फेरि अनलाइन आउन प्रतीक्षा गरिँदै छ।</string>
+    <string name="settings_gateway_update_succeeded_title">गेटवे अपडेट भयो</string>
+    <string name="settings_gateway_update_succeeded_message">तपाईंको गेटवे v%1$s मा फेरि अनलाइन आयो।</string>
+    <string name="settings_gateway_update_manual_restart_title">पुनः सुरु आवश्यक छ</string>
+    <string name="settings_gateway_update_manual_restart_message">गेटवे v%1$s स्थापना भयो। पूरा गर्न आफ्नो कम्प्युटरमा गेटवे पुनः सुरु गर्नुहोस्।</string>
+    <string name="settings_gateway_update_error_apply">गेटवे अपडेट गर्न सकिएन।</string>
+    <string name="settings_gateway_update_error_timeout">गेटवे समयमै फेरि अनलाइन आएन। आफ्नो कम्प्युटरमा linebreak service status जाँच गर्नुहोस्।</string>
 </resources>

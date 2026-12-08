@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Файли боргиришуда аз санҷиш нагузашт.</string>
     <string name="settings_update_error_permission">Иҷозати насб дода нашуд.</string>
     <string name="settings_update_error_install">Насбкунандаи Android-ро кушодан нашуд.</string>
+    <string name="settings_gateway_update_row_title">Навсозии шлюз</string>
+    <string name="settings_gateway_update_up_to_date_message">Шлюзи v%1$s версияи навтарин аст.</string>
+    <string name="settings_gateway_update_action">Навсозии шлюз</string>
+    <string name="settings_gateway_update_unsupported_title">Навсозии фосилавӣ дастнорас аст</string>
+    <string name="settings_gateway_update_unsupported_message">Барои навсозии ин шлюз дар компютери худ linebreak update-ро иҷро кунед.</string>
+    <string name="settings_gateway_update_active_sessions_title">Сеанси фаъол идома дорад</string>
+    <string name="settings_gateway_update_active_sessions_message">Бозоғозии шлюз сеансҳои фаъоли агентро қатъ мекунад. Бо вуҷуди ин идома диҳед?</string>
+    <string name="settings_gateway_update_continue_action">Навсозӣ ва бозоғозӣ</string>
+    <string name="settings_gateway_update_updating">Навсозии шлюз…</string>
+    <string name="settings_gateway_update_updating_message">Боргирӣ ва тасдиқи v%1$s дар шлюзи шумо.</string>
+    <string name="settings_gateway_update_restarting">Бозоғозии шлюз…</string>
+    <string name="settings_gateway_update_restarting_message">Интизори ба шабака баргаштани шлюз.</string>
+    <string name="settings_gateway_update_succeeded_title">Шлюз навсозӣ шуд</string>
+    <string name="settings_gateway_update_succeeded_message">Шлюзи шумо бо версияи v%1$s дубора онлайн шуд.</string>
+    <string name="settings_gateway_update_manual_restart_title">Бозоғозӣ лозим аст</string>
+    <string name="settings_gateway_update_manual_restart_message">Шлюзи v%1$s насб шуд. Барои анҷом шлюзро дар компютери худ бозоғозӣ кунед.</string>
+    <string name="settings_gateway_update_error_apply">Шлюзро навсозӣ кардан нашуд.</string>
+    <string name="settings_gateway_update_error_timeout">Шлюз сари вақт ба шабака барнагашт. Дар компютери худ linebreak service status-ро санҷед.</string>
 </resources>

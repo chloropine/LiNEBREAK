@@ -217,4 +217,22 @@
     <string name="settings_update_error_checksum">已下载的文件未通过校验。</string>
     <string name="settings_update_error_permission">未授予安装权限。</string>
     <string name="settings_update_error_install">无法打开 Android 安装程序。</string>
+    <string name="settings_gateway_update_row_title">网关更新</string>
+    <string name="settings_gateway_update_up_to_date_message">网关 v%1$s 已是最新版本。</string>
+    <string name="settings_gateway_update_action">更新网关</string>
+    <string name="settings_gateway_update_unsupported_title">无法远程更新</string>
+    <string name="settings_gateway_update_unsupported_message">请在电脑上运行 linebreak update 以升级此网关。</string>
+    <string name="settings_gateway_update_active_sessions_title">有活动会话正在运行</string>
+    <string name="settings_gateway_update_active_sessions_message">重启网关将中断正在运行的代理会话。仍要继续吗？</string>
+    <string name="settings_gateway_update_continue_action">更新并重启</string>
+    <string name="settings_gateway_update_updating">正在更新网关…</string>
+    <string name="settings_gateway_update_updating_message">正在网关上下载并校验 v%1$s。</string>
+    <string name="settings_gateway_update_restarting">正在重启网关…</string>
+    <string name="settings_gateway_update_restarting_message">正在等待网关重新上线。</string>
+    <string name="settings_gateway_update_succeeded_title">网关已更新</string>
+    <string name="settings_gateway_update_succeeded_message">你的网关已重新上线，当前版本为 v%1$s。</string>
+    <string name="settings_gateway_update_manual_restart_title">需要重启</string>
+    <string name="settings_gateway_update_manual_restart_message">已安装网关 v%1$s。请在电脑上重启网关以完成更新。</string>
+    <string name="settings_gateway_update_error_apply">无法更新网关。</string>
+    <string name="settings_gateway_update_error_timeout">网关未能及时重新上线。请在电脑上检查 linebreak service status。</string>
 </resources>

@@ -9,6 +9,7 @@ import cc.linebreak.server.live.MarkdownImageCache
 import cc.linebreak.server.live.markdownImageCacheKey
 import cc.linebreak.server.live.requestActiveSessionParents
 import cc.linebreak.server.live.requestAgents
+import cc.linebreak.server.live.requestApplyGatewayUpdate
 import cc.linebreak.server.live.requestArchiveSession
 import cc.linebreak.server.live.requestArchivedSessions
 import cc.linebreak.server.live.requestAssistantReply
@@ -28,6 +29,7 @@ import cc.linebreak.server.live.requestExportSession
 import cc.linebreak.server.live.requestFamilyPendingRequests
 import cc.linebreak.server.live.requestFindFiles
 import cc.linebreak.server.live.requestForkSession
+import cc.linebreak.server.live.requestGatewayUpdateStatus
 import cc.linebreak.server.live.requestGetSession
 import cc.linebreak.server.live.requestHealth
 import cc.linebreak.server.live.requestHistoryPage
@@ -60,6 +62,7 @@ import cc.linebreak.server.live.requestSendCommand
 import cc.linebreak.server.live.requestSendDeliveredPrompt
 import cc.linebreak.server.live.requestSendPrompt
 import cc.linebreak.server.live.requestServerCapabilities
+import cc.linebreak.server.live.requestServerInfo
 import cc.linebreak.server.live.requestSessionFamily
 import cc.linebreak.server.live.requestSetMCPConnected
 import cc.linebreak.server.live.requestSetPendingInputDelivery
@@ -92,6 +95,8 @@ import cc.linebreak.server.model.LiNEBREAKDirectoryListing
 import cc.linebreak.server.model.LiNEBREAKProject
 import cc.linebreak.server.model.LiNEBREAKFileReference
 import cc.linebreak.server.model.LiNEBREAKFormValue
+import cc.linebreak.server.model.LiNEBREAKGatewayUpdateResult
+import cc.linebreak.server.model.LiNEBREAKGatewayUpdateStatus
 import cc.linebreak.server.model.LiNEBREAKHomeSnapshot
 import cc.linebreak.server.model.LiNEBREAKModelCatalog
 import cc.linebreak.server.model.LiNEBREAKModelRef
@@ -102,6 +107,7 @@ import cc.linebreak.server.model.LiNEBREAKPendingInput
 import cc.linebreak.server.model.LiNEBREAKPendingRequests
 import cc.linebreak.server.model.LiNEBREAKPermissionReply
 import cc.linebreak.server.model.LiNEBREAKServerCapabilities
+import cc.linebreak.server.model.LiNEBREAKServerInfo
 import cc.linebreak.server.model.LiNEBREAKSession
 import cc.linebreak.server.model.LiNEBREAKSessionPage
 import cc.linebreak.server.model.LiNEBREAKSessionPageRequest
@@ -285,6 +291,12 @@ data class LiNEBREAKClient(
      * (`PUT` or `DELETE /api/experimental/push/device/:deviceID/session/:sessionID`).
      */
     val setPushSessionMuted: suspend (server: LiNEBREAKServer, deviceID: String, sessionID: String, muted: Boolean) -> Unit,
+    /** Reads the server's live identity (`GET /api/info`), used after a gateway restart. */
+    val serverInfo: suspend (server: LiNEBREAKServer) -> LiNEBREAKServerInfo = { throw LiNEBREAKClientError("Unstubbed") },
+    /** Checks whether a newer gateway release is available (`GET /api/update`). */
+    val gatewayUpdateStatus: suspend (server: LiNEBREAKServer, refresh: Boolean) -> LiNEBREAKGatewayUpdateStatus = { _, _ -> throw LiNEBREAKClientError("Unstubbed", statusCode = 404) },
+    /** Installs the latest gateway release and triggers a restart (`POST /api/update`). */
+    val applyGatewayUpdate: suspend (server: LiNEBREAKServer, allowActiveSessions: Boolean) -> LiNEBREAKGatewayUpdateResult = { _, _ -> throw LiNEBREAKClientError("Unstubbed", statusCode = 404) },
 ) {
     suspend fun replyPermission(server: LiNEBREAKServer, sessionID: String, requestID: String, reply: LiNEBREAKPermissionReply, message: String?) =
         replyPermission(server, sessionID, requestID, reply, message, null)
@@ -381,6 +393,9 @@ data class LiNEBREAKClient(
             offersPush = ::requestOffersPush,
             mutedPushSessions = ::requestMutedPushSessions,
             setPushSessionMuted = ::requestSetPushSessionMuted,
+            serverInfo = ::requestServerInfo,
+            gatewayUpdateStatus = ::requestGatewayUpdateStatus,
+            applyGatewayUpdate = ::requestApplyGatewayUpdate,
         )
 
         /**

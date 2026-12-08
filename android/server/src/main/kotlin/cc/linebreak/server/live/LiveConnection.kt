@@ -6,6 +6,9 @@ import cc.linebreak.server.LiNEBREAKPairingLink
 import cc.linebreak.server.LiNEBREAKServer
 import cc.linebreak.server.R
 import cc.linebreak.server.ServerLinkStore
+import cc.linebreak.server.model.LiNEBREAKGatewayUpdateResult
+import cc.linebreak.server.model.LiNEBREAKGatewayUpdateStatus
+import cc.linebreak.server.model.LiNEBREAKServerInfo
 import cc.linebreak.server.retry.RequestIdempotency
 import cc.linebreak.server.retry.RetryPolicy
 import kotlinx.coroutines.cancelChildren
@@ -30,6 +33,44 @@ internal suspend fun requestHealth(server: LiNEBREAKServer) {
     )
     if (!info.identifies(server)) throw LiNEBREAKClientError("A different LiNEBREAK server answered at this address.")
 }
+
+internal suspend fun requestServerInfo(server: LiNEBREAKServer): LiNEBREAKServerInfo {
+    val info = request<ServerInfoPayload>(
+        "/api/info", timeout = ServerLinkStore.probeTimeout, retry = RetryPolicy.once,
+        followsRedirects = false, isConnectionProbe = true, server = server,
+    )
+    if (!info.identifies(server)) throw LiNEBREAKClientError("A different LiNEBREAK server answered at this address.")
+    return LiNEBREAKServerInfo(version = info.version, pid = info.pid.toLong())
+}
+
+@Serializable
+private data class ApplyGatewayUpdateBody(
+    val allowActiveSessions: Boolean,
+)
+
+internal suspend fun requestGatewayUpdateStatus(
+    server: LiNEBREAKServer,
+    refresh: Boolean,
+): LiNEBREAKGatewayUpdateStatus = request(
+    "/api/update",
+    query = if (refresh) listOf("refresh" to "true") else emptyList(),
+    timeout = 15.seconds,
+    retry = RetryPolicy.once,
+    server = server,
+)
+
+internal suspend fun requestApplyGatewayUpdate(
+    server: LiNEBREAKServer,
+    allowActiveSessions: Boolean,
+): LiNEBREAKGatewayUpdateResult = request(
+    "/api/update",
+    method = "POST",
+    body = encodedBody(ApplyGatewayUpdateBody(allowActiveSessions), "gateway update"),
+    timeout = 90.seconds,
+    idempotency = RequestIdempotency.Unsafe,
+    retry = RetryPolicy.once,
+    server = server,
+)
 
 internal suspend fun requestRedeemPairing(link: LiNEBREAKPairingLink): LiNEBREAKServer {
     // Which address the phone can reach depends on its network, so every listed one is

@@ -82,8 +82,9 @@ password_env = "LINEBREAK_BASIC_PASSWORD"
 # [auth.bearer]
 # token_env = "LINEBREAK_BEARER_TOKEN"
 
-# [push]
-# relay_origin = "https://relay.linebreak.cc"
+# Push notifications for Android (keep https://relay.linebreak.cc unless hosting your own relay)
+[push]
+relay_origin = "https://relay.linebreak.cc"
 
 [harnesses.opencode]
 command = "opencode"
@@ -115,7 +116,7 @@ The user service reads `~/.linebreak/env`. If you run `linebreak serve` in the f
 | `server.upload_dir` | Physical directory for temporary uploads. Set an absolute path to override `/tmp/linebreak/uploads`. |
 | `auth.basic.username` and `auth.basic.password_env` | Basic auth username and the name of the environment variable holding its password, such as `LINEBREAK_BASIC_PASSWORD`. |
 | `auth.bearer.token_env` | Name of the environment variable holding the Bearer token, such as `LINEBREAK_BEARER_TOKEN`. You can use it alongside Basic auth or instead of it. |
-| `push.relay_origin` | Optional HTTPS relay origin. Set `https://relay.linebreak.cc` to enable the relay used by the Android client. |
+| `push.relay_origin` | HTTPS push relay origin used to send end-to-end encrypted notifications to Android. Leave it set to `https://relay.linebreak.cc` unless you host your own relay, or remove `[push]` to disable push notifications. |
 | `harnesses.<id>.command` and `args` | Executable and its arguments. Bare commands resolve on `PATH`. Paths containing a slash resolve from the config file's directory when relative. Built-in IDs use the ACP commands above by default. |
 | `harnesses.<id>.workspace_roots` | Replaces the shared workspace list for this harness. Set `[]` to expose zero roots. |
 | `harnesses.<id>.scanner` | Optional read-only fallback for session discovery. Set `format` to `json_index` or `codex_rollout` and supply a `path` under an allowed root. Relative scanner paths resolve from each workspace root. |

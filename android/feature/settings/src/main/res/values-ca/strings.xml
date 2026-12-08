@@ -221,4 +221,22 @@
     <string name="settings_update_error_checksum">El fitxer baixat no ha passat la verificació.</string>
     <string name="settings_update_error_permission">No s’ha concedit el permís d’instal·lació.</string>
     <string name="settings_update_error_install">No s’ha pogut obrir l’instal·lador d’Android.</string>
+    <string name="settings_gateway_update_row_title">Actualització de la passarel·la</string>
+    <string name="settings_gateway_update_up_to_date_message">La passarel·la v%1$s és la darrera versió.</string>
+    <string name="settings_gateway_update_action">Actualitza la passarel·la</string>
+    <string name="settings_gateway_update_unsupported_title">Actualització remota no disponible</string>
+    <string name="settings_gateway_update_unsupported_message">Executa linebreak update al teu ordinador per actualitzar aquesta passarel·la.</string>
+    <string name="settings_gateway_update_active_sessions_title">Sessió activa en curs</string>
+    <string name="settings_gateway_update_active_sessions_message">Reiniciar la passarel·la interromprà les sessions d’agent actives. Vols continuar igualment?</string>
+    <string name="settings_gateway_update_continue_action">Actualitza i reinicia</string>
+    <string name="settings_gateway_update_updating">S’està actualitzant la passarel·la…</string>
+    <string name="settings_gateway_update_updating_message">S’està baixant i verificant la v%1$s a la passarel·la.</string>
+    <string name="settings_gateway_update_restarting">S’està reiniciant la passarel·la…</string>
+    <string name="settings_gateway_update_restarting_message">S’està esperant que la passarel·la torni a estar en línia.</string>
+    <string name="settings_gateway_update_succeeded_title">Passarel·la actualitzada</string>
+    <string name="settings_gateway_update_succeeded_message">La passarel·la torna a estar en línia amb la v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Cal reiniciar</string>
+    <string name="settings_gateway_update_manual_restart_message">S’ha instal·lat la passarel·la v%1$s. Reinicia la passarel·la a l’ordinador per acabar.</string>
+    <string name="settings_gateway_update_error_apply">No s’ha pogut actualitzar la passarel·la.</string>
+    <string name="settings_gateway_update_error_timeout">La passarel·la no ha tornat a estar en línia a temps. Comprova linebreak service status a l’ordinador.</string>
 </resources>

@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Изтегленият файл не премина проверката.</string>
     <string name="settings_update_error_permission">Разрешението за инсталиране не беше дадено.</string>
     <string name="settings_update_error_install">Инсталаторът на Android не можа да бъде отворен.</string>
+    <string name="settings_gateway_update_row_title">Обновяване на шлюза</string>
+    <string name="settings_gateway_update_up_to_date_message">Шлюзът v%1$s е най-новата версия.</string>
+    <string name="settings_gateway_update_action">Обнови шлюза</string>
+    <string name="settings_gateway_update_unsupported_title">Дистанционното обновяване е недостъпно</string>
+    <string name="settings_gateway_update_unsupported_message">Изпълнете linebreak update на компютъра си, за да обновите този шлюз.</string>
+    <string name="settings_gateway_update_active_sessions_title">Активна сесия в ход</string>
+    <string name="settings_gateway_update_active_sessions_message">Рестартирането на шлюза ще прекъсне активните сесии на агента. Да продължим ли въпреки това?</string>
+    <string name="settings_gateway_update_continue_action">Обнови и рестартирай</string>
+    <string name="settings_gateway_update_updating">Обновяване на шлюза…</string>
+    <string name="settings_gateway_update_updating_message">Изтегляне и проверка на v%1$s на вашия шлюз.</string>
+    <string name="settings_gateway_update_restarting">Рестартиране на шлюза…</string>
+    <string name="settings_gateway_update_restarting_message">Изчакване шлюзът да се върне онлайн.</string>
+    <string name="settings_gateway_update_succeeded_title">Шлюзът е обновен</string>
+    <string name="settings_gateway_update_succeeded_message">Шлюзът отново е онлайн с версия v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Необходимо е рестартиране</string>
+    <string name="settings_gateway_update_manual_restart_message">Шлюзът v%1$s е инсталиран. Рестартирайте шлюза на компютъра си, за да завършите.</string>
+    <string name="settings_gateway_update_error_apply">Шлюзът не можа да бъде обновен.</string>
+    <string name="settings_gateway_update_error_timeout">Шлюзът не се върна онлайн навреме. Проверете linebreak service status на компютъра си.</string>
 </resources>

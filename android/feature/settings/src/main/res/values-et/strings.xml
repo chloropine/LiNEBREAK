@@ -219,4 +219,22 @@
     <string name="settings_update_error_checksum">Allalaaditud fail ei läbinud kontrolli.</string>
     <string name="settings_update_error_permission">Installimisluba ei antud.</string>
     <string name="settings_update_error_install">Androidi installijat ei õnnestunud avada.</string>
+    <string name="settings_gateway_update_row_title">Lüüsi uuendus</string>
+    <string name="settings_gateway_update_up_to_date_message">Lüüs v%1$s on uusim versioon.</string>
+    <string name="settings_gateway_update_action">Uuenda lüüsi</string>
+    <string name="settings_gateway_update_unsupported_title">Kauguuendus pole saadaval</string>
+    <string name="settings_gateway_update_unsupported_message">Selle lüüsi uuendamiseks käivita oma arvutis linebreak update.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktiivne seanss käib</string>
+    <string name="settings_gateway_update_active_sessions_message">Lüüsi taaskäivitamine katkestab aktiivsed agendiseansid. Kas jätkata siiski?</string>
+    <string name="settings_gateway_update_continue_action">Uuenda ja taaskäivita</string>
+    <string name="settings_gateway_update_updating">Lüüsi uuendamine…</string>
+    <string name="settings_gateway_update_updating_message">Versiooni v%1$s allalaadimine ja kontrollimine sinu lüüsis.</string>
+    <string name="settings_gateway_update_restarting">Lüüsi taaskäivitamine…</string>
+    <string name="settings_gateway_update_restarting_message">Oodatakse lüüsi võrku naasmist.</string>
+    <string name="settings_gateway_update_succeeded_title">Lüüs uuendatud</string>
+    <string name="settings_gateway_update_succeeded_message">Sinu lüüs on versiooniga v%1$s taas võrgus.</string>
+    <string name="settings_gateway_update_manual_restart_title">Vajalik on taaskäivitus</string>
+    <string name="settings_gateway_update_manual_restart_message">Lüüs v%1$s on installitud. Lõpetamiseks taaskäivita lüüs oma arvutis.</string>
+    <string name="settings_gateway_update_error_apply">Lüüsi ei õnnestunud uuendada.</string>
+    <string name="settings_gateway_update_error_timeout">Lüüs ei tulnud õigel ajal võrku tagasi. Kontrolli arvutis käsku linebreak service status.</string>
 </resources>

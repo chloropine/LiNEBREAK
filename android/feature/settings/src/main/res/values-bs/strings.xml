@@ -221,4 +221,22 @@
     <string name="settings_update_error_checksum">Preuzeta datoteka nije prošla provjeru.</string>
     <string name="settings_update_error_permission">Dozvola za instalaciju nije odobrena.</string>
     <string name="settings_update_error_install">Nije moguće otvoriti Android instalater.</string>
+    <string name="settings_gateway_update_row_title">Ažuriranje gatewaya</string>
+    <string name="settings_gateway_update_up_to_date_message">Gateway v%1$s je najnovija verzija.</string>
+    <string name="settings_gateway_update_action">Ažuriraj gateway</string>
+    <string name="settings_gateway_update_unsupported_title">Udaljeno ažuriranje nije dostupno</string>
+    <string name="settings_gateway_update_unsupported_message">Pokrenite linebreak update na svom računaru da nadogradite ovaj gateway.</string>
+    <string name="settings_gateway_update_active_sessions_title">Aktivna sesija je u toku</string>
+    <string name="settings_gateway_update_active_sessions_message">Ponovno pokretanje gatewaya će prekinuti aktivne sesije agenata. Nastaviti svejedno?</string>
+    <string name="settings_gateway_update_continue_action">Ažuriraj i ponovo pokreni</string>
+    <string name="settings_gateway_update_updating">Ažuriranje gatewaya…</string>
+    <string name="settings_gateway_update_updating_message">Preuzimanje i provjera verzije v%1$s na vašem gatewayu.</string>
+    <string name="settings_gateway_update_restarting">Ponovno pokretanje gatewaya…</string>
+    <string name="settings_gateway_update_restarting_message">Čekanje da gateway ponovo bude na mreži.</string>
+    <string name="settings_gateway_update_succeeded_title">Gateway ažuriran</string>
+    <string name="settings_gateway_update_succeeded_message">Vaš gateway je ponovo na mreži na verziji v%1$s.</string>
+    <string name="settings_gateway_update_manual_restart_title">Potrebno ponovno pokretanje</string>
+    <string name="settings_gateway_update_manual_restart_message">Gateway v%1$s je instaliran. Ponovo pokrenite gateway na računaru da završite.</string>
+    <string name="settings_gateway_update_error_apply">Nije moguće ažurirati gateway.</string>
+    <string name="settings_gateway_update_error_timeout">Gateway se nije vratio na mrežu na vrijeme. Provjerite linebreak service status na računaru.</string>
 </resources>
