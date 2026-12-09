@@ -193,6 +193,7 @@
     <string name="settings_update_row_title">Rakenduse uuendus</string>
     <string name="settings_update_title">Rakenduse uuendus</string>
     <string name="settings_update_available_badge">Uus</string>
+    <string name="settings_update_banner_action">Uuenda</string>
     <string name="settings_update_available_title">Uuendus saadaval</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Väljalaskemärkmed</string>

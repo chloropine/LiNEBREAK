@@ -191,6 +191,7 @@
     <string name="settings_update_row_title">အက်ပ်အပ်ဒိတ်</string>
     <string name="settings_update_title">အက်ပ်အပ်ဒိတ်</string>
     <string name="settings_update_available_badge">အသစ်</string>
+    <string name="settings_update_banner_action">အပ်ဒိတ်လုပ်မည်</string>
     <string name="settings_update_available_title">အပ်ဒိတ်ရနိုင်ပါပြီ</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">ထုတ်ဝေမှုမှတ်စုများ</string>

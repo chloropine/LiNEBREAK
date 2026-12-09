@@ -100,6 +100,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
              */
             fun focusingServers(server: LiNEBREAKServer?) = State(server = server, path = listOf(SettingsPage.Server))
 
+            /** Opened from the update notification banner: Settings arrives showing the App Update page. */
+            fun focusingUpdates(server: LiNEBREAKServer?) = State(server = server, path = listOf(SettingsPage.Updates))
+
             /** What's New opened from the drawer's row, pushed the same way as Settings. */
             fun whatsNew(server: LiNEBREAKServer?) = State(server = server, root = Root.whatsNew)
         }

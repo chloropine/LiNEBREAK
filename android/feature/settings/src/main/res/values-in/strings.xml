@@ -191,6 +191,7 @@
     <string name="settings_update_row_title">Pembaruan Aplikasi</string>
     <string name="settings_update_title">Pembaruan Aplikasi</string>
     <string name="settings_update_available_badge">Baru</string>
+    <string name="settings_update_banner_action">Perbarui</string>
     <string name="settings_update_available_title">Pembaruan Tersedia</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Catatan Rilis</string>

@@ -14,6 +14,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -26,11 +27,16 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
@@ -56,6 +62,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cc.linebreak.core.R as CoreR
 import cc.linebreak.core.dependencies.dependency
@@ -105,6 +112,106 @@ fun AppUpdateSettingsPage(store: SettingsStore) {
                 onDismiss = updateStore::dismissPrompt,
                 modifier = Modifier.padding(20.dp),
             )
+        }
+    }
+}
+
+/**
+ * Non-blocking notification banner shown after launch when a newer GitHub release is available.
+ * Tapping Update takes the user to the App Update screen.
+ */
+@Composable
+fun AppUpdateBanner(
+    currentVersion: String,
+    latestVersion: String,
+    onUpdate: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LiNEBREAKTheme.colors
+    Surface(
+        modifier = modifier
+            .statusBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .widthIn(max = 520.dp)
+            .fillMaxWidth()
+            .testTag("app-update-banner"),
+        shape = RoundedCornerShape(LiNEBREAKRadius.card),
+        color = colors.groupedCard,
+        contentColor = colors.text,
+        border = LiNEBREAKSurfaces.border,
+        shadowElevation = 6.dp,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .background(colors.accent.copy(alpha = 0.14f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                LiNEBREAKIcon(
+                    symbol = SFSymbol.ArrowDownCircleFill,
+                    contentDescription = null,
+                    size = 18.dp,
+                    tint = colors.accent,
+                )
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(1.dp),
+            ) {
+                Text(
+                    stringResource(R.string.settings_update_available_title),
+                    style = LiNEBREAKTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold),
+                    color = colors.text,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    stringResource(R.string.settings_update_version_transition, currentVersion, latestVersion),
+                    style = LiNEBREAKTextStyles.caption1.copy(fontFeatureSettings = "tnum"),
+                    color = colors.secondaryText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Button(
+                onClick = onUpdate,
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colors.accent,
+                    contentColor = Color.White,
+                ),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                modifier = Modifier
+                    .heightIn(min = 36.dp)
+                    .testTag("app-update-banner-action"),
+            ) {
+                Text(
+                    stringResource(R.string.settings_update_banner_action),
+                    style = LiNEBREAKTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold),
+                    maxLines = 1,
+                )
+            }
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .size(36.dp)
+                    .testTag("app-update-banner-dismiss"),
+            ) {
+                LiNEBREAKIcon(
+                    symbol = SFSymbol.Xmark,
+                    contentDescription = stringResource(R.string.settings_update_later_action),
+                    size = 16.dp,
+                    tint = colors.secondaryText,
+                )
+            }
         }
     }
 }

@@ -193,6 +193,7 @@
     <string name="settings_update_row_title">App-Update</string>
     <string name="settings_update_title">App-Update</string>
     <string name="settings_update_available_badge">Neu</string>
+    <string name="settings_update_banner_action">Aktualisieren</string>
     <string name="settings_update_available_title">Update verfügbar</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Versionshinweise</string>

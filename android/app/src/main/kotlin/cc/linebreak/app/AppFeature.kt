@@ -550,7 +550,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         Action.Task -> {
             migrateSettingsIfNeeded(state.knownServers)
             if (shared(SharedKeys.soundEffects).value) dependency(SoundEffectsClient).prepare()
-            dependency(AppUpdateStore).checkIfDue()
+            dependency(AppUpdateStore).checkOnLaunch()
             // Restored home owns revalidation; never replace its cached list with setup.
             val saved = state.savedServer.value
             if (state.connection != State.Connection.Idle || state.home != null) Reduced(state)

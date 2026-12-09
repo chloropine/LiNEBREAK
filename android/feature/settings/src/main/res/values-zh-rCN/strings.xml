@@ -191,6 +191,7 @@
     <string name="settings_update_row_title">应用更新</string>
     <string name="settings_update_title">应用更新</string>
     <string name="settings_update_available_badge">新版</string>
+    <string name="settings_update_banner_action">更新</string>
     <string name="settings_update_available_title">有可用更新</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">发行说明</string>

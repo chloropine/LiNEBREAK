@@ -191,6 +191,7 @@
     <string name="settings_update_row_title">ອັບເດດແອັບ</string>
     <string name="settings_update_title">ອັບເດດແອັບ</string>
     <string name="settings_update_available_badge">ໃໝ່</string>
+    <string name="settings_update_banner_action">ອັບເດດ</string>
     <string name="settings_update_available_title">ມີການອັບເດດ</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">ບັນທຶກການອອກ</string>

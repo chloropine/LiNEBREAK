@@ -106,6 +106,12 @@ private fun HarnessIcon(machine: LiNEBREAKServer, info: HarnessInfo?) {
         ProjectIconRequest(gateway, "harness:${info.id}", source)
     }
     val icon = rememberProjectIcon(request)
-    if (icon == null) LiNEBREAKIcon(SFSymbol.Terminal, null, size = 20.dp)
-    else Image(icon.bitmap.asImageBitmap(), null, Modifier.size(20.dp))
+    val bundled = remember(machine.harnessID, info?.id, info?.icon) {
+        BrandAssets.harnessAsset(info?.id ?: machine.harnessID, info?.icon)
+    }
+    when {
+        icon != null -> Image(icon.bitmap.asImageBitmap(), null, Modifier.size(20.dp))
+        bundled != null -> TemplateAssetImage(bundled, Modifier.size(20.dp))
+        else -> LiNEBREAKIcon(SFSymbol.Terminal, null, size = 20.dp)
+    }
 }

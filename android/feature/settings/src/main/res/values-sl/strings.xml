@@ -197,6 +197,7 @@
     <string name="settings_update_row_title">Posodobitev aplikacije</string>
     <string name="settings_update_title">Posodobitev aplikacije</string>
     <string name="settings_update_available_badge">Nova</string>
+    <string name="settings_update_banner_action">Posodobi</string>
     <string name="settings_update_available_title">Na voljo je posodobitev</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Opombe ob izdaji</string>

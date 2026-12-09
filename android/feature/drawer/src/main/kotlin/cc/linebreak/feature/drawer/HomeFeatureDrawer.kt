@@ -22,6 +22,7 @@ import cc.linebreak.feature.drawer.HomeFeature.Action
 import cc.linebreak.feature.drawer.HomeFeature.State
 import cc.linebreak.feature.session.*
 import cc.linebreak.feature.settings.SettingsFeature
+import cc.linebreak.feature.settings.SettingsPage
 import cc.linebreak.feature.system.SystemAction
 import cc.linebreak.feature.system.notifications.SessionNotificationsClient
 import cc.linebreak.feature.system.share.ShareInboxClient
@@ -50,6 +51,23 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
 
         Action.ManageServersTapped ->
             return Reduced(if (state.settings != null) state else state.presentingSettings(SettingsFeature.State.focusingServers(state.server)))
+
+        Action.AppUpdatesTapped -> {
+            val current = state.settings
+            val next = if (current == null) {
+                state.presentingSettings(SettingsFeature.State.focusingUpdates(state.server))
+            } else if (current.path.lastOrNull() == SettingsPage.Updates) {
+                state
+            } else {
+                state.copy(
+                    settings = current.copy(
+                        root = SettingsFeature.State.Root.settings,
+                        path = listOf(SettingsPage.Updates),
+                    ),
+                )
+            }
+            return Reduced(next)
+        }
 
         is Action.SessionDrawerArrived -> {
             var s = state.copy(isDrawerOpen = action.isOpen)

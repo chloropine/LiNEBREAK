@@ -193,6 +193,7 @@
     <string name="settings_update_row_title">Апп шинэчлэл</string>
     <string name="settings_update_title">Апп шинэчлэл</string>
     <string name="settings_update_available_badge">Шинэ</string>
+    <string name="settings_update_banner_action">Шинэчлэх</string>
     <string name="settings_update_available_title">Шинэчлэл бэлэн байна</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Хувилбарын тэмдэглэл</string>

@@ -193,6 +193,7 @@
     <string name="settings_update_row_title">Appuppdatering</string>
     <string name="settings_update_title">Appuppdatering</string>
     <string name="settings_update_available_badge">Ny</string>
+    <string name="settings_update_banner_action">Uppdatera</string>
     <string name="settings_update_available_title">Uppdatering tillgänglig</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Versionsanteckningar</string>

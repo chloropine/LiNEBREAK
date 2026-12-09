@@ -191,6 +191,7 @@
     <string name="settings_update_row_title">ការធ្វើបច្ចុប្បន្នភាពកម្មវិធី</string>
     <string name="settings_update_title">ការធ្វើបច្ចុប្បន្នភាពកម្មវិធី</string>
     <string name="settings_update_available_badge">ថ្មី</string>
+    <string name="settings_update_banner_action">ធ្វើបច្ចុប្បន្នភាព</string>
     <string name="settings_update_available_title">មានការធ្វើបច្ចុប្បន្នភាព</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">កំណត់ត្រាកំណែ</string>

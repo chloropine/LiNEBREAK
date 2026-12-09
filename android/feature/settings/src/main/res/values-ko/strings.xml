@@ -191,6 +191,7 @@
     <string name="settings_update_row_title">앱 업데이트</string>
     <string name="settings_update_title">앱 업데이트</string>
     <string name="settings_update_available_badge">새 버전</string>
+    <string name="settings_update_banner_action">업데이트</string>
     <string name="settings_update_available_title">업데이트 가능</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">릴리스 노트</string>

@@ -197,6 +197,7 @@
     <string name="settings_update_row_title">Оновлення додатка</string>
     <string name="settings_update_title">Оновлення додатка</string>
     <string name="settings_update_available_badge">Нове</string>
+    <string name="settings_update_banner_action">Оновити</string>
     <string name="settings_update_available_title">Доступне оновлення</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Нотатки до випуску</string>

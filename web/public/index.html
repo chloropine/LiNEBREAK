@@ -55,7 +55,7 @@
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="intro">
       <h1 id="intro">The Android <span class="nowrap">meta-harness</span> you've been waiting for.</h1>
-      <p class="hero-summary">Run the Rust gateway on Linux to follow live transcripts and handle permission requests or forms from Android. Add the optional push relay for encrypted alerts.</p>
+      <p class="hero-summary">Run Claude, Codex, OpenCode, and AntiGravity on your Linux machines straight from your phone. Follow live sessions and jump in whenever an agent needs you.</p>
       <div class="actions">
         <a class="button primary" href="https://github.com/chloropine/LiNEBREAK/releases/latest">Download for Android</a>
         <a class="button" href="https://github.com/chloropine/LiNEBREAK">View on GitHub</a>
@@ -301,29 +301,17 @@ linebreak service install &amp;&amp; linebreak service start</code></pre>
             <button type="button" class="button copy-command" data-copy aria-label="Copy gateway configuration" hidden>Copy</button>
           </div>
           <pre tabindex="0" aria-labelledby="gateway-config-file"><code><span class="toml-section">[server]</span>
-listen = <span class="toml-string">"127.0.0.1:4096"</span>
-urls = [<span class="toml-string">"https://gateway.home.arpa"</span>]
+listen = <span class="toml-string">"127.0.0.1:4097"</span>
+urls = [<span class="toml-string">"http://gateway.home.arpa"</span>]
 workspace_roots = [<span class="toml-string">"/home/alex/projects"</span>]
-<span class="toml-comment"># default_harness = "opencode"
-# data_dir = "/home/alex/.linebreak"
-# upload_dir = "/home/alex/.linebreak/uploads"</span>
 
 <span class="toml-section">[auth.basic]</span>
-username = <span class="toml-string">"mobile"</span>
+username = <span class="toml-string">"alex"</span>
 password_env = <span class="toml-string">"LINEBREAK_BASIC_PASSWORD"</span>
 
-<span class="toml-comment"># [auth.bearer]
-# token_env = "LINEBREAK_BEARER_TOKEN"
-
-# Push notifications for Android (keep https://relay.linebreak.cc unless hosting your own relay)</span>
+<span class="toml-comment"># Push notifications for Android (keep https://relay.linebreak.cc unless hosting your own relay)</span>
 <span class="toml-section">[push]</span>
-relay_origin = <span class="toml-string">"https://relay.linebreak.cc"</span>
-
-<span class="toml-section">[harnesses.opencode]</span>
-command = <span class="toml-string">"opencode"</span>
-args = [<span class="toml-string">"acp"</span>]
-workspace_roots = [<span class="toml-string">"/home/alex/projects"</span>]
-<span class="toml-comment"># scanner = { format = "json_index", path = ".linebreak/sessions.json" }</span></code></pre>
+relay_origin = <span class="toml-string">"https://relay.linebreak.cc"</span></code></pre>
         </div>
       </div>
     </section>

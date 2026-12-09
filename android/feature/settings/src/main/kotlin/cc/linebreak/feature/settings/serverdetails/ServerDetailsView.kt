@@ -3,12 +3,17 @@ package cc.linebreak.feature.settings.serverdetails
 import cc.linebreak.core.R as CoreR
 import androidx.compose.ui.res.stringResource
 import cc.linebreak.feature.settings.R
+import cc.linebreak.feature.settings.SettingsBadge
 import cc.linebreak.feature.settings.SettingsDivider
 import cc.linebreak.feature.settings.SettingsRow
+import cc.linebreak.feature.settings.SettingsRowFrame
+import cc.linebreak.feature.settings.SettingsRowText
 import cc.linebreak.feature.settings.settingsSection
 import cc.linebreak.server.HarnessStatus
 
+import cc.linebreak.core.ui.BrandAssets
 import cc.linebreak.core.ui.LiNEBREAKContentUnavailable
+import cc.linebreak.core.ui.TemplateAssetImage
 import cc.linebreak.core.ui.LiNEBREAKTextField
 import cc.linebreak.core.ui.LiNEBREAKRadius
 import cc.linebreak.core.diagnostics.HidesFromScreenshots
@@ -159,7 +164,16 @@ fun ServerDetailsPage(store: SettingsStore) {
                                 HarnessStatus.AuthRequired -> R.string.settings_server_details_harness_auth_required
                                 HarnessStatus.Unavailable -> R.string.settings_server_details_harness_unavailable
                             }
-                            SettingsRow(harness.name, symbol = null, badge = stringResource(status))
+                            val harnessAsset = BrandAssets.harnessAsset(harness.id, harness.icon)
+                            SettingsRowFrame {
+                                if (harnessAsset != null) {
+                                    TemplateAssetImage(harnessAsset, Modifier.size(20.dp), tint = LiNEBREAKTheme.colors.text)
+                                } else {
+                                    LiNEBREAKIcon(SFSymbol.Terminal, contentDescription = null, size = 20.dp, tint = LiNEBREAKTheme.colors.text)
+                                }
+                                SettingsRowText(harness.name, summary = null, modifier = Modifier.weight(1f))
+                                SettingsBadge(stringResource(status))
+                            }
                             details.error?.let { message ->
                                 SettingsDivider()
                                 SettingsRow(stringResource(R.string.settings_server_details_load_error), symbol = null, value = message)
