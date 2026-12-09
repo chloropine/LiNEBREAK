@@ -28,6 +28,7 @@ import cc.linebreak.feature.session.SessionTimers
 import cc.linebreak.feature.session.isDraft
 import cc.linebreak.feature.settings.HomeSettingsFeature
 import cc.linebreak.feature.settings.SettingsFeature
+import cc.linebreak.feature.settings.SettingsPage
 import cc.linebreak.feature.system.notifications.NotificationPermission
 import cc.linebreak.feature.system.notifications.NotificationPermissionClient
 import cc.linebreak.feature.system.notifications.PushSetting
@@ -151,6 +152,16 @@ class HomeFeatureTests {
         assertTrue(store.state.isSettingsShown)
         store.send(Action.SettingsShownChanged(false)) { it.copy(settings = null).syncingTranscriptCover() }
         assertFalse(store.state.isSettingsShown)
+    }
+
+    @Test
+    fun appUpdatesOpensSettingsDirectlyToUpdatesPage() = homeTest { h ->
+        val state = h.state { HomeFeature.State(savedServer, snapshot(emptyList())) }
+        val store = h.store(state)
+        store.send(Action.AppUpdatesTapped) {
+            h.state { it.presentingSettings(SettingsFeature.State.focusingUpdates(savedServer)).syncingTranscriptCover() }
+        }
+        assertEquals(listOf(SettingsPage.Updates), store.state.settings?.path)
     }
 
     @Test

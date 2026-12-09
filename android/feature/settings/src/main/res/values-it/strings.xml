@@ -195,6 +195,7 @@
     <string name="settings_update_row_title">Aggiornamento app</string>
     <string name="settings_update_title">Aggiornamento app</string>
     <string name="settings_update_available_badge">Nuovo</string>
+    <string name="settings_update_banner_action">Aggiorna</string>
     <string name="settings_update_available_title">Aggiornamento disponibile</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Note di rilascio</string>

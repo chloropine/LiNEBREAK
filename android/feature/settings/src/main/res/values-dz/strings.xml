@@ -191,6 +191,7 @@
     <string name="settings_update_row_title">གློག་རིམ་དུས་མཐུན།</string>
     <string name="settings_update_title">གློག་རིམ་དུས་མཐུན།</string>
     <string name="settings_update_available_badge">གསརཔ།</string>
+    <string name="settings_update_banner_action">དུས་མཐུན་བཟོ</string>
     <string name="settings_update_available_title">དུས་མཐུན་འཐོབ་ཚུགས།</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">གསར་བཏོན་དྲན་ཐོ།</string>

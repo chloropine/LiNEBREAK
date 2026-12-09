@@ -203,6 +203,44 @@ class AppUpdateTests {
     }
 
     @Test
+    fun checkOnLaunchRunsWithin24HourThrottleAndHidePromptPreservesDismissalState() = runTest {
+        val fetches = AtomicInteger(0)
+        val currentNow = Instant.ofEpochSecond(1_700_000_000)
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val client = AppUpdateClient(
+            isEnabled = { true },
+            currentVersion = { "0.2.0" },
+            fetchLatestRelease = {
+                fetches.incrementAndGet()
+                release("0.3.0")
+            },
+        )
+        withDependenciesSuspending({ this[AppUpdateClient] = client }) {
+            // Even when a recent check was recorded minutes ago, cold launch still checks.
+            shared(SharedKeys.appUpdateLastCheckedAt).set(currentNow.minusSeconds(300))
+            val store = AppUpdateStore(
+                client = { client },
+                now = { currentNow },
+                scope = CoroutineScope(SupervisorJob() + dispatcher),
+            )
+
+            store.checkOnLaunch()
+            assertEquals(1, fetches.get())
+            assertTrue(store.state.value.stage is AppUpdateStage.Available)
+            assertTrue(store.state.value.promptVisible)
+
+            // Calling checkOnLaunch again in the same process does not re-fetch.
+            store.checkOnLaunch()
+            assertEquals(1, fetches.get())
+
+            // Navigating to the update screen hides the banner without permanently dismissing the version.
+            store.hidePrompt()
+            assertFalse(store.state.value.promptVisible)
+            assertNull(shared(SharedKeys.appUpdateDismissedVersion).value)
+        }
+    }
+
+    @Test
     fun checksumMismatchSurfacesVerificationFailure() = runTest {
         val dispatcher = UnconfinedTestDispatcher(testScheduler)
         val client = AppUpdateClient(

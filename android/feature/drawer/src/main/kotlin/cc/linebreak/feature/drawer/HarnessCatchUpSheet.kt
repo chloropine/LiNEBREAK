@@ -42,9 +42,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cc.linebreak.core.store.StoreOf
 import cc.linebreak.core.store.observe
+import cc.linebreak.core.ui.BrandAssets
 import cc.linebreak.core.ui.LiNEBREAKIcon
 import cc.linebreak.core.ui.LiNEBREAKIconButton
 import cc.linebreak.core.ui.LiNEBREAKIconButtonStyle
+import cc.linebreak.core.ui.TemplateAssetImage
 import cc.linebreak.core.ui.LiNEBREAKShape
 import cc.linebreak.core.ui.LiNEBREAKSheetHandle
 import cc.linebreak.core.ui.LiNEBREAKSurfaces
@@ -196,17 +198,27 @@ private fun CatchUpSessionCard(target: CatchUpTarget, onClick: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
+                val harnessID = target.server.harness?.id ?: target.server.harnessID
                 val harness = target.server.harness?.name ?: target.server.harnessID
                 if (harness != null) {
+                    val harnessAsset = BrandAssets.harnessAsset(harnessID, target.server.harness?.icon)
                     Surface(shape = CircleShape, color = colors.groupedCanvas, border = LiNEBREAKSurfaces.border) {
-                        Text(
-                            harness,
+                        Row(
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                            color = colors.text,
-                            style = LiNEBREAKTextStyles.caption1,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (harnessAsset != null) {
+                                TemplateAssetImage(harnessAsset, Modifier.size(12.dp), tint = colors.text)
+                            }
+                            Text(
+                                harness,
+                                color = colors.text,
+                                style = LiNEBREAKTextStyles.caption1,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
                 Text(

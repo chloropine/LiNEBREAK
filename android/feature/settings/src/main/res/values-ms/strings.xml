@@ -191,6 +191,7 @@
     <string name="settings_update_row_title">Kemas Kini Aplikasi</string>
     <string name="settings_update_title">Kemas Kini Aplikasi</string>
     <string name="settings_update_available_badge">Baharu</string>
+    <string name="settings_update_banner_action">Kemas kini</string>
     <string name="settings_update_available_title">Kemas Kini Tersedia</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Nota Keluaran</string>

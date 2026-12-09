@@ -193,6 +193,7 @@
     <string name="settings_update_row_title">एप अपडेट</string>
     <string name="settings_update_title">एप अपडेट</string>
     <string name="settings_update_available_badge">नयाँ</string>
+    <string name="settings_update_banner_action">अपडेट गर्नुहोस्</string>
     <string name="settings_update_available_title">अपडेट उपलब्ध छ</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">रिलिज नोटहरू</string>

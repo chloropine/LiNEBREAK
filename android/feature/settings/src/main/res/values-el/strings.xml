@@ -193,6 +193,7 @@
     <string name="settings_update_row_title">Ενημέρωση εφαρμογής</string>
     <string name="settings_update_title">Ενημέρωση εφαρμογής</string>
     <string name="settings_update_available_badge">Νέο</string>
+    <string name="settings_update_banner_action">Ενημέρωση</string>
     <string name="settings_update_available_title">Διαθέσιμη ενημέρωση</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Σημειώσεις έκδοσης</string>

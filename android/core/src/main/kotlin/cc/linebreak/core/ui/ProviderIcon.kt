@@ -51,10 +51,13 @@ object ProviderIcon {
 }
 
 /**
- * Bundled provider and MCP artwork, by asset name, under `assets/provider-icons` and
- * `assets/mcp-icons`.
+ * Bundled provider, harness, and MCP artwork, by asset name, under `assets/provider-icons`,
+ * `assets/harness-icons`, and `assets/mcp-icons`.
  */
 object BrandAssets {
+    /** The `harness-*` marks in `assets/harness-icons`. */
+    val harness: Set<String> = setOf("antigravity", "claude", "codex", "opencode")
+
     /** The `mcp-*` marks in `assets/mcp-icons`. */
     val mcp: Set<String> = setOf(
         "atlassian", "cloudflare", "docker", "figma", "github", "googlechrome", "linear", "notion", "playwright",
@@ -63,10 +66,27 @@ object BrandAssets {
 
     fun exists(asset: String): Boolean = path(asset) != null
 
+    /**
+     * Bundled `harness-<id>` asset name for a harness ID or explicit icon token, or null when no
+     * bundled mark matches.
+     */
+    fun harnessAsset(harnessID: String?, icon: String? = null): String? {
+        for (raw in listOfNotNull(icon, harnessID)) {
+            val normalized = when (val key = raw.trim().lowercase()) {
+                "agy" -> "antigravity"
+                else -> key
+            }
+            if (normalized in harness) return "harness-$normalized"
+        }
+        return null
+    }
+
     /** The `file:///android_asset/…` URI for an asset name, or null when none is bundled. */
     fun path(asset: String): String? = when {
         asset.startsWith("provider-") -> asset.removePrefix("provider-").takeIf { it in ProviderIcon.available }
             ?.let { "file:///android_asset/provider-icons/$it.svg" }
+        asset.startsWith("harness-") -> asset.removePrefix("harness-").takeIf { it in harness }
+            ?.let { "file:///android_asset/harness-icons/$it.svg" }
         asset.startsWith("mcp-") -> asset.removePrefix("mcp-").takeIf { it in mcp }
             ?.let { "file:///android_asset/mcp-icons/$it.svg" }
         else -> null

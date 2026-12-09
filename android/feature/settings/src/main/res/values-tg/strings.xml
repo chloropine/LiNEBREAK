@@ -193,6 +193,7 @@
     <string name="settings_update_row_title">Навсозии барнома</string>
     <string name="settings_update_title">Навсозии барнома</string>
     <string name="settings_update_available_badge">Нав</string>
+    <string name="settings_update_banner_action">Навсозӣ</string>
     <string name="settings_update_available_title">Навсозӣ дастрас аст</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Ёддоштҳои нашр</string>

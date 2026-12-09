@@ -191,6 +191,7 @@
     <string name="settings_update_row_title">アプリのアップデート</string>
     <string name="settings_update_title">アプリのアップデート</string>
     <string name="settings_update_available_badge">新規</string>
+    <string name="settings_update_banner_action">アップデート</string>
     <string name="settings_update_available_title">アップデートが利用可能</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">リリースノート</string>

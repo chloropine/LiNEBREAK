@@ -193,6 +193,7 @@
     <string name="settings_update_row_title">অ্যাপ আপডেট</string>
     <string name="settings_update_title">অ্যাপ আপডেট</string>
     <string name="settings_update_available_badge">নতুন</string>
+    <string name="settings_update_banner_action">আপডেট</string>
     <string name="settings_update_available_title">আপডেট উপলব্ধ</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">রিলিজ নোট</string>

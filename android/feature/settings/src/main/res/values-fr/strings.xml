@@ -195,6 +195,7 @@
     <string name="settings_update_row_title">Mise à jour de l’app</string>
     <string name="settings_update_title">Mise à jour de l’app</string>
     <string name="settings_update_available_badge">Nouveau</string>
+    <string name="settings_update_banner_action">Mettre à jour</string>
     <string name="settings_update_available_title">Mise à jour disponible</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Notes de version</string>

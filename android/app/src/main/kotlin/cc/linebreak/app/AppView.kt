@@ -36,8 +36,11 @@ import cc.linebreak.feature.drawer.HomeFeature
 import cc.linebreak.feature.drawer.HomeView
 import cc.linebreak.feature.drawer.notices.AccessibilityAnnouncer
 import cc.linebreak.feature.media.MediaView
+import cc.linebreak.feature.settings.SettingsPage
 import cc.linebreak.feature.settings.servers.PairingScannerView
+import cc.linebreak.feature.settings.update.AppUpdateBanner
 import cc.linebreak.feature.settings.update.AppUpdateSheet
+import cc.linebreak.feature.system.update.AppUpdateStage
 import cc.linebreak.feature.system.update.AppUpdateStore
 import cc.linebreak.feature.transcript.TranscriptMediaProviders
 import cc.linebreak.server.LiNEBREAKServer
@@ -132,6 +135,8 @@ import kotlinx.coroutines.flow.first
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import cc.linebreak.core.motion.MotionPhase
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -192,7 +197,37 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isScanning && !showsResonance) PairingScannerPresenter(store)
             val updateStore = remember { dependency(AppUpdateStore) }
             val updateState by updateStore.state.collectAsState()
-            if (!showsResonance && updateState.promptVisible) {
+            val isViewingAppUpdates by store.observe { it.home?.settings?.path?.lastOrNull() == SettingsPage.Updates }
+            var standaloneUpdateSheetVisible by rememberSaveable { mutableStateOf(false) }
+            val availableUpdate = updateState.stage as? AppUpdateStage.Available
+            val showUpdateBanner = !showsResonance && !isViewingAppUpdates && !standaloneUpdateSheetVisible &&
+                updateState.promptVisible && availableUpdate != null
+            Box(Modifier.fillMaxSize()) {
+                AnimatedVisibility(
+                    visible = showUpdateBanner,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                    enter = fadeIn(MotionRole.Surface.animation(reduceMotion = reduceMotion)) +
+                        slideInVertically(MotionRole.Surface.animation(reduceMotion = reduceMotion)) { -it },
+                    exit = fadeOut(MotionRole.Surface.animation(MotionPhase.Exit, reduceMotion = reduceMotion)) +
+                        slideOutVertically(MotionRole.Surface.animation(MotionPhase.Exit, reduceMotion = reduceMotion)) { -it },
+                ) {
+                    val available = availableUpdate ?: return@AnimatedVisibility
+                    AppUpdateBanner(
+                        currentVersion = available.currentVersion,
+                        latestVersion = available.release.version,
+                        onUpdate = {
+                            updateStore.hidePrompt()
+                            if (hasHome) {
+                                store.send(AppFeature.Action.Home(HomeFeature.Action.AppUpdatesTapped))
+                            } else {
+                                standaloneUpdateSheetVisible = true
+                            }
+                        },
+                        onDismiss = updateStore::dismissPrompt,
+                    )
+                }
+            }
+            if (!showsResonance && standaloneUpdateSheetVisible) {
                 AppUpdateSheet(
                     state = updateState,
                     onCheck = updateStore::checkNow,
@@ -200,7 +235,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                     onCancelDownload = updateStore::cancelDownload,
                     onConfirmInstall = updateStore::confirmInstall,
                     onAllowUnknownSources = updateStore::requestInstallPermissionAndContinue,
-                    onDismiss = updateStore::dismissPrompt,
+                    onDismiss = { standaloneUpdateSheetVisible = false },
                 )
             }
             AppAlerts(store, showsResonance)

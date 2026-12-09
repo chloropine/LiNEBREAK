@@ -193,6 +193,7 @@
     <string name="settings_update_row_title">යෙදුම් යාවත්කාලීනය</string>
     <string name="settings_update_title">යෙදුම් යාවත්කාලීනය</string>
     <string name="settings_update_available_badge">නව</string>
+    <string name="settings_update_banner_action">යාවත්කාලීන කරන්න</string>
     <string name="settings_update_available_title">යාවත්කාලීනයක් ඇත</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">නිකුතු සටහන්</string>

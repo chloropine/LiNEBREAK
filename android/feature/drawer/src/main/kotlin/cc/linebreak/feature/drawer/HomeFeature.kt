@@ -629,6 +629,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The drawer's call button: a call on the session behind the drawer. */
         /** Manage Servers… in the drawer's title menu: Settings arrives showing the server page. */
         data object ManageServersTapped : Action
+        /** Update action on the launch update banner: Settings arrives showing the App Update page. */
+        data object AppUpdatesTapped : Action
         /** The drawer visually reached the other edge: its haptic. */
         data class SessionDrawerArrived(val isOpen: Boolean) : Action
         data object NewSessionTapped : Action

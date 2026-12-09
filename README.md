@@ -64,33 +64,21 @@ Install and sign in to the harnesses you want to use, and put each ACP executabl
 
 ## Gateway configuration
 
-Save this example to `~/.linebreak/config.toml` and replace `/home/alex/projects` with a directory that exists on your machine. The gateway serves HTTP at `listen`, so put it behind a local HTTPS proxy that forwards requests and streams SSE without buffering, or reach it over an encrypted private network. Replace `https://gateway.home.arpa` in `urls` with the origin your phone uses.
+Save this example to `~/.linebreak/config.toml` and replace `/home/alex/projects` with a directory that exists on your machine. The gateway serves HTTP at `listen`, so put it behind a local HTTPS proxy that forwards requests and streams SSE without buffering, or reach it over an encrypted private network. Replace `http://gateway.home.arpa` in `urls` with the origin your phone uses.
 
 ```toml
 [server]
-listen = "127.0.0.1:4096"
-urls = ["https://gateway.home.arpa"]
+listen = "127.0.0.1:4097"
+urls = ["http://gateway.home.arpa"]
 workspace_roots = ["/home/alex/projects"]
-# default_harness = "opencode"
-# data_dir = "/home/alex/.linebreak"
-# upload_dir = "/home/alex/.linebreak/uploads"
 
 [auth.basic]
-username = "mobile"
+username = "alex"
 password_env = "LINEBREAK_BASIC_PASSWORD"
-
-# [auth.bearer]
-# token_env = "LINEBREAK_BEARER_TOKEN"
 
 # Push notifications for Android (keep https://relay.linebreak.cc unless hosting your own relay)
 [push]
 relay_origin = "https://relay.linebreak.cc"
-
-[harnesses.opencode]
-command = "opencode"
-args = ["acp"]
-workspace_roots = ["/home/alex/projects"]
-# scanner = { format = "json_index", path = ".linebreak/sessions.json" }
 ```
 
 Put your password or token in `~/.linebreak/env` as `KEY=value`, with file mode `600`. For a new setup, this creates the file with a Basic auth password from OpenSSL.

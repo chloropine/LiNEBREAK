@@ -197,6 +197,7 @@
     <string name="settings_update_row_title">Aktualizace aplikace</string>
     <string name="settings_update_title">Aktualizace aplikace</string>
     <string name="settings_update_available_badge">Nová</string>
+    <string name="settings_update_banner_action">Aktualizovat</string>
     <string name="settings_update_available_title">Aktualizace je k dispozici</string>
     <string name="settings_update_version_transition">v%1$s → v%2$s</string>
     <string name="settings_update_whats_new_header">Poznámky k vydání</string>

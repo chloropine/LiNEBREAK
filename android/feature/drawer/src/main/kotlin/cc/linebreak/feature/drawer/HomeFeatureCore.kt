@@ -154,6 +154,7 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
 
     Action.SettingsTapped,
     Action.ManageServersTapped,
+    Action.AppUpdatesTapped,
     is Action.SessionDrawerArrived,
     Action.NewSessionTapped,
     is Action.SessionTapped,

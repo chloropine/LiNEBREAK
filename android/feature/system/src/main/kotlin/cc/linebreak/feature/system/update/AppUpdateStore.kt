@@ -41,6 +41,32 @@ class AppUpdateStore(
     private var checkJob: Job? = null
     private var downloadJob: Job? = null
     private var cleanedOnLaunch = false
+    private var checkedOnLaunch = false
+
+    fun checkOnLaunch() {
+        val currentClient = client()
+        if (!currentClient.isEnabled()) return
+        if (checkedOnLaunch) return
+
+        val currentStage = _state.value.stage
+        when (currentStage) {
+            is AppUpdateStage.Checking,
+            is AppUpdateStage.Downloading,
+            is AppUpdateStage.Verifying,
+            is AppUpdateStage.ReadyToInstall,
+            is AppUpdateStage.NeedsInstallPermission,
+            is AppUpdateStage.Installing -> return
+            else -> Unit
+        }
+
+        checkedOnLaunch = true
+        if (!cleanedOnLaunch) {
+            cleanedOnLaunch = true
+            currentClient.cleanupOldApks()
+        }
+
+        launchCheck(currentClient, userInitiated = false)
+    }
 
     fun checkIfDue() {
         val currentClient = client()
@@ -290,6 +316,11 @@ class AppUpdateStore(
                 )
             }
         }
+    }
+
+    /** Hides the update notification without marking the version permanently dismissed. */
+    fun hidePrompt() {
+        _state.update { it.copy(promptVisible = false) }
     }
 
     fun dismissPrompt() {
