@@ -1,9 +1,9 @@
 # Shared dependency coordinates and versions.
 [versions]
 agp = "9.4.1"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 coroutines = "1.11.0"
-serialization = "1.12.0"
+serialization = "1.13.0"
 composeBom = "2026.11.01"
 material3Adaptive = "1.3.0"
 activity = "1.13.0"
