@@ -15,7 +15,11 @@ use axum::{
 };
 use base64::{Engine, engine::general_purpose::STANDARD};
 use hkdf::Hkdf;
-use p256::{PublicKey, SecretKey, ecdh::diffie_hellman, elliptic_curve::sec1::ToEncodedPoint};
+use p256::{
+    PublicKey, SecretKey,
+    ecdh::diffie_hellman,
+    elliptic_curve::{Generate, sec1::ToSec1Point},
+};
 use rand::{RngCore, rngs::OsRng};
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde_json::{Value, json};
@@ -147,7 +151,7 @@ fn secret(db: &Connection) -> Api<SecretKey> {
     {
         return SecretKey::from_slice(&bytes).map_err(|_| INTERNAL);
     }
-    let key = SecretKey::random(&mut OsRng);
+    let key = SecretKey::try_generate().map_err(|_| INTERNAL)?;
     db.execute(
         "INSERT INTO secrets VALUES('push',?)",
         [key.to_bytes().as_slice()],
@@ -224,7 +228,7 @@ async fn register(
         let level=b["settings"]["default"].as_str().filter(|s|matches!(*s,"all"|"attention")).ok_or(BAD)?;
         c.commit(|db,_|{
             if db.execute("INSERT INTO devices VALUES(?,?,?,?,?,?) ON CONFLICT(ref) DO UPDATE SET callback=excluded.callback,expires=excluded.expires,public_key=excluded.public_key,level=excluded.level WHERE principal=excluded.principal",params![id,p.0,raw,expires,pk,level])?==0{return Err(CONFLICT);}
-            let public=secret(db)?.public_key().to_encoded_point(false);
+            let public=secret(db)?.public_key().to_sec1_point(false);
             Ok(Json(json!({"data":{"publicKey":STANDARD.encode(public.as_bytes())}})))
         })
     }).await

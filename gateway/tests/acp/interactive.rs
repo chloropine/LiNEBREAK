@@ -427,7 +427,11 @@ async fn decrypt(lines: &mut Lines, key: &[u8; 32]) -> Value {
 }
 #[tokio::test]
 async fn relay_encryption_mutes_and_principal_isolation() {
-    use p256::{PublicKey, SecretKey, ecdh::diffie_hellman, elliptic_curve::sec1::ToEncodedPoint};
+    use p256::{
+        PublicKey, SecretKey,
+        ecdh::diffie_hellman,
+        elliptic_curve::{Generate, sec1::ToSec1Point},
+    };
     use tokio::io::AsyncBufReadExt;
     let f = Fixture::new();
     configured(&f, "normal");
@@ -456,13 +460,13 @@ async fn relay_encryption_mutes_and_principal_isolation() {
     let s = f.start(true);
     let registry = "/api/experimental/push";
     let device = format!("{registry}/device/{DEVICE}");
-    let phone = SecretKey::random(&mut rand::rngs::OsRng);
+    let phone = SecretKey::generate();
     let expires = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_millis() as u64
         + IDLE.as_millis() as u64;
-    let registration = json!({"name":"Phone","platform":"android","publicKey":STANDARD.encode(phone.public_key().to_encoded_point(false).as_bytes()),"expiresAt":expires,"callbackURL":format!("{origin}/v2/notify/test-token"),"settings":{"default":"all"}});
+    let registration = json!({"name":"Phone","platform":"android","publicKey":STANDARD.encode(phone.public_key().to_sec1_point(false).as_bytes()),"expiresAt":expires,"callbackURL":format!("{origin}/v2/notify/test-token"),"settings":{"default":"all"}});
     for (field, val) in [
         (
             "callbackURL",
