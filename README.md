@@ -14,7 +14,7 @@
   <a href="https://www.reddit.com/r/LiNEB/"><img alt="Community" src="https://img.shields.io/badge/community-r%2FLiNEB-242424"></a>
 </div>
 
-Start a coding session on Linux and pick it up on Android. A Rust gateway on your Linux machine connects to OpenCode, Google AntiGravity, Codex, or Claude over ACP, and every session stays on your machines.
+Start a coding session on Linux and pick it up on Android. A Rust gateway on your Linux machine connects to OpenCode, Google AntiGravity, Codex, Claude, DeepSeek, or Muse over ACP, and every session stays on your machines.
 
 On your phone, you can follow the live transcript and answer permission requests and forms. Catch Up collects what needs your attention across connected machines and harnesses, and an optional push relay sends end-to-end encrypted alerts.
 
@@ -61,6 +61,8 @@ Install and sign in to the harnesses you want to use, and put each ACP executabl
 | Google AntiGravity · `antigravity` | `agy acp` | Built into the [AntiGravity CLI](https://antigravity.google/docs/cli/acp). |
 | Codex · `codex` | `codex-acp` | `npm install -g @agentclientprotocol/codex-acp` or a [standalone release](https://github.com/agentclientprotocol/codex-acp/releases). |
 | Claude · `claude` | `claude-agent-acp` | `npm install -g @agentclientprotocol/claude-agent-acp` or a [standalone Linux release](https://github.com/agentclientprotocol/claude-agent-acp/releases). |
+| DeepSeek · `deepseek` | `deepseek-harness-acp` or `dsh --profile acp` | Install [DeepSeek Harness](https://github.com/deepseek-ai/dsh) (`dsh`) and optionally `@cnctem/dsh-acp` (`deepseek-harness-acp`). The gateway prefers `deepseek-harness-acp` and falls back to `dsh --profile acp`. |
+| Muse · `muse` | `muse-acp` | Install Meta's [Muse Code CLI](https://dev.meta.ai) (`muse`) and [@brokkai/muse-acp](https://github.com/brokkai/muse-acp) (`muse-acp`). Both binaries must be on `PATH` for auto-detection. |
 
 ## Gateway configuration
 
@@ -105,7 +107,7 @@ The user service reads `~/.linebreak/env`. If you run `linebreak serve` in the f
 | `auth.basic.username` and `auth.basic.password_env` | Basic auth username and the name of the environment variable holding its password, such as `LINEBREAK_BASIC_PASSWORD`. |
 | `auth.bearer.token_env` | Name of the environment variable holding the Bearer token, such as `LINEBREAK_BEARER_TOKEN`. You can use it alongside Basic auth or instead of it. |
 | `push.relay_origin` | HTTPS push relay origin used to send end-to-end encrypted notifications to Android. Leave it set to `https://relay.linebreak.cc` unless you host your own relay, or remove `[push]` to disable push notifications. |
-| `harnesses.<id>.command` and `args` | Executable and its arguments. Bare commands resolve on `PATH`. Paths containing a slash resolve from the config file's directory when relative. Built-in IDs use the ACP commands above by default. |
+| `harnesses.<id>.command` and `args` | Executable and its arguments. Bare commands resolve on `PATH`. Paths containing a slash resolve from the config file's directory when relative. Built-in IDs (`opencode`, `antigravity`, `codex`, `claude`, `deepseek`, `muse`) use the ACP commands above by default and can be overridden with `[harnesses.<id>]`. |
 | `harnesses.<id>.workspace_roots` | Replaces the shared workspace list for this harness. Set `[]` to expose zero roots. |
 | `harnesses.<id>.scanner` | Optional read-only fallback for session discovery. Set `format` to `json_index` or `codex_rollout` and supply a `path` under an allowed root. Relative scanner paths resolve from each workspace root. |
 | `harnesses.<id>.skill_dirs` | Additional directories containing skill folders with `SKILL.md` files. Relative paths resolve from the selected workspace directory and stay within the allowed roots. |

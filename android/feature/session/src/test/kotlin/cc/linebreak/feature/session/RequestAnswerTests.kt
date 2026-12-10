@@ -756,6 +756,50 @@ class RequestAnswerTests {
         assertEquals(0, dismissals.value)
     }
 
+    @Test fun optionalFieldsCanAdvanceAndSubmitWithoutText() = sessionTest { h ->
+        val optionalForm = form(
+            "frm_optional",
+            fields = """[{"key":"q0","type":"string","title":"Backend","required":true,"options":[{"value":"separate","label":"Separate"}]},{"key":"q0_other","type":"string","title":"Other","required":false,"minLength":2},{"key":"q1_other","type":"string","title":"Notes","required":false}]""",
+        )
+        val sent = LockIsolated<Map<String, LiNEBREAKFormValue>?>(null)
+        val store = h.store(h.state(forms = listOf(optionalForm)), replyClient(sent))
+        store.exhaustive = false
+
+        // Page 0 (required choice): blocked until selected.
+        assertEquals(false, store.state.requestBar?.isReady)
+        store.send(Action.formValueChanged(optionalForm.id, "q0", LiNEBREAKFormValue.Str("separate")))
+        assertEquals(true, store.state.requestBar?.isReady)
+        store.send(Action.SendTapped)
+        assertEquals(1, store.state.questionPageIndices[optionalForm.id])
+
+        // Page 1 (optional free-text): immediately ready to advance even if typed then cleared.
+        assertEquals(true, store.state.requestBar?.isReady)
+        store.send(draft("a"))
+        store.send(draft(""))
+        assertEquals(true, store.state.requestBar?.isReady)
+        store.send(Action.SendTapped)
+        assertEquals(2, store.state.questionPageIndices[optionalForm.id])
+
+        // Page 2 (last page, optional free-text): immediately ready to submit and omits blank optional keys.
+        assertEquals(true, store.state.requestBar?.isLast)
+        assertEquals(true, store.state.requestBar?.isReady)
+        store.send(Action.SendTapped)
+        store.receive(requestResponseFinished, "requestResponseFinished")
+        assertEquals(mapOf("q0" to LiNEBREAKFormValue.Str("separate")), sent.value)
+    }
+
+    @Test fun singlePageOptionalChoiceStillWaitsForAnAnswer() = sessionTest { h ->
+        val singleChoice = form(
+            "frm_single_choice",
+            fields = """[{"key":"q0","type":"string","title":"Backend","required":false,"options":[{"value":"separate","label":"Separate"}],"custom":true}]""",
+        )
+        val store = h.store(h.state(forms = listOf(singleChoice)))
+        store.exhaustive = false
+        assertEquals(false, store.state.requestBar?.isReady)
+        store.send(Action.formValueChanged(singleChoice.id, "q0", LiNEBREAKFormValue.Str("separate")))
+        assertEquals(true, store.state.requestBar?.isReady)
+    }
+
     @Test fun aFoldedFormsValidationErrorUnfoldsIt() = sessionTest { h ->
         val required = form("frm_required", fields = """[{"key":"answer","type":"string","title":"Name","required":true}]""")
         val store = h.store(h.state(forms = listOf(required)))

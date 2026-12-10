@@ -150,7 +150,7 @@ pub fn ask(
         body["source"] = json!({"messageID":find(c).ok_or(BAD)?,"id":call});
         body
     } else {
-        json!({"title":p["message"].as_str().ok_or(BAD)?,"fields":form::fields(&p,&e.name,e.id=="opencode")?,"metadata":{"kind":"question","server":e.name}})
+        json!({"title":p["message"].as_str().ok_or(BAD)?,"fields":form::fields(&p,&e.name)?,"metadata":{"kind":"question","server":e.name}})
     };
     body["id"] = json!(id);
     body["sessionID"] = json!(sid);
@@ -407,7 +407,7 @@ async fn reply(
             } else if permission {
                 decision(&r.schema, &b)?
             } else {
-                form::validate(&r.schema, &b["answer"], r.h == "opencode")?
+                form::validate(&r.schema, &b["answer"])?
             };
             let cancel_turn = permission && result["outcome"]["outcome"] == "cancelled";
             let generation = r.gen_id;

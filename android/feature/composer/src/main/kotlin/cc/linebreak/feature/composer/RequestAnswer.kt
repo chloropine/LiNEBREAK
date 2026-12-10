@@ -163,10 +163,14 @@ class RequestDockFeature<Draft> : Reducer<RequestDockFeature.State<Draft>, Reque
             if (permissionRequests.any { it.id == id }) return RequestBar.Decline(RequestBar.Verb.Deny)
             val (form, field, page, count) = dockedFormPage ?: return null
             if (!form.fitsDock || field == null) return RequestBar.Decline(RequestBar.Verb.Dismiss)
-            val value = formAnswers[form.id]?.get(field.key)
+            val answers = formAnswers[form.id] ?: emptyMap()
+            val value = answers[field.key]
             val isLast = page >= count - 1
-            val ready = RequestDockAnswer.hasAnswer(value)
             val options = RequestDockAnswer.options(field)
+            val optionalBlankAllowed = field.required == false && (
+                options.isEmpty() || !isLast || answers.values.any(RequestDockAnswer::hasAnswer)
+            )
+            val ready = RequestDockAnswer.hasAnswer(value) || optionalBlankAllowed
             if (!(options.isEmpty() || field.custom == true)) return RequestBar.Choose(isLast = isLast, ready = ready)
             return RequestBar.Answer(
                 multiple = field.type == LiNEBREAKFormFieldType.Multiselect,
