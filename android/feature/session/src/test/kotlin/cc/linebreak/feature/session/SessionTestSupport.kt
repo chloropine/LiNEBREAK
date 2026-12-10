@@ -10,6 +10,7 @@ import cc.linebreak.core.sharing.shared
 import cc.linebreak.core.store.Reducer
 import cc.linebreak.core.store.TestStore
 import cc.linebreak.feature.composer.modelpicker.ModelDisplayNames
+import cc.linebreak.feature.session.SessionFeature.State
 import cc.linebreak.server.LiNEBREAKServer
 import cc.linebreak.server.model.LiNEBREAKModel
 import cc.linebreak.server.model.LiNEBREAKModelRef
@@ -169,6 +170,8 @@ internal object SessionTestSupport {
     /** A test container with these overrides. */
     suspend fun <R> withTestDependencies(update: DependencyValues.Builder.() -> Unit, block: suspend () -> R): R =
         withContext(DependencyValues.testing().update(update).asContextElement()) { block() }
+
+    fun State.listed(): State = copy(agentSelection = agentSelection.copy(listedDirectory = ListedDirectory(effectiveDirectory)))
 
     suspend fun <S, A : Any, T : A> TestStore<S, A>.receive(
         case: KClass<T>,

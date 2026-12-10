@@ -114,7 +114,7 @@ internal fun SessionFeature.reduceAgents(state: State, action: Action): Reduced<
                 var next = state
                 if (next.primaryAgents != agents) next = next.withPrimaryAgents(agents)
                 val listed = ListedDirectory(next.effectiveDirectory)
-                if (agents.isNotEmpty() && next.agentSelection.listedDirectory != listed) {
+                if (next.agentSelection.listedDirectory != listed) {
                     next = next.copy(agentSelection = next.agentSelection.copy(listedDirectory = listed))
                 }
                 if (agents.isNotEmpty() && next.knownPrimaryAgents != agents) {
@@ -183,7 +183,7 @@ internal fun SessionFeature.applyQueuedAgentPick(agent: String, sessionID: Strin
 internal fun SessionFeature.adoptDraftAgent(sessionID: String, state: State): State {
     val picked = state.draftAgent
     val next = state.withDraftAgent(null)
-    if (!next.agentSelection.isEnabled.value) return next
+    if (!next.agentSelection.isEnabled.value || next.hasEmptyAgentCatalog) return next
     val agent = picked ?: next.defaultAgentID.ifEmpty { null } ?: return next
     if (next.sessionAgents[sessionID] != agent) {
         next.agentSelection.sessionAgents.update { it + (sessionID to agent) }
@@ -194,6 +194,11 @@ internal fun SessionFeature.adoptDraftAgent(sessionID: String, state: State): St
 // region `SessionFeature.State` members
 
 val State.primaryAgents: List<LiNEBREAKAutocompleteAgent> get() = agentSelection.primaryAgents
+
+/** This folder's agent request completed successfully with no selectable agents. */
+internal val State.hasEmptyAgentCatalog: Boolean
+    get() = primaryAgents.isEmpty() && agentSelection.listedDirectory == ListedDirectory(effectiveDirectory)
+
 fun State.withPrimaryAgents(value: List<LiNEBREAKAutocompleteAgent>): State {
     val next = copy(agentSelection = agentSelection.copy(primaryAgents = value))
     val model = currentModel
@@ -292,6 +297,7 @@ private fun State.pickingDraftAgent(id: String): State {
 /** The agent a send applies first, or null when the session already has it. */
 val State.sendAgent: String?
     get() {
+        if (hasEmptyAgentCatalog) return null
         val session = session ?: return draftAgent ?: defaultAgentID.ifEmpty { null }
         val picked = sessionAgents[session.id] ?: return null
         return if (picked != session.agent) picked else null

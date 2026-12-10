@@ -9,6 +9,7 @@ import cc.linebreak.core.store.Store
 import cc.linebreak.core.store.TestStore
 import cc.linebreak.core.testing.TestIsolationRule
 import cc.linebreak.core.ui.LiNEBREAKAppTheme
+import cc.linebreak.feature.composer.R as ComposerR
 import cc.linebreak.feature.composer.PendingPrompt
 import cc.linebreak.feature.session.FailedSendsSupport.expectOptimisticSend
 import cc.linebreak.feature.session.FailedSendsSupport.sentID
@@ -18,6 +19,7 @@ import cc.linebreak.feature.session.SessionTestSupport.Harness
 import cc.linebreak.feature.session.SessionTestSupport.LockIsolated
 import cc.linebreak.feature.session.SessionTestSupport.append
 import cc.linebreak.feature.session.SessionTestSupport.increment
+import cc.linebreak.feature.session.SessionTestSupport.listed
 import cc.linebreak.feature.session.SessionTestSupport.receive
 import cc.linebreak.feature.session.SessionTestSupport.sessionTest
 import cc.linebreak.feature.session.SessionTestSupport.testServer
@@ -33,11 +35,17 @@ import cc.linebreak.server.model.LiNEBREAKProject
 import cc.linebreak.server.model.LiNEBREAKSession
 import cc.linebreak.server.model.LiNEBREAKTranscriptItem
 import android.os.Looper
+import android.view.View.MeasureSpec
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import java.time.Duration
 import kotlinx.coroutines.awaitCancellation
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -93,9 +101,6 @@ class SessionFeatureTestsAgentSelection {
         session = session?.copy(agent = agent),
         familySessions = familySessions.mapIndexed { index, session -> if (index == 0) session.copy(agent = agent) else session },
     )
-
-    /** `$0.agentSelection.listedDirectory = .init(directory: $0.effectiveDirectory)`. */
-    private fun State.listed(): State = copy(agentSelection = agentSelection.copy(listedDirectory = ListedDirectory(effectiveDirectory)))
 
     /** `$0.promptStates[sentID]?.admission = .admitted`. */
     private fun State.admitted(): State = copy(
@@ -511,28 +516,46 @@ class SessionFeatureTestsAgentSelection {
 class AgentSelectionComposerTests {
     @get:Rule val isolation = TestIsolationRule()
 
-    @Test fun switchingServersFromADraftListsTheNewServersAgents() {
+    @Test fun emptyDeepSeekCatalogHidesTheAgentPickerUntilSwitchingToAHarnessWithChoices() {
         val values = DependencyValues.testing().update {
             this[LiNEBREAKClient] = this[LiNEBREAKClient].copy(primaryAgents = { server, _ ->
-                val id = if (server == testServer) "build" else "review"
-                listOf(LiNEBREAKAutocompleteAgent(id = id, name = id, mode = "primary"))
+                if (server.harnessID == "deepseek") emptyList()
+                else listOf(LiNEBREAKAutocompleteAgent(id = "review", name = "Review", mode = "primary"))
             })
         }
         DependencyValues.withValues(values) {
-            val draft = State.draft(testServer, null, emptyList(), visit = 1)
+            val draft = State.draft(testServer.copy(harnessID = "deepseek"), null, emptyList(), visit = 1)
             val store = Store(draft, SessionFeature(), dependencies = values)
             val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup()
             try {
                 val view = ComposeView(activity.get())
                 activity.get().setContentView(view)
                 view.setContent { LiNEBREAKAppTheme { SessionComposer(store) } }
-                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200))
-                assertEquals("Build", store.state.currentAgentName)
+                fun root(): SemanticsNode {
+                    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200))
+                    val screen = view.resources.displayMetrics
+                    view.measure(
+                        MeasureSpec.makeMeasureSpec(screen.widthPixels, MeasureSpec.EXACTLY),
+                        MeasureSpec.makeMeasureSpec(screen.heightPixels, MeasureSpec.EXACTLY),
+                    )
+                    view.layout(0, 0, screen.widthPixels, screen.heightPixels)
+                    return (view.getChildAt(0) as RootForTest).semanticsOwner.unmergedRootSemanticsNode
+                }
+                val deepSeek = root()
+                val chooseAgent = view.resources.getString(ComposerR.string.composer_agent_choose_description)
+                val chooseModel = view.resources.getString(ComposerR.string.composer_model_choose_description)
+                assertTrue(store.state.hasEmptyAgentCatalog)
+                assertFalse(deepSeek.describes(chooseAgent))
+                assertTrue(deepSeek.describes(chooseModel))
+                store.state.agentSelection.defaultAgentID.set("review")
+                assertNull(store.state.sendAgent)
 
-                // Home replaced its initial draft in place: same visit and no session ID on either server.
-                store.send(Action.PreviewStateReplaced(draft.copy(server = testServer.copy(url = "http://localhost:10"))))
-                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200))
-                assertEquals("Review", store.state.currentAgentName)
+                // Home switched harnesses in place, keeping the draft's visit and server URL.
+                store.send(Action.PreviewStateReplaced(draft.copy(server = testServer.copy(harnessID = "opencode"))))
+                val openCode = root()
+                assertEquals(listOf("review"), store.state.primaryAgents.map { it.id })
+                assertTrue(openCode.describes(chooseAgent))
+                assertEquals("review", store.state.sendAgent)
             } finally {
                 activity.pause().stop().destroy()
                 store.close()
@@ -543,4 +566,7 @@ class AgentSelectionComposerTests {
             }
         }
     }
+
+    private fun SemanticsNode.describes(description: String): Boolean =
+        config.getOrNull(SemanticsProperties.ContentDescription)?.contains(description) == true || children.any { it.describes(description) }
 }

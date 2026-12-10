@@ -7,9 +7,11 @@ import cc.linebreak.core.store.TestStore
 import cc.linebreak.core.testing.TestIsolationRule
 import cc.linebreak.feature.composer.modelpicker.ModelDisplayNames
 import cc.linebreak.feature.drawer.HomeFeature
+import cc.linebreak.feature.session.ListedDirectory
 import cc.linebreak.feature.session.SessionFeature
 import cc.linebreak.feature.session.currentLevelScale
 import cc.linebreak.feature.session.currentModelName
+import cc.linebreak.feature.session.effectiveDirectory
 import cc.linebreak.feature.session.taskIdentity
 import cc.linebreak.server.CachedHomeSnapshot
 import cc.linebreak.server.LiNEBREAKClient
@@ -100,7 +102,9 @@ class NewSessionDraftTests {
                 d.copy(isLoadingModels = false, models = listOf(laptopModel), currentModel = laptopModel.ref, agentSelection = d.agentSelection.copy(defaultModel = laptopModel))
             }
         }
-        store.receive(detailAction(SessionFeature.Action.AgentsResponse(Result.success(emptyList()))))
+        store.receive(detailAction(SessionFeature.Action.AgentsResponse(Result.success(emptyList())))) {
+            it.detail { d -> d.copy(agentSelection = d.agentSelection.copy(listedDirectory = ListedDirectory(d.effectiveDirectory))) }
+        }
         assertEquals(ModelDisplayNames(listOf(laptopModel)), store.state.home?.sessionDetail?.modelDisplayNamesByServer?.value?.get(laptop.persistenceID))
         assertEquals("Laptop 4", store.state.home?.sessionDetail?.currentModelName)
 
@@ -149,7 +153,9 @@ class NewSessionDraftTests {
                 d.copy(isLoadingModels = false, models = listOf(studioModel), currentModel = studioModel.ref, agentSelection = d.agentSelection.copy(defaultModel = studioModel))
             }
         }
-        store.receive(detailAction(SessionFeature.Action.AgentsResponse(Result.success(emptyList()))))
+        store.receive(detailAction(SessionFeature.Action.AgentsResponse(Result.success(emptyList())))) {
+            it.detail { d -> d.copy(agentSelection = d.agentSelection.copy(listedDirectory = ListedDirectory(d.effectiveDirectory))) }
+        }
         assertEquals(ModelDisplayNames(listOf(studioModel)), store.state.home?.sessionDetail?.modelDisplayNamesByServer?.value?.get(studio.persistenceID))
         assertEquals("Studio 4", store.state.home?.sessionDetail?.currentModelName)
         assertNotNull(store.state.home?.sessionDetail?.currentLevelScale)

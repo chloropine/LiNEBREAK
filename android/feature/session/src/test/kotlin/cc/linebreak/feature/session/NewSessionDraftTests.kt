@@ -14,6 +14,7 @@ import cc.linebreak.feature.session.SessionTestSupport.Harness
 import cc.linebreak.feature.session.SessionTestSupport.LockIsolated
 import cc.linebreak.feature.session.SessionTestSupport.append
 import cc.linebreak.feature.session.SessionTestSupport.increment
+import cc.linebreak.feature.session.SessionTestSupport.listed
 import cc.linebreak.feature.session.SessionTestSupport.receive
 import cc.linebreak.feature.session.SessionTestSupport.sessionTest
 import cc.linebreak.server.LiNEBREAKClient
@@ -216,7 +217,7 @@ class NewSessionDraftTests {
         val store = h.store(h.draft(text = "Keep this")) { noSends() }
         store.send(Action.DraftProjectTapped(projects[2])) { it.copy(draftProject = projects[2]) }
         store.receive(Action.AgentsRequested)
-        store.receive({ it is Action.AgentsResponse }, "agentsResponse")
+        store.receive({ it is Action.AgentsResponse }, "agentsResponse") { it.listed() }
         assertEquals("Keep this", store.state.draft)
         assertNull(store.state.session)
         assertTrue(store.state.items.isEmpty())
@@ -417,7 +418,7 @@ class NewSessionDraftTests {
             it.copy(draftProject = folder, activePicker = null)
         }
         store.receive(Action.AgentsRequested)
-        store.receive({ it is Action.AgentsResponse }, "agentsResponse")
+        store.receive({ it is Action.AgentsResponse }, "agentsResponse") { it.listed() }
         store.send(Action.ProjectPickerDismissed) { it.copy(folderBrowser = null) }
         assertNull(store.state.session)
         assertEquals("Fix the build", store.state.draft)

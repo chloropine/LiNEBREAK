@@ -140,6 +140,10 @@ internal fun SessionComposerEnv.ComposerLeadingControls(expanded: Boolean, recor
  */
 @Composable
 private fun SessionComposerEnv.AgentButton() {
+    val hasEmptyAgentCatalog by store.observe { it.hasEmptyAgentCatalog }
+    LaunchedEffect(Unit) { store.send(Action.AgentsRequested) }
+    if (hasEmptyAgentCatalog) return
+
     // A pick in a session changes only the shared `sessionAgents`, which the store's states don't follow.
     val picks by remember(store) { store.state.agentSelection.sessionAgents.flow }.collectAsState(store.state.sessionAgents)
     val name by key(picks) { store.observe { it.currentAgentName } }
@@ -151,7 +155,6 @@ private fun SessionComposerEnv.AgentButton() {
             name = name,
             currentID = currentID,
             agents = agents,
-            onOpen = { store.send(Action.AgentsRequested) },
             onPick = { store.send(Action.AgentPicked(it)) },
             targetDrop = ComposerLayoutMetrics.pickerTargetDrop.dp,
         )

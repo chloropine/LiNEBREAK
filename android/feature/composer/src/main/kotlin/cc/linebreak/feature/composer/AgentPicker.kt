@@ -27,7 +27,6 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -77,7 +76,6 @@ fun ComposerAgentChip(
     name: String,
     currentID: String?,
     agents: List<LiNEBREAKAutocompleteAgent>,
-    onOpen: () -> Unit,
     onPick: (String) -> Unit,
     modifier: Modifier = Modifier,
     isFolded: Boolean = false,
@@ -88,7 +86,6 @@ fun ComposerAgentChip(
         name = name,
         currentID = currentID,
         agents = agents,
-        onOpen = onOpen,
         onPick = onPick,
         modifier = if (isFolded) modifier.alpha(0f).clearAndSetSemantics {} else modifier,
         enabled = !isFolded,
@@ -105,7 +102,6 @@ fun AgentChip(
     name: String,
     currentID: String?,
     agents: List<LiNEBREAKAutocompleteAgent>,
-    onOpen: () -> Unit,
     onPick: (String) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -113,8 +109,6 @@ fun AgentChip(
 ) {
     var open by remember { mutableStateOf(false) }
     var closedAt by remember { mutableLongStateOf(0L) }
-    // Mounted as the composer expands: the list is fresh before it opens.
-    LaunchedEffect(Unit) { onOpen() }
     val chooseAgentDescription = stringResource(R.string.composer_agent_choose_description)
     val secondary = LiNEBREAKTheme.colors.secondaryText
     val reduceMotion = rememberReduceMotion()
