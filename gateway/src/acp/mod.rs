@@ -11,6 +11,7 @@ pub mod workspace;
 
 use crate::{config::Entry, store::*};
 use axum::http::StatusCode;
+pub(crate) use history::recover_codex_image_replays;
 use history::{import_batch, reconcile, resolve_records};
 use projection::{Frames, Projection};
 use rusqlite::params;
@@ -1068,7 +1069,7 @@ fn complete_setup(
             for update in &mut updates {
                 crate::files::capture_update(tx, &b.entry.id, update)?;
             }
-            reconcile(tx, &b.sid, history::replay(&updates))?;
+            reconcile(tx, &b.entry.id, &b.sid, history::replay(&updates))?;
         }
         for u in &updates {
             catalog::apply(tx, &b.sid, u, &mut vec![])?;
@@ -1181,7 +1182,7 @@ async fn attach(g: &Gateway, e: &Entry, sid: &str) -> Api<Worker> {
                     let entry = e.clone();
                     g.run(move |c| {
                         current(c, &entry)?;
-                        c.commit(|tx, _| reconcile(tx, &sid, rows))
+                        c.commit(|tx, _| reconcile(tx, &entry.id, &sid, rows))
                     })
                     .await?;
                 }

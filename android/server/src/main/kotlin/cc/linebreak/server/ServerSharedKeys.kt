@@ -14,6 +14,7 @@ import cc.linebreak.core.sharing.SharedStore
 import cc.linebreak.core.sharing.installHistory
 import cc.linebreak.core.sharing.shared
 import cc.linebreak.server.model.LiNEBREAKHomeSnapshot
+import cc.linebreak.server.model.LiNEBREAKPromptPresentation
 import cc.linebreak.server.model.LiNEBREAKSession
 import cc.linebreak.server.model.LiNEBREAKTranscriptItem
 import kotlinx.coroutines.CoroutineScope
@@ -184,13 +185,26 @@ data class CachedTranscriptSnapshots(
             val sessionUpdatedAt = updated[entry.sessionID] ?: continue
             if (sessionUpdatedAt < entry.updatedAt) continue
             if (cutoff != null && entry.recencyDate < cutoff) continue
-            if (!result.containsKey(entry.sessionID)) result[entry.sessionID] = entry.items
+            if (!result.containsKey(entry.sessionID)) result[entry.sessionID] = entry.withoutCodexReplayImages()
         }
         return result
     }
 
     fun validItems(serverID: String, session: LiNEBREAKSession, now: Instant? = null): List<LiNEBREAKTranscriptItem>? =
         validItems(serverID, listOf(session), now)[session.id]
+
+    private fun Entry.withoutCodexReplayImages(): List<LiNEBREAKTranscriptItem> {
+        if (items.none { it is LiNEBREAKTranscriptItem.UserText && LiNEBREAKPromptPresentation.CODEX_REPLAY_IMAGE in it.text }) return items
+        return items.mapNotNull { item ->
+            if (item !is LiNEBREAKTranscriptItem.UserText) return@mapNotNull item
+            val text = LiNEBREAKPromptPresentation.withoutCodexReplayImages(item.text)
+            when {
+                text == item.text -> item
+                text.isBlank() && item.quotes.isEmpty() -> null
+                else -> item.copy(text = text)
+            }
+        }
+    }
 
     companion object {
         const val CURRENT_VERSION = 1

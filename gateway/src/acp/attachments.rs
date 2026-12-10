@@ -3,6 +3,64 @@ use crate::{files, mock::Prompt};
 use base64::{Engine, engine::general_purpose::STANDARD};
 use std::{io::Read, path::Path};
 
+const CODEX_IMAGE_MARKER: &str = "[@image](data:image/";
+
+/// Codex replays inline prompt images as text markers appended to the prompt.
+/// Recover them as media before matching the replay to the admitted message.
+pub(super) fn restore_codex_replay_images(
+    tx: &rusqlite::Transaction,
+    body: &mut Value,
+) -> Api<bool> {
+    let Some(mut text) = body["text"].as_str().filter(|_| body["type"] == "user") else {
+        return Ok(false);
+    };
+    let mut images = Vec::new();
+    while let Some((prefix, marker)) = text
+        .trim_end()
+        .strip_suffix(')')
+        .and_then(|tail| tail.rsplit_once(CODEX_IMAGE_MARKER))
+    {
+        let Some((subtype, data)) = marker.split_once(";base64,") else {
+            break;
+        };
+        let mime = format!("image/{subtype}");
+        if subtype.is_empty() || mime.parse::<mime_guess::Mime>().is_err() {
+            break;
+        }
+        let Ok(bytes) = STANDARD.decode(data) else {
+            break;
+        };
+        if bytes.is_empty() {
+            break;
+        }
+        images.push((mime, bytes));
+        text = prefix;
+    }
+    if images.is_empty() {
+        return Ok(false);
+    }
+
+    body["text"] = json!(text);
+    let mut attachments = match body["files"].take() {
+        Value::Array(files) => files,
+        _ => vec![],
+    };
+    let structured = attachments.len();
+    for (mime, bytes) in images.into_iter().rev() {
+        let hash = files::media_hash(&bytes);
+        let uri = format!("media:{hash}");
+        files::store_media(tx, "codex", &hash, &mime, &bytes)?;
+        if !attachments[..structured]
+            .iter()
+            .any(|file| file["uri"] == uri)
+        {
+            attachments.push(json!({"uri":uri,"mime":mime,"bytes":bytes.len()}));
+        }
+    }
+    body["files"] = json!(attachments);
+    Ok(true)
+}
+
 struct Blob {
     hash: String,
     mime: String,
