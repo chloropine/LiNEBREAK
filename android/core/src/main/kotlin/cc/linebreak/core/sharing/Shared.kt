@@ -94,7 +94,7 @@ internal class SharedReference<T>(
         return runCatching { json.decodeFromString(key.serializer, data.decodeToString()) }.getOrElse { key.default }
     }
 
-    fun update(transform: (T) -> T) = synchronized(lock) {
+    fun update(transform: (T) -> T): Unit = synchronized(lock) {
         val old = state.value
         val new = transform(old)
         if (new == old) return
