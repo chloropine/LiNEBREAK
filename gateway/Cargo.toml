@@ -29,7 +29,7 @@ url = "2"
 unicode-width = "0.2"
 
 tempfile = "3"
-aes-gcm = "0.10"
+aes-gcm = "0.11"
 p256 = { version = "0.13", features = ["ecdh"] }
 hkdf = "0.12"
 regex = "1"
