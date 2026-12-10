@@ -56,7 +56,7 @@ object ProviderIcon {
  */
 object BrandAssets {
     /** The `harness-*` marks in `assets/harness-icons`. */
-    val harness: Set<String> = setOf("antigravity", "claude", "codex", "opencode")
+    val harness: Set<String> = setOf("antigravity", "claude", "codex", "deepseek", "muse", "opencode")
 
     /** The `mcp-*` marks in `assets/mcp-icons`. */
     val mcp: Set<String> = setOf(
@@ -74,6 +74,8 @@ object BrandAssets {
         for (raw in listOfNotNull(icon, harnessID)) {
             val normalized = when (val key = raw.trim().lowercase()) {
                 "agy" -> "antigravity"
+                "dsh", "deepseek-harness" -> "deepseek"
+                "muse-code" -> "muse"
                 else -> key
             }
             if (normalized in harness) return "harness-$normalized"

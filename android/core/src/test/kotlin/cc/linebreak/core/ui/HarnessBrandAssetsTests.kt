@@ -9,7 +9,7 @@ import java.io.File
 class HarnessBrandAssetsTests {
     @Test
     fun builtInHarnessesResolveToBundledSvgAssets() {
-        for (id in listOf("antigravity", "claude", "codex", "opencode")) {
+        for (id in listOf("antigravity", "claude", "codex", "deepseek", "muse", "opencode")) {
             val asset = BrandAssets.harnessAsset(id)
             assertEquals("harness-$id", asset)
             assertTrue(BrandAssets.exists(asset!!))
@@ -21,6 +21,9 @@ class HarnessBrandAssetsTests {
     @Test
     fun aliasCaseAndFallbackHandling() {
         assertEquals("harness-antigravity", BrandAssets.harnessAsset("agy"))
+        assertEquals("harness-deepseek", BrandAssets.harnessAsset("dsh"))
+        assertEquals("harness-deepseek", BrandAssets.harnessAsset("deepseek-harness"))
+        assertEquals("harness-muse", BrandAssets.harnessAsset("muse-code"))
         assertEquals("harness-claude", BrandAssets.harnessAsset("CLAUDE"))
         assertEquals("harness-codex", BrandAssets.harnessAsset("custom", icon = "codex"))
         assertEquals("harness-opencode", BrandAssets.harnessAsset("opencode", icon = "https://example.com/icon.svg"))
