@@ -2,7 +2,7 @@
 listen = "127.0.0.1:4096"
 # For Android, set this to a gateway origin reachable from the phone.
 urls = ["http://127.0.0.1:4096"]
-# All detected adapters (OpenCode, AntiGravity, Claude and Codex) can
+# All detected adapters (OpenCode, AntiGravity, Claude, Codex, DeepSeek and Muse) can
 # discover terminal sessions under these directories. Relative paths resolve
 # from this config file. A harness's own workspace_roots replaces this list.
 # workspace_roots = ["/absolute/path/to/projects", "/another/workspace"]
@@ -27,3 +27,15 @@ password_env = "LINEBREAK_BASIC_PASSWORD"
 # [harnesses.opencode]
 # workspace_roots = ["/absolute/path/to/workspace"]
 # skill_dirs = [".agents/skills"] # Existing <skill>/SKILL.md metadata at the selected location.
+
+# DeepSeek prefers `deepseek-harness-acp` on PATH and falls back to `dsh --profile acp`.
+# [harnesses.deepseek]
+# command = "deepseek-harness-acp"
+# args = []
+# workspace_roots = ["/absolute/path/to/workspace"]
+
+# Muse requires both `muse-acp` and the `muse` CLI on PATH for auto-detection.
+# [harnesses.muse]
+# command = "muse-acp"
+# args = []
+# workspace_roots = ["/absolute/path/to/workspace"]

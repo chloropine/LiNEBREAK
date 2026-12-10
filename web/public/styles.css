@@ -685,6 +685,14 @@ dd code,
   --glyph: url("/harnesses/claude.svg");
 }
 
+.harness-glyph--deepseek {
+  --glyph: url("/harnesses/deepseek.svg");
+}
+
+.harness-glyph--muse {
+  --glyph: url("/harnesses/muse.svg");
+}
+
 .harness-body {
   min-width: 0;
   display: flex;

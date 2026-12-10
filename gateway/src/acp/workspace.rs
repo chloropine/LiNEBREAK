@@ -1,6 +1,8 @@
 //! Location-scoped projections of advertised adapter data. Keep credentials and
 //! transport configuration out of the public inventory by selecting wire fields.
 mod claude;
+mod deepseek;
+pub(super) mod muse;
 
 use super::{Failure, UNSUPPORTED, current, host};
 use crate::{config::Entry, files, http::Scope, sessions::Output, store::*};
@@ -268,6 +270,14 @@ fn add_detected(e: &Entry, dir: Option<&Path>, kind: &str, items: &mut Vec<Value
     };
     if e.id == "claude" {
         claude::detect(e, &home, dir, kind, items);
+        return;
+    }
+    if e.id == "deepseek" {
+        deepseek::detect(e, &home, dir, kind, items);
+        return;
+    }
+    if e.id == "muse" {
+        muse::detect(e, &home, dir, kind, items);
         return;
     }
     let config = std::env::var_os("XDG_CONFIG_HOME")

@@ -108,6 +108,10 @@ impl Host {
             }),
         }
     }
+    #[cfg(test)]
+    pub(crate) fn launch(&self) -> (&std::path::Path, &[String]) {
+        (&self.program, &self.args)
+    }
     pub fn descriptor(&self, e: &Entry) -> Value {
         let h = self.health.read().unwrap();
         let mut caps = vec![];
@@ -706,7 +710,7 @@ async fn run_discovery(g: Gateway, e: Entry, run: Arc<DiscoveryRun>) {
     }
 
     let list = feature(&caps, "list");
-    let mut scan = !list && h.scanner.is_some();
+    let mut scan = !list && (h.scanner.is_some() || scanner::has_local_sessions(&e));
     let can_load = load(&caps);
     let can_resume = feature(&caps, "resume");
     h.health.write().unwrap().discover = list || scan;
@@ -811,7 +815,7 @@ async fn run_discovery(g: Gateway, e: Entry, run: Arc<DiscoveryRun>) {
                     cursor = Some(next);
                 }
                 Err(Failure::Unsupported) => {
-                    scan = h.scanner.is_some();
+                    scan = h.scanner.is_some() || scanner::has_local_sessions(&e);
                     h.health.write().unwrap().discover = scan;
                     break;
                 }
@@ -838,8 +842,9 @@ async fn run_discovery(g: Gateway, e: Entry, run: Arc<DiscoveryRun>) {
 
     if scan {
         let entry = e.clone();
-        if let Ok(Ok(scanned)) = tokio::task::spawn_blocking(move || {
-            host(&entry)?.scanner.as_ref().ok_or(INTERNAL)?.scan(&entry)
+        if let Ok(Ok(scanned)) = tokio::task::spawn_blocking(move || match &host(&entry)?.scanner {
+            Some(source) => source.scan(&entry),
+            None => Ok(scanner::local_sessions(&entry)),
         })
         .await
         {

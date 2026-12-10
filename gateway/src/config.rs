@@ -2,7 +2,9 @@ use anyhow::{Context, Result, bail, ensure};
 use serde::Deserialize;
 use std::{
     collections::BTreeMap,
-    env, fs,
+    env,
+    ffi::OsStr,
+    fs,
     net::SocketAddr,
     os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
@@ -123,13 +125,25 @@ impl Config {
     }
 
     pub fn registry(&self, path: &Path, enable_mock: bool) -> Result<Vec<Entry>> {
+        let path_env = env::var_os("PATH");
+        self.registry_with_path(path, enable_mock, path_env.as_deref())
+    }
+
+    pub(crate) fn registry_with_path(
+        &self,
+        path: &Path,
+        enable_mock: bool,
+        path_env: Option<&OsStr>,
+    ) -> Result<Vec<Entry>> {
         let mut entries = Vec::new();
         let fallback = Harness::default();
         let defaults = [
-            ("opencode", "OpenCode", "opencode", vec!["acp"]),
-            ("antigravity", "AntiGravity", "agy", vec!["acp"]),
-            ("claude", "Claude", "claude-agent-acp", vec![]),
-            ("codex", "Codex", "codex-acp", vec![]),
+            ("opencode", "OpenCode"),
+            ("antigravity", "AntiGravity"),
+            ("claude", "Claude"),
+            ("codex", "Codex"),
+            ("deepseek", "DeepSeek"),
+            ("muse", "Muse"),
         ];
         let mut ids: std::collections::BTreeSet<&str> =
             self.harnesses.keys().map(String::as_str).collect();
@@ -141,21 +155,13 @@ impl Config {
             let h = self.harnesses.get(id).unwrap_or(&fallback);
             ensure!(identifier(id), "invalid configured harness ID");
             let mock = id == "mock";
-            let default = defaults.iter().find(|d| d.0 == id);
-            let name = default
-                .map(|d| d.1)
-                .unwrap_or(if mock { "Mock Echo" } else { id });
-            let cmd = h.command.as_deref().or(default.map(|d| d.2));
-            let exe = cmd.and_then(|cmd| installed(cmd, path));
+            let default_name = defaults.iter().find(|d| d.0 == id).map(|d| d.1);
+            let name = default_name.unwrap_or(if mock { "Mock Echo" } else { id });
+            let (exe, default_args) = resolve_harness_command(id, h, path, path_env);
             if !mock && exe.is_none() {
                 continue;
             }
-            let args = h.args.clone().unwrap_or_else(|| {
-                default
-                    .iter()
-                    .flat_map(|d| d.3.iter().map(|s| s.to_string()))
-                    .collect()
-            });
+            let args = h.args.clone().unwrap_or(default_args);
             let secret_env = self
                 .auth
                 .basic
@@ -211,7 +217,66 @@ impl Config {
         Ok(entries)
     }
 }
-fn installed(cmd: &str, config: &Path) -> Option<PathBuf> {
+
+fn resolve_harness_command(
+    id: &str,
+    h: &Harness,
+    config: &Path,
+    path_env: Option<&OsStr>,
+) -> (Option<PathBuf>, Vec<String>) {
+    if let Some(cmd) = h.command.as_deref() {
+        let exe = installed_in(cmd, config, path_env);
+        // Bare `muse-acp` still wraps the `muse` CLI on PATH.
+        if id == "muse"
+            && !cmd.contains('/')
+            && cmd == "muse-acp"
+            && installed_in("muse", config, path_env).is_none()
+        {
+            return (None, vec![]);
+        }
+        let default_args = match id {
+            "opencode" | "antigravity" => vec!["acp".into()],
+            "deepseek" if Path::new(cmd).file_name() == Some(OsStr::new("dsh")) => {
+                vec!["--profile".into(), "acp".into()]
+            }
+            _ => vec![],
+        };
+        return (exe, default_args);
+    }
+
+    match id {
+        "opencode" => (
+            installed_in("opencode", config, path_env),
+            vec!["acp".into()],
+        ),
+        "antigravity" => (installed_in("agy", config, path_env), vec!["acp".into()]),
+        "claude" => (installed_in("claude-agent-acp", config, path_env), vec![]),
+        "codex" => (installed_in("codex-acp", config, path_env), vec![]),
+        "deepseek" => {
+            if let Some(exe) = installed_in("deepseek-harness-acp", config, path_env) {
+                (Some(exe), vec![])
+            } else {
+                (
+                    installed_in("dsh", config, path_env),
+                    vec!["--profile".into(), "acp".into()],
+                )
+            }
+        }
+        "muse" => {
+            // Require both the ACP bridge and the underlying `muse` CLI on PATH.
+            match (
+                installed_in("muse-acp", config, path_env),
+                installed_in("muse", config, path_env),
+            ) {
+                (Some(exe), Some(_)) => (Some(exe), vec![]),
+                _ => (None, vec![]),
+            }
+        }
+        _ => (None, vec![]),
+    }
+}
+
+fn installed_in(cmd: &str, config: &Path, path_env: Option<&OsStr>) -> Option<PathBuf> {
     let executable = |p: &PathBuf| {
         p.metadata()
             .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
@@ -219,7 +284,7 @@ fn installed(cmd: &str, config: &Path) -> Option<PathBuf> {
     if cmd.contains('/') {
         return Some(config.parent()?.join(cmd)).filter(executable);
     }
-    env::split_paths(&env::var_os("PATH")?)
+    env::split_paths(path_env?)
         .map(|p| p.join(cmd))
         .find(executable)
         .and_then(|p| std::path::absolute(p).ok())
@@ -250,5 +315,152 @@ impl Entry {
         let mock = self.id == "mock";
         serde_json::json!({"id":self.id,"name":self.name,"icon":self.icon,"status":if mock{"ready"}else{"unavailable"},
             "capabilities":if mock{vec!["create","models","agents"]}else{vec![]}})
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn make_bin(dir: &Path, name: &str) -> PathBuf {
+        let path = dir.join(name);
+        fs::write(&path, "#!/bin/sh\nexit 0\n").unwrap();
+        let mut perms = fs::metadata(&path).unwrap().permissions();
+        perms.set_mode(0o755);
+        fs::set_permissions(&path, perms).unwrap();
+        path
+    }
+
+    #[test]
+    fn deepseek_prefers_acp_bridge_and_falls_back_to_dsh_profile() {
+        let tmp = tempfile::tempdir().unwrap();
+        let cfg_path = tmp.path().join("config.toml");
+        fs::write(&cfg_path, "").unwrap();
+        let cfg = Config::default();
+
+        // Only `dsh` installed: falls back to `dsh --profile acp`.
+        let bin_dsh = tmp.path().join("bin-dsh");
+        fs::create_dir_all(&bin_dsh).unwrap();
+        let dsh_path = make_bin(&bin_dsh, "dsh");
+        let entries = cfg
+            .registry_with_path(&cfg_path, false, Some(bin_dsh.as_os_str()))
+            .unwrap();
+        let ds = entries
+            .iter()
+            .find(|e| e.id == "deepseek")
+            .expect("deepseek detected via dsh");
+        assert_eq!(ds.name, "DeepSeek");
+        let (prog, args) = ds.host.as_ref().unwrap().launch();
+        assert_eq!(prog, dsh_path.as_path());
+        assert_eq!(args, &["--profile", "acp"]);
+
+        // Both `deepseek-harness-acp` and `dsh` installed: prefers `deepseek-harness-acp`.
+        let acp_path = make_bin(&bin_dsh, "deepseek-harness-acp");
+        let entries = cfg
+            .registry_with_path(&cfg_path, false, Some(bin_dsh.as_os_str()))
+            .unwrap();
+        let ds = entries
+            .iter()
+            .find(|e| e.id == "deepseek")
+            .expect("deepseek detected via deepseek-harness-acp");
+        assert_eq!(ds.name, "DeepSeek");
+        let (prog, args) = ds.host.as_ref().unwrap().launch();
+        assert_eq!(prog, acp_path.as_path());
+        assert!(args.is_empty());
+    }
+
+    #[test]
+    fn muse_requires_both_muse_acp_and_muse_cli_for_autodetect() {
+        let tmp = tempfile::tempdir().unwrap();
+        let cfg_path = tmp.path().join("config.toml");
+        fs::write(&cfg_path, "").unwrap();
+        let cfg = Config::default();
+
+        // Only `muse-acp` on PATH -> must not be registered.
+        let only_acp = tmp.path().join("only-acp");
+        fs::create_dir_all(&only_acp).unwrap();
+        make_bin(&only_acp, "muse-acp");
+        let entries = cfg
+            .registry_with_path(&cfg_path, false, Some(only_acp.as_os_str()))
+            .unwrap();
+        assert!(entries.iter().all(|e| e.id != "muse"));
+
+        // Only `muse` on PATH -> must not be registered.
+        let only_cli = tmp.path().join("only-cli");
+        fs::create_dir_all(&only_cli).unwrap();
+        make_bin(&only_cli, "muse");
+        let entries = cfg
+            .registry_with_path(&cfg_path, false, Some(only_cli.as_os_str()))
+            .unwrap();
+        assert!(entries.iter().all(|e| e.id != "muse"));
+
+        // Both `muse-acp` and `muse` on PATH -> registered with display name "Muse".
+        let both = tmp.path().join("both");
+        fs::create_dir_all(&both).unwrap();
+        let acp_path = make_bin(&both, "muse-acp");
+        make_bin(&both, "muse");
+        let entries = cfg
+            .registry_with_path(&cfg_path, false, Some(both.as_os_str()))
+            .unwrap();
+        let muse = entries
+            .iter()
+            .find(|e| e.id == "muse")
+            .expect("muse detected when both binaries exist");
+        assert_eq!(muse.name, "Muse");
+        let (prog, args) = muse.host.as_ref().unwrap().launch();
+        assert_eq!(prog, acp_path.as_path());
+        assert!(args.is_empty());
+    }
+
+    #[test]
+    fn explicit_deepseek_and_muse_overrides_work() {
+        let tmp = tempfile::tempdir().unwrap();
+        let work = tmp.path().join("work");
+        fs::create_dir_all(&work).unwrap();
+        let custom_ds = make_bin(tmp.path(), "custom-dsh");
+        let custom_muse = make_bin(tmp.path(), "custom-muse");
+        let cfg_path = tmp.path().join("config.toml");
+        fs::write(
+            &cfg_path,
+            format!(
+                r#"
+[harnesses.deepseek]
+command = "{}"
+args = ["--profile", "custom"]
+workspace_roots = ["{}"]
+
+[harnesses.muse]
+command = "{}"
+name = "Muse Custom"
+workspace_roots = ["{}"]
+"#,
+                custom_ds.display(),
+                work.display(),
+                custom_muse.display(),
+                work.display(),
+            ),
+        )
+        .unwrap();
+        let cfg = Config::load(&cfg_path).unwrap();
+        let entries = cfg
+            .registry_with_path(&cfg_path, false, Some(OsStr::new("")))
+            .unwrap();
+
+        let ds = entries.iter().find(|e| e.id == "deepseek").unwrap();
+        assert_eq!(ds.name, "DeepSeek");
+        assert_eq!(
+            ds.host.as_ref().unwrap().launch(),
+            (
+                custom_ds.as_path(),
+                &["--profile".to_string(), "custom".to_string()][..]
+            )
+        );
+
+        let muse = entries.iter().find(|e| e.id == "muse").unwrap();
+        assert_eq!(muse.name, "Muse Custom");
+        assert_eq!(
+            muse.host.as_ref().unwrap().launch().0,
+            custom_muse.as_path()
+        );
     }
 }
