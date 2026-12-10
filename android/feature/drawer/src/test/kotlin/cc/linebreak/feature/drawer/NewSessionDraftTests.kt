@@ -7,9 +7,11 @@ import cc.linebreak.feature.composer.modelpicker.ModelDisplayNames
 import cc.linebreak.feature.system.liveactivity.DictationActivityAttributes
 import cc.linebreak.core.testing.TestIsolationRule
 import cc.linebreak.feature.session.DraftProjectOrder
+import cc.linebreak.feature.session.ListedDirectory
 import cc.linebreak.feature.session.SessionFeature
 import cc.linebreak.feature.session.currentLevelScale
 import cc.linebreak.feature.session.currentModelName
+import cc.linebreak.feature.session.effectiveDirectory
 import cc.linebreak.feature.session.recentProjects
 import cc.linebreak.feature.session.setTyped
 import cc.linebreak.feature.session.taskIdentity
@@ -121,7 +123,9 @@ class NewSessionDraftTests {
                     d.copy(isLoadingModels = false, models = listOf(model), currentModel = model.ref, agentSelection = d.agentSelection.copy(defaultModel = model))
                 }
             }
-            store.receive(HomeFeature.Action.detail(SessionFeature.Action.AgentsResponse(Result.success(emptyList()))))
+            store.receive(HomeFeature.Action.detail(SessionFeature.Action.AgentsResponse(Result.success(emptyList())))) {
+                it.detail { d -> d.copy(agentSelection = d.agentSelection.copy(listedDirectory = ListedDirectory(d.effectiveDirectory))) }
+            }
             assertEquals(ModelDisplayNames(listOf(model)), store.state.sessionDetail?.modelDisplayNamesByServer?.value?.get(server.persistenceID))
             assertEquals("Cirrus 4", store.state.sessionDetail?.currentModelName)
             assertNotNull(store.state.sessionDetail?.currentLevelScale)

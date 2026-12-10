@@ -20,6 +20,7 @@ import cc.linebreak.feature.session.SessionTestSupport.HapticsRecorder
 import cc.linebreak.feature.session.SessionTestSupport.Harness
 import cc.linebreak.feature.session.SessionTestSupport.LockIsolated
 import cc.linebreak.feature.session.SessionTestSupport.append
+import cc.linebreak.feature.session.SessionTestSupport.listed
 import cc.linebreak.feature.session.SessionTestSupport.receive
 import cc.linebreak.feature.session.SessionTestSupport.sessionTest
 import cc.linebreak.feature.session.SessionTestSupport.settle
@@ -288,7 +289,7 @@ class HapticsAuditTests {
         assertTrue("The project already chosen is a no-op", log.names.isEmpty())
         store.send(Action.DraftProjectTapped(projects[1])) { it.copy(draftProject = projects[1]) }
         store.receive(Action.AgentsRequested)
-        store.receive({ it is Action.AgentsResponse }, "agentsResponse")
+        store.receive({ it is Action.AgentsResponse }, "agentsResponse") { it.listed() }
         assertEquals(listOf("selection"), log.names)
         store.send(Action.DraftProjectTapped(projects[1]))
         assertEquals(listOf("selection"), log.names)
@@ -302,7 +303,7 @@ class HapticsAuditTests {
         assertTrue("Opening the sheet is navigation", log.names.isEmpty())
         store.send(Action.ProjectPicked(projects[1])) { it.copy(draftProject = projects[1], activePicker = null) }
         store.receive(Action.AgentsRequested)
-        store.receive({ it is Action.AgentsResponse }, "agentsResponse")
+        store.receive({ it is Action.AgentsResponse }, "agentsResponse") { it.listed() }
         assertEquals(listOf("selection"), log.names)
         store.finish()
     }
@@ -320,7 +321,7 @@ class HapticsAuditTests {
         val store = h.newSessionStore(log)
         store.send(Action.ProjectPicked(projects[1])) { it.copy(draftProject = projects[1]) }
         store.receive(Action.AgentsRequested)
-        store.receive({ it is Action.AgentsResponse }, "agentsResponse")
+        store.receive({ it is Action.AgentsResponse }, "agentsResponse") { it.listed() }
         assertTrue("Moving the draft from a system action produces no press feedback", log.names.isEmpty())
         store.finish()
     }

@@ -24,6 +24,7 @@ import cc.linebreak.feature.session.SessionTestSupport.Harness
 import cc.linebreak.feature.session.SessionTestSupport.LockIsolated
 import cc.linebreak.feature.session.SessionTestSupport.append
 import cc.linebreak.feature.session.SessionTestSupport.increment
+import cc.linebreak.feature.session.SessionTestSupport.listed
 import cc.linebreak.feature.session.SessionTestSupport.sessionTest
 import cc.linebreak.feature.session.SessionTestSupport.settle
 import cc.linebreak.server.LiNEBREAKClient
@@ -548,7 +549,7 @@ class ComposerPersistenceTests {
 
         firstStore.send(Action.Task)
         firstStore.receive(Action.AgentsRequested)
-        firstStore.receive({ it is Action.AgentsResponse }, "agentsResponse")
+        firstStore.receive({ it is Action.AgentsResponse }, "agentsResponse") { it.listed() }
         firstStore.send(Action.SendTapped) {
             val oldSignal = it.workingRunSignal
             it.copy(runWorkGeneration = 1, outboxDraftID = firstID, isAwaitingReply = true, lastSentItemID = firstID, sendGeneration = 1)
@@ -668,7 +669,7 @@ class ComposerPersistenceTests {
                 ).withRequestLoadAttempt(RequestDockFeature.State.LoadAttempt.Initial)
             }
             relaunchedStore.receive(Action.PromptAdmitted(sessionID = createdSession.id, messageID = firstID, requestEpoch = 1)) { it.admitted(firstID) }
-            relaunchedStore.receive({ it is Action.AgentsResponse }, "agentsResponse")
+            relaunchedStore.receive({ it is Action.AgentsResponse }, "agentsResponse") { it.listed() }
             relaunchedStore.receive(Action.PendingInputsRequested(sessionID = createdSession.id))
             relaunchedStore.send(Action.RequestsConnectionChanged(false)) {
                 it.withRequestsConnectionIsAvailable(false)
@@ -713,7 +714,7 @@ class ComposerPersistenceTests {
 
         firstStore.send(Action.Task)
         firstStore.receive(Action.AgentsRequested)
-        firstStore.receive({ it is Action.AgentsResponse }, "agentsResponse")
+        firstStore.receive({ it is Action.AgentsResponse }, "agentsResponse") { it.listed() }
         firstStore.send(Action.SendTapped) {
             val oldSignal = it.workingRunSignal
             it.copy(runWorkGeneration = 1, outboxDraftID = firstID, isAwaitingReply = true, lastSentItemID = firstID, sendGeneration = 1)
