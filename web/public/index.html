@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>LiNEBREAK | Android meta-harness for coding agents</title>
-  <meta name="description" content="Start a coding session on Linux and pick it up on Android. Run a Rust gateway using ACP to connect to OpenCode, Google AntiGravity, Codex, or Claude.">
+  <meta name="description" content="Start a coding session on Linux and pick it up on Android. Run a Rust gateway using ACP to connect to OpenCode, Google AntiGravity, Codex, Claude, DeepSeek, or Muse.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <meta property="og:title" content="LiNEBREAK | Android meta-harness for coding agents">
-  <meta property="og:description" content="Start a coding session on Linux and pick it up on Android. Run a Rust gateway using ACP to connect to OpenCode, Google AntiGravity, Codex, or Claude.">
+  <meta property="og:description" content="Start a coding session on Linux and pick it up on Android. Run a Rust gateway using ACP to connect to OpenCode, Google AntiGravity, Codex, Claude, DeepSeek, or Muse.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://linebreak.cc/">
   <meta property="og:image" content="https://linebreak.cc/og-image.png">
@@ -55,7 +55,7 @@
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="intro">
       <h1 id="intro">The Android <span class="nowrap">meta-harness</span> you've been waiting for.</h1>
-      <p class="hero-summary">Run Claude, Codex, OpenCode, and AntiGravity on your Linux machines straight from your phone. Follow live sessions and jump in whenever an agent needs you.</p>
+      <p class="hero-summary">Run Claude, Codex, OpenCode, AntiGravity, DeepSeek, and Muse on your Linux machines straight from your phone. Follow live sessions and jump in whenever an agent needs you.</p>
       <div class="actions">
         <a class="button primary" href="https://github.com/chloropine/LiNEBREAK/releases/latest">Download for Android</a>
         <a class="button" href="https://github.com/chloropine/LiNEBREAK">View on GitHub</a>
@@ -118,7 +118,7 @@
       <div class="section-head">
         <div class="section-heading">
           <h2 id="harnesses-title">Supported harnesses</h2>
-          <p>One Rust gateway, four ACP coding agents.</p>
+          <p>One Rust gateway, six ACP coding agents.</p>
         </div>
         <span class="dot-accent" aria-hidden="true"></span>
       </div>
@@ -176,6 +176,34 @@
             </div>
             <p>Install with <code>npm install -g @agentclientprotocol/<wbr>claude-agent-acp</code> or download a <a href="https://github.com/agentclientprotocol/claude-agent-acp/releases">standalone Linux release</a>.</p>
             <code class="harness-command">claude-agent-acp</code>
+          </div>
+        </article>
+
+        <article class="panel harness-card">
+          <div class="harness-icon" aria-hidden="true">
+            <span class="harness-glyph harness-glyph--deepseek"></span>
+          </div>
+          <div class="harness-body">
+            <div class="harness-top">
+              <h3>DeepSeek</h3>
+              <span class="harness-badge">Built-in / ACP</span>
+            </div>
+            <p>Connects to <a href="https://github.com/deepseek-ai/dsh">DeepSeek Harness</a> (<code>dsh</code>). Prefers <code>@cnctem/dsh-acp</code> on <code>PATH</code> or falls back to <code>dsh --profile acp</code>.</p>
+            <code class="harness-command">deepseek-harness-acp</code>
+          </div>
+        </article>
+
+        <article class="panel harness-card">
+          <div class="harness-icon" aria-hidden="true">
+            <span class="harness-glyph harness-glyph--muse"></span>
+          </div>
+          <div class="harness-body">
+            <div class="harness-top">
+              <h3>Muse</h3>
+              <span class="harness-badge">ACP adapter</span>
+            </div>
+            <p>Wraps Meta's <a href="https://dev.meta.ai">Muse Code</a> CLI for Muse Spark subscriptions via <a href="https://github.com/brokkai/muse-acp">@brokkai/muse-acp</a>. Put both <code>muse-acp</code> and <code>muse</code> on <code>PATH</code>.</p>
+            <code class="harness-command">muse-acp</code>
           </div>
         </article>
       </div>

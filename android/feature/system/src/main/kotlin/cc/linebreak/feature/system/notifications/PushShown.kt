@@ -155,6 +155,8 @@ data class PushShown(
                     "antigravity" -> "AntiGravity"
                     "claude" -> "Claude Code"
                     "codex" -> "Codex"
+                    "deepseek" -> "DeepSeek"
+                    "muse" -> "Muse"
                     "opencode" -> "OpenCode"
                     else -> message.harnessID?.takeIf { it.isNotBlank() }
                 }

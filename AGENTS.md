@@ -28,7 +28,7 @@ Use the script for coordinated bumps. Keep manual version edits out of individua
 - Use `LiNEBREAK*` with that casing for PascalCase Android symbols, themes, and manifest components. Use `linebreak` for lowercase keys, paths, resource names, and the CLI, and `LINEBREAK_` for project environment variables.
 - CLI documentation and tests should use `linebreak help`, `linebreak help <cmd>`, and `linebreak version`. Keep service output in the parsed systemd cards and JSON.
 - For a public-release check, use `linebreak update --check`. Test binary replacement on an isolated copy with `--no-restart`. The service restart approval applies to updates too. See [Updating](README.md#updating).
-- Preserve the OpenCode ACP harness and OpenCode Zen/Go provider code, assets, and tests, along with composer `SpeechRecognizer` dictation and license and attribution notices.
+- Preserve the built-in ACP harnesses (`opencode`, `antigravity`, `codex`, `claude`, `deepseek`, `muse`) and OpenCode Zen/Go provider code, assets, and tests, along with composer `SpeechRecognizer` dictation and license and attribution notices.
 - Keep the General settings keys `experimental-hide-models`, `experimental-sound-effects`, and `experimental-in-app-browser` (enabled by default).
 - Match the default Android strings across all 56 locales for user-visible changes. Keep format arguments, plurals, and escaping compatible.
 - Keep partial-detent Android bottom sheets on `rememberBottomSheetState` with explicit `enabledValues`, and keep the Material3 strict-offset workaround in [LiNEBREAKApplication.kt](android/app/src/main/kotlin/cc/linebreak/app/LiNEBREAKApplication.kt).
