@@ -30,7 +30,7 @@ unicode-width = "0.2"
 
 tempfile = "3"
 aes-gcm = "0.10"
-p256 = { version = "0.14", features = ["ecdh"] }
+p256 = { version = "0.14", features = ["ecdh", "getrandom"] }
 hkdf = "0.12"
 regex = "1"
 httpdate = "1"
