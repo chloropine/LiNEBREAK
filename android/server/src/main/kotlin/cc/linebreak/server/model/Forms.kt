@@ -188,12 +188,22 @@ data class LiNEBREAKFormRequest(
 
     fun validatedAnswer(answers: Map<String, LiNEBREAKFormValue>): Result<Map<String, LiNEBREAKFormValue>> {
         val active = activeFields(answers)
+        val effective = LinkedHashMap<String, LiNEBREAKFormValue>(active.size)
         for ((index, field) in active.withIndex()) {
-            field.validationError(answers[field.key])?.let {
+            val raw = answers[field.key]
+            val value = if (field.required == false && isBlankOptional(raw)) null else raw
+            field.validationError(value)?.let {
                 return Result.failure(ValidationFailure(ValidationError(it, index)))
             }
+            if (value != null) effective[field.key] = value
         }
-        return Result.success(active.mapNotNull { field -> answers[field.key]?.let { field.key to it } }.toMap())
+        return Result.success(effective)
+    }
+
+    private fun isBlankOptional(value: LiNEBREAKFormValue?): Boolean = when (value) {
+        is LiNEBREAKFormValue.Str -> value.value.trimmedWhitespace().isEmpty()
+        is LiNEBREAKFormValue.Strings -> value.values.none { it.trimmedWhitespace().isNotEmpty() }
+        else -> false
     }
 
     class ValidationFailure(val error: ValidationError) : Exception(error.message)
