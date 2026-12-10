@@ -181,8 +181,14 @@ for line in sys.stdin:
                 history=root/"attachment-history.jsonl"
                 if history.is_file():
                     for line in history.read_text().splitlines():
-                        for block in json.loads(line):
-                            update("user_message_chunk", messageId="attachment-user", content=block)
+                        blocks=json.loads(line)
+                        if (root/"codex-image-replay").exists():
+                            text="".join(block["text"] for block in blocks if block["type"]=="text")
+                            images="".join(f'[@image](data:{block["mimeType"]};base64,{block["data"]})' for block in blocks if block["type"]=="image")
+                            chunk("user_message_chunk",text+images,"attachment-user")
+                        else:
+                            for block in blocks:
+                                update("user_message_chunk", messageId="attachment-user", content=block)
                         chunk("agent_message_chunk","received","attachment-reply")
             elif (root/"history").is_file():
                 chunk("user_message_chunk","stream","agent-user")
@@ -197,8 +203,9 @@ for line in sys.stdin:
         if profile=="attachments":
             with (root/"attachment-history.jsonl").open("a") as out:
                 print(json.dumps(p["prompt"]),file=out)
-            for block in p["prompt"]:
-                update("user_message_chunk", messageId="attachment-user", content=block)
+            if not (root/"codex-image-replay").exists():
+                for block in p["prompt"]:
+                    update("user_message_chunk", messageId="attachment-user", content=block)
             chunk("agent_message_chunk","received","attachment-reply")
             send(id=r["id"],result={"stopReason":"end_turn"})
             continue

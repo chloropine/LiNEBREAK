@@ -7,6 +7,7 @@ import cc.linebreak.server.live.MediaReferenceFetch
 import cc.linebreak.server.live.decodeTranscript
 import cc.linebreak.server.model.LiNEBREAKImageAttachment
 import cc.linebreak.server.model.LiNEBREAKMediaReference
+import cc.linebreak.server.model.LiNEBREAKSession
 import cc.linebreak.server.model.LiNEBREAKTranscriptItem
 import cc.linebreak.server.testing.WireFixture
 import cc.linebreak.server.testing.WireFixture.Reply
@@ -20,6 +21,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
+import java.time.Instant
 import java.util.Base64
 
 /**
@@ -49,6 +51,27 @@ class MediaReferenceTests {
     private fun List<LiNEBREAKTranscriptItem>.userImages() = filterIsInstance<LiNEBREAKTranscriptItem.UserImages>().first().images
     private fun List<LiNEBREAKTranscriptItem>.userFiles() = filterIsInstance<LiNEBREAKTranscriptItem.UserFiles>().first().files
     private fun List<LiNEBREAKTranscriptItem>.toolImages() = filterIsInstance<LiNEBREAKTranscriptItem.Tool>().mapNotNull { it.call.images }.first()
+
+    @Test
+    fun codexReplayImagePayloadsStayOutOfLiveAndCachedUserText() {
+        val text = "Compare these."
+        // Match the encoded payload lengths from the two attachments that exposed the freeze.
+        val replay = "$text[@image](data:image/jpeg;base64,${"A".repeat(99984)})[@image](data:image/jpeg;base64,${"BeEF".repeat(72980 / 4)})"
+        val items = decodeTranscript(
+            """{"data":[{"id":"prompt","type":"user","text":"$replay","files":[
+              {"mime":"image/jpeg","uri":"media:$hashA"},{"mime":"image/jpeg","uri":"media:$hashB"}
+            ]}]}""".toByteArray(),
+        )
+        val typed = items.filterIsInstance<LiNEBREAKTranscriptItem.UserText>().single()
+        assertEquals(text, typed.text)
+        assertEquals(2, items.userImages().size)
+
+        val session = LiNEBREAKSession(id = "ses", serverTitle = "Photos", projectID = "project", directory = "/project", updatedAt = Instant.EPOCH)
+        val cached = CachedTranscriptSnapshots(entries = listOf(
+            CachedTranscriptSnapshots.Entry("server", session.id, session.updatedAt, listOf(items.first(), typed.copy(text = replay))),
+        ))
+        assertEquals(items, cached.validItems("server", session))
+    }
 
     @Test
     fun videoBlobToolResultDoesNotMasqueradeAsAMosaicImage() {

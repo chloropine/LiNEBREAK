@@ -38,6 +38,23 @@ data class LiNEBREAKQuote(val text: String, val comment: String? = null)
  * file, while clients render `displayText` and chips.
  */
 object LiNEBREAKPromptPresentation {
+    internal const val CODEX_REPLAY_IMAGE = "[@image](data:image/"
+    private val codexReplayImage = Regex("""\[@image\]\(data:image/[a-zA-Z0-9.+-]+;base64,[a-zA-Z0-9+/]++={0,2}\)""")
+
+    /** Older gateways left Codex's appended image markers in the user-facing text. */
+    internal fun withoutCodexReplayImages(text: String): String {
+        var end = text.length
+        while (end > 0) {
+            var markerEnd = end
+            while (markerEnd > 0 && text[markerEnd - 1].isWhitespace()) markerEnd--
+            if (markerEnd == 0 || text[markerEnd - 1] != ')') break
+            val start = text.lastIndexOf(CODEX_REPLAY_IMAGE, markerEnd - 1)
+            if (start < 0 || codexReplayImage.matchAt(text, start)?.range?.last != markerEnd - 1) break
+            end = start
+        }
+        return if (end == text.length) text else text.substring(0, end)
+    }
+
     fun referenceLine(file: LiNEBREAKFileReference): String = "Attached file: `${file.path}`"
 
     /** The model-visible text: the typed text, then one reference line per file. */

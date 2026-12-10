@@ -1031,6 +1031,107 @@ async fn image_attachment_survives_echo_replay_and_upgrade() {
 }
 
 #[tokio::test]
+async fn codex_image_markers_recover_on_replay_and_after_upgrade() {
+    let f = Fixture::new();
+    configured(&f, "attachments");
+    fs::write(Path::new(&f.root()).join("codex-image-replay"), "").unwrap();
+    let s = f.start(false);
+    let sid = create(&s, &f).await;
+    let mut feed = Feed::connect(&s).await;
+    let text = "Compare these two photos.";
+    let first = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0uUAAAAASUVORK5CYII=";
+    let second = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+    let photos = [first, second];
+    let files: Vec<_> = photos
+        .iter()
+        .enumerate()
+        .map(|(i, data)| json!({"uri":format!("data:image/png;base64,{data}"),"name":format!("photo-{i}.png")}))
+        .collect();
+    status(
+        api(&s, Method::POST, &format!("/api/session/{sid}/prompt")).json(&json!({
+            "id":"two-photos","text":text,"files":files,"metadata":{"displayText":text}
+        })),
+        204,
+    )
+    .await;
+    while event(&mut feed).await["type"] != "session.execution.succeeded" {}
+    let user_rows = |rows: Vec<Value>| -> Vec<Value> {
+        rows.into_iter()
+            .filter(|row| row["type"] == "user")
+            .collect()
+    };
+    let admitted = user_rows(messages(&s, &sid).await).pop().unwrap();
+    assert_eq!(admitted["files"].as_array().unwrap().len(), 2);
+    drop(feed);
+    drop(s);
+
+    let s = f.start(false);
+    open(&s, &sid).await;
+    assert_eq!(user_rows(messages(&s, &sid).await), vec![admitted.clone()]);
+    for (i, data) in photos.iter().enumerate() {
+        let uri = admitted["files"][i]["uri"].as_str().unwrap();
+        let hash = uri.strip_prefix("media:").unwrap();
+        let response = api(&s, Method::GET, &format!("/api/experimental/media/{hash}"))
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(response.headers()["content-type"], "image/png");
+        assert_eq!(
+            response.bytes().await.unwrap().as_ref(),
+            BASE64.decode(data).unwrap()
+        );
+    }
+    drop(s);
+
+    // Reproduce the older import layout: the text-only replay preceded the admitted
+    // prompt, with an idle marker between them and no native ID on the admitted row.
+    let suffix =
+        format!("[@image](data:image/png;base64,{first})[@image](data:image/png;base64,{second})");
+    let db = f.db();
+    db.execute("UPDATE messages SET native=NULL WHERE id='two-photos'", [])
+        .unwrap();
+    db.execute(
+        "INSERT INTO messages(seq,session_id,id,native,body,imported) VALUES(-2,?,'legacy-replay','attachment-user',?,1)",
+        rusqlite::params![sid, json!({"id":"legacy-replay","type":"user","text":format!("{text}{suffix}")}).to_string()],
+    ).unwrap();
+    db.execute(
+        "INSERT INTO messages(seq,session_id,id,body) VALUES(-1,?,'legacy-idle',?)",
+        rusqlite::params![sid, json!({"id":"legacy-idle","type":"idle"}).to_string()],
+    )
+    .unwrap();
+    db.execute(
+        "INSERT INTO messages(seq,session_id,id,native,body,imported) VALUES(-3,?,'native-only','native-only',?,1)",
+        rusqlite::params![sid, json!({"id":"native-only","type":"user","text":format!("Earlier photos.{suffix}")}).to_string()],
+    ).unwrap();
+    drop(db);
+
+    let s = f.start(false);
+    // Startup recovery works before the adapter has replayed the session again.
+    let restored: Vec<Value> = f.db().prepare(
+        "SELECT body FROM messages WHERE session_id=? AND json_extract(body,'$.type')='user' ORDER BY seq",
+    ).unwrap().query_map([&sid], |r| r.get::<_, String>(0)).unwrap()
+        .map(|r| serde_json::from_str(&r.unwrap()).unwrap()).collect();
+    assert_eq!(restored.len(), 2);
+    assert_eq!(restored[1], admitted);
+    assert_eq!(restored[0]["id"], "native-only");
+    assert_eq!(restored[0]["text"], "Earlier photos.");
+    for i in 0..photos.len() {
+        assert_eq!(restored[0]["files"][i]["uri"], admitted["files"][i]["uri"]);
+    }
+    assert_eq!(
+        f.db()
+            .query_row(
+                "SELECT native FROM messages WHERE id='two-photos'",
+                [],
+                |r| r.get::<_, String>(0)
+            )
+            .unwrap(),
+        "attachment-user"
+    );
+    assert_eq!(user_rows(messages(&s, &sid).await), vec![admitted]);
+}
+
+#[tokio::test]
 async fn codex_and_opencode_usage_keep_the_latest_context_and_exclude_overlap() {
     for h in ["codex", "opencode"] {
         let f = Fixture::new();

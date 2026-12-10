@@ -102,6 +102,8 @@ pub fn open(dir: &Path) -> Result<Connection> {
             .map_err(|_| anyhow::anyhow!("could not migrate user attachments"))?;
         tx.pragma_update(None, "user_version", 8)?;
     }
+    crate::acp::recover_codex_image_replays(&tx)
+        .map_err(|_| anyhow::anyhow!("could not recover Codex replay attachments"))?;
     tx.execute_batch(
         "CREATE INDEX IF NOT EXISTS session_active ON sessions(harness_id) WHERE active IS NOT NULL;
          CREATE INDEX IF NOT EXISTS session_children ON sessions(harness_id, native_parent, updated DESC, id DESC) WHERE native_parent IS NOT NULL;

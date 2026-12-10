@@ -1,4 +1,5 @@
 use super::{
+    attachments::restore_codex_replay_images,
     projection::{Message, Projection},
     scanner::Record,
 };
@@ -153,7 +154,7 @@ pub fn import_batch(
                     || msg_count_stmt.query_row([&sid], |r| r.get::<_, i64>(0))?
                         != history.len() as i64;
                 if needs_reconcile {
-                    reconcile(tx, &sid, history)?;
+                    reconcile(tx, &e.id, &sid, history)?;
                 }
             }
         } else {
@@ -178,7 +179,7 @@ pub fn import_batch(
                 newest_root = Some((timestamp, sid.clone()));
             }
             if let Some(history) = record.transcript {
-                reconcile(tx, &sid, history)?;
+                reconcile(tx, &e.id, &sid, history)?;
             }
         }
     }
@@ -188,7 +189,75 @@ struct Old {
     message: Message,
     imported: bool,
 }
-pub fn reconcile(tx: &Transaction, sid: &str, mut rows: Vec<Message>) -> Api<()> {
+
+fn image_refs(body: &Value) -> impl Iterator<Item = &str> {
+    body["files"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|f| {
+            f["mime"]
+                .as_str()
+                .is_some_and(|mime| mime.starts_with("image/"))
+        })
+        .filter_map(|f| f["uri"].as_str().filter(|uri| uri.starts_with("media:")))
+}
+
+/// Repair imported copies left by older gateways. If the admitted prompt is
+/// next in the transcript with the same text and images, retain its ID and metadata.
+pub(crate) fn recover_codex_image_replays(tx: &Transaction) -> Api<()> {
+    let replays = tx
+        .prepare(
+            "SELECT m.seq FROM messages m JOIN sessions s ON s.id=m.session_id
+             WHERE s.harness_id='codex' AND m.imported=1
+               AND instr(m.body,'[@image](data:image/')>0 AND json_extract(m.body,'$.type')='user'",
+        )?
+        .query_map([], |r| r.get::<_, i64>(0))?
+        .collect::<Result<Vec<_>, _>>()?;
+    for seq in replays {
+        let (sid, native, raw): (String, Option<String>, String) = tx.query_row(
+            "SELECT session_id,native,body FROM messages WHERE seq=?",
+            [seq],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )?;
+        let mut replay: Value = serde_json::from_str(&raw)?;
+        if !restore_codex_replay_images(tx, &mut replay)? {
+            continue;
+        }
+        let next: Option<(i64, Option<String>, String, bool)> = tx
+            .query_row(
+                "SELECT seq,native,body,imported FROM messages
+                 WHERE session_id=? AND seq>? AND json_extract(body,'$.type')!='idle'
+                 ORDER BY seq LIMIT 1",
+                params![sid, seq],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+            )
+            .optional()?;
+        if let Some((next_seq, next_native, raw, false)) = next
+            && (next_native.is_none() || next_native == native)
+        {
+            let admitted: Value = serde_json::from_str(&raw)?;
+            if admitted["type"] == "user"
+                && replay["text"] == admitted["text"]
+                && image_refs(&replay).eq(image_refs(&admitted))
+            {
+                tx.execute("DELETE FROM messages WHERE seq=?", [seq])?;
+                tx.execute(
+                    "UPDATE messages SET native=coalesce(native,?) WHERE seq=?",
+                    params![native, next_seq],
+                )?;
+                continue;
+            }
+        }
+        tx.execute(
+            "UPDATE messages SET body=? WHERE seq=?",
+            params![replay.to_string(), seq],
+        )?;
+    }
+    Ok(())
+}
+
+pub fn reconcile(tx: &Transaction, harness: &str, sid: &str, mut rows: Vec<Message>) -> Api<()> {
     let mut stmt =
         tx.prepare("SELECT native,body,imported FROM messages WHERE session_id=? ORDER BY seq")?;
     let old = stmt
@@ -213,6 +282,7 @@ pub fn reconcile(tx: &Transaction, sid: &str, mut rows: Vec<Message>) -> Api<()>
     let mut used = HashSet::new();
     let mut assignments = vec![];
     for m in &mut rows {
+        let restored_images = harness == "codex" && restore_codex_replay_images(tx, &mut m.body)?;
         let compatible = |i: usize, o: &Old| {
             !used.contains(&i)
                 && o.message.body["type"] == m.body["type"]
@@ -230,6 +300,7 @@ pub fn reconcile(tx: &Transaction, sid: &str, mut rows: Vec<Message>) -> Api<()>
                     compatible(i, o)
                         && (m.native.is_none() || o.message.native.is_none())
                         && (m.body["type"] != "user" || m.body["text"] == o.message.body["text"])
+                        && (!restored_images || image_refs(&m.body).eq(image_refs(&o.message.body)))
                 })
             });
         if let Some(i) = matched {
