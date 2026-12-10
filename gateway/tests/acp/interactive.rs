@@ -408,7 +408,9 @@ async fn decrypt(lines: &mut Lines, key: &[u8; 32]) -> Value {
     assert_eq!(env["ref"], DEVICE);
     let sealed = STANDARD.decode(env["box"].as_str().unwrap()).unwrap();
     assert!(sealed.len() <= 2700);
-    let (nonce, cipher) = sealed.split_at(12);
+    let (nonce, cipher) = sealed
+        .split_first_chunk::<12>()
+        .expect("relay envelope nonce");
     let plain = Aes256Gcm::new(key.into())
         .decrypt(
             nonce.into(),
