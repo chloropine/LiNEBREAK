@@ -42,46 +42,93 @@ fn options(v: &Value) -> Api<Vec<Value>> {
         })
         .collect()
 }
-pub fn fields(p: &Value, harness: &str, opencode: bool) -> Api<Vec<Value>> {
+pub fn fields(p: &Value, harness: &str) -> Api<Vec<Value>> {
     let mut fields = schema_fields(p, harness)?;
-    if opencode {
-        for (index, custom) in custom_fields(&fields).into_iter().rev() {
-            if let Some(field) = fields.iter_mut().find(|f| f["key"] == custom) {
-                field["custom"] = json!(true);
-            }
-            fields.remove(index);
+    for (index, custom) in custom_fields(&fields).into_iter().rev() {
+        if let Some(field) = fields.iter_mut().find(|f| f["key"] == custom) {
+            field["custom"] = json!(true);
         }
+        fields.remove(index);
     }
     Ok(fields)
 }
 
-// OpenCode's question tool uses qN_custom as a free-text alternative to qN.
+fn is_choice_field(q: &Value) -> bool {
+    matches!(q["type"].as_str(), Some("string" | "multiselect"))
+        && q["required"] == false
+        && q["options"].as_array().is_some_and(|o| !o.is_empty())
+}
+
+fn is_other_title(title: &str) -> bool {
+    matches!(
+        title.trim().to_ascii_lowercase().as_str(),
+        "other" | "custom" | "other (optional)" | "custom (optional)"
+    )
+}
+
+// ACP adapters commonly pair a choice field with a separate optional free-text
+// "Other" / "_custom" field (for example OpenCode's `qN` + `qN_custom`, or
+// AntiGravity's choice field followed by an optional "Other" field). Fold each
+// pair into a single choice field with `custom: true` and route custom answers
+// back to the companion key on validation.
 fn custom_fields(fields: &[Value]) -> Vec<(usize, String)> {
-    fields
-        .iter()
-        .enumerate()
-        .filter_map(|(index, f)| {
-            let base = f["key"].as_str()?.strip_suffix("_custom")?;
-            let digits = base.strip_prefix('q')?;
-            if digits.is_empty()
-                || !digits.bytes().all(|c| c.is_ascii_digit())
-                || f["type"] != "string"
-                || f.get("options").is_some()
-                || f["required"] == true
-            {
-                return None;
+    let mut claimed = std::collections::HashSet::<String>::new();
+    let mut pairs = Vec::new();
+    for (index, f) in fields.iter().enumerate() {
+        if f["type"] != "string" || f.get("options").is_some() || f["required"] == true {
+            continue;
+        }
+        let Some(key) = f["key"].as_str() else {
+            continue;
+        };
+
+        // 1. Key-suffix pair: `<base>_custom`, `<base>_other`, `<base>_text`,
+        //    `<base>Custom`, or `<base>Other`.
+        let suffix_match = ["_custom", "_other", "_text", "Custom", "Other"]
+            .into_iter()
+            .filter_map(|suffix| key.strip_suffix(suffix))
+            .filter(|base| !base.is_empty())
+            .find_map(|base| {
+                fields
+                    .iter()
+                    .find(|q| q["key"] == base && is_choice_field(q) && !claimed.contains(base))
+                    .map(|_| base.to_owned())
+            });
+        if let Some(base) = suffix_match {
+            claimed.insert(base.clone());
+            pairs.push((index, base));
+            continue;
+        }
+
+        // 2. Adjacent "Other" / "Custom" field paired with the preceding choice field.
+        if index > 0 {
+            let prev = &fields[index - 1];
+            let Some(base) = prev["key"].as_str() else {
+                continue;
+            };
+            if !is_choice_field(prev) || claimed.contains(base) {
+                continue;
             }
-            fields
-                .iter()
-                .any(|q| {
-                    q["key"] == base
-                        && q["type"] == "string"
-                        && q["required"] == false
-                        && q["options"].as_array().is_some_and(|o| !o.is_empty())
-                })
-                .then(|| (index, base.to_owned()))
-        })
-        .collect()
+            let title_is_other = f["title"].as_str().is_some_and(is_other_title);
+            let desc = f["description"].as_str().unwrap_or("").trim();
+            let desc_lower = desc.to_ascii_lowercase();
+            let desc_matches_freeform =
+                desc_lower.starts_with("optional free-form") || desc_lower.starts_with("free-form");
+            let desc_references_prev = ["title", "description"].into_iter().any(|k| {
+                prev[k]
+                    .as_str()
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .is_some_and(|s| desc_lower.contains(&s.to_ascii_lowercase()))
+            });
+            if title_is_other && (desc.is_empty() || desc_matches_freeform || desc_references_prev)
+            {
+                claimed.insert(base.to_owned());
+                pairs.push((index, base.to_owned()));
+            }
+        }
+    }
+    pairs
 }
 
 fn schema_fields(p: &Value, harness: &str) -> Api<Vec<Value>> {
@@ -213,26 +260,53 @@ fn schema_fields(p: &Value, harness: &str) -> Api<Vec<Value>> {
     Ok(fields)
 }
 
-pub fn validate(p: &Value, answer: &Value, opencode: bool) -> Api<Value> {
+pub fn validate(p: &Value, answer: &Value) -> Api<Value> {
     let mut obj = answer.as_object().ok_or(INVALID)?.clone();
     let fields = schema_fields(p, "")?;
-    if opencode {
-        for (index, base) in custom_fields(&fields) {
-            let alternative = fields[index]["key"].as_str().unwrap();
-            let offered = fields.iter().find(|f| f["key"] == base).unwrap();
-            // The REST answer uses the visible field key for both named and custom options.
-            if let Some(text) = obj.get(&base).and_then(Value::as_str)
-                && !offered["options"]
-                    .as_array()
-                    .unwrap()
-                    .iter()
-                    .any(|v| v["value"] == text)
-            {
+    for (index, base) in custom_fields(&fields) {
+        let alternative = fields[index]["key"].as_str().unwrap();
+        let offered = fields.iter().find(|f| f["key"] == base).unwrap();
+        let known = |text: &str| {
+            offered["options"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|v| v["value"] == text)
+        };
+        // The REST answer uses the visible field key for both named and custom options.
+        if offered["type"] == "string"
+            && let Some(text) = obj.get(&base).and_then(Value::as_str)
+            && !known(text)
+        {
+            if obj.contains_key(alternative) {
+                return Err(INVALID);
+            }
+            let text = obj.remove(&base).unwrap();
+            obj.insert(alternative.into(), text);
+        } else if offered["type"] == "multiselect"
+            && let Some(arr) = obj.get(&base).and_then(Value::as_array).cloned()
+            && arr.iter().all(|v| v.is_string())
+        {
+            let (selected, custom): (Vec<Value>, Vec<String>) =
+                arr.into_iter().fold((vec![], vec![]), |(mut s, mut c), v| {
+                    let text = v.as_str().unwrap();
+                    if known(text) {
+                        s.push(v);
+                    } else if !text.trim().is_empty() {
+                        c.push(text.to_owned());
+                    }
+                    (s, c)
+                });
+            if !custom.is_empty() {
                 if obj.contains_key(alternative) {
                     return Err(INVALID);
                 }
-                let text = obj.remove(&base).unwrap();
-                obj.insert(alternative.into(), text);
+                if selected.is_empty() {
+                    obj.remove(&base);
+                } else {
+                    obj.insert(base.clone(), Value::Array(selected));
+                }
+                obj.insert(alternative.into(), json!(custom.join(", ")));
             }
         }
     }
@@ -303,4 +377,105 @@ pub fn validate(p: &Value, answer: &Value, opencode: bool) -> Api<Value> {
     } else {
         json!({"action":"accept","content":obj})
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn folds_adjacent_other_freeform_fields_across_harnesses_and_round_trips() {
+        let schema = json!({
+            "mode": "form",
+            "message": "Architecture",
+            "requestedSchema": {
+                "type": "object",
+                "properties": {
+                    "q0": {
+                        "type": "string",
+                        "title": "How should the new site's backend relate?",
+                        "enum": ["separate", "shared_auth"]
+                    },
+                    "q0_freeform": {
+                        "type": "string",
+                        "title": "Other",
+                        "description": "Optional free-form answer to: How should the new site's backend relate?"
+                    },
+                    "q1": {
+                        "type": "array",
+                        "title": "Regions",
+                        "items": { "type": "string", "enum": ["us", "eu"] }
+                    },
+                    "q1_other": {
+                        "type": "string",
+                        "title": "Other",
+                        "description": "Optional free-form answer to: Regions"
+                    }
+                }
+            }
+        });
+
+        let projected = fields(&schema, "AntiGravity").unwrap();
+        assert_eq!(projected.len(), 2);
+        assert_eq!(projected[0]["key"], "q0");
+        assert_eq!(projected[0]["custom"], true);
+        assert_eq!(projected[1]["key"], "q1");
+        assert_eq!(projected[1]["custom"], true);
+
+        // Picking known option omits the companion Other key.
+        let named = validate(&schema, &json!({"q0": "separate", "q1": ["us"]})).unwrap();
+        assert_eq!(
+            named,
+            json!({"action": "accept", "content": {"q0": "separate", "q1": ["us"]}})
+        );
+
+        // Entering custom text routes to the companion key for both single-select and multiselect.
+        let custom = validate(
+            &schema,
+            &json!({"q0": "Hybrid setup", "q1": ["us", "caribbean"]}),
+        )
+        .unwrap();
+        assert_eq!(
+            custom,
+            json!({
+                "action": "accept",
+                "content": {
+                    "q0_freeform": "Hybrid setup",
+                    "q1": ["us"],
+                    "q1_other": "caribbean"
+                }
+            })
+        );
+    }
+
+    #[test]
+    fn does_not_fold_unrelated_optional_text_or_required_choice_fields() {
+        let schema = json!({
+            "mode": "form",
+            "message": "Deploy",
+            "requestedSchema": {
+                "type": "object",
+                "required": ["env"],
+                "properties": {
+                    "env": {
+                        "type": "string",
+                        "title": "Environment",
+                        "enum": ["staging", "prod"]
+                    },
+                    "env_other": {
+                        "type": "string",
+                        "title": "Other"
+                    },
+                    "notes": {
+                        "type": "string",
+                        "title": "Release notes"
+                    }
+                }
+            }
+        });
+
+        let projected = fields(&schema, "Codex").unwrap();
+        assert_eq!(projected.len(), 3);
+        assert!(projected[0].get("custom").is_none());
+    }
 }
