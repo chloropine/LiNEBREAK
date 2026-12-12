@@ -197,11 +197,11 @@ data class AgentFileReference(
 
         /**
          * A Markdown link's destination when it names a local file: a relative or absolute
-         * path, `~/…`, or a `file://` URL on this host. Web and other schemes, fragments, and
-         * queries are not files.
+         * path, `~/…`, a `file://` URL, or a `sandbox:/tmp/…` artifact on this host.
          */
         fun fromLink(destination: String): AgentFileReference? {
             var value = destination.trim { it.isWhitespace() }.replace('\\', '/')
+            if (value.startsWith("sandbox:/tmp/")) value = value.removePrefix("sandbox:")
             if (value.isEmpty() || value.startsWith("#") || value.startsWith("?") || value.startsWith("//")) return null
             if (value.lowercase().startsWith("file:")) {
                 val parsed = parseFileURL(value) ?: return null

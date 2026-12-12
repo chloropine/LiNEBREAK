@@ -270,6 +270,74 @@ async fn durable_order_and_supersession() {
     assert_eq!(users, ["first", "next", "waiting"]);
 }
 #[tokio::test]
+async fn temporary_artifacts_can_be_read_outside_the_workspace() {
+    let f = Fixture::new();
+    configured(&f, "normal");
+    let tmp = tempfile::tempdir_in("/tmp").unwrap();
+    let folder = tmp.path().to_str().unwrap();
+    let uploads = tmp.path().join("private/uploads");
+    let data = tmp.path().join("data");
+    fs::create_dir_all(&uploads).unwrap();
+    fs::write(uploads.join("private.txt"), "upload").unwrap();
+    let config = fs::read_to_string(f.config())
+        .unwrap()
+        .replace("data_dir='db'", &format!("data_dir={data:?}"))
+        .replace("[server]", &format!("[server]\nupload_dir={uploads:?}"));
+    fs::write(f.config(), config).unwrap();
+    let png = BASE64
+        .decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0u8AAAAASUVORK5CYII=")
+        .unwrap();
+    fs::write(tmp.path().join("preview image.png"), &png).unwrap();
+    let report = tmp.path().join("report.txt");
+    fs::write(&report, "temporary report").unwrap();
+    std::os::unix::fs::symlink(&report, tmp.path().join("alias.txt")).unwrap();
+    let original = tmp.path().join("original.txt");
+    fs::write(&original, "linked file").unwrap();
+    fs::hard_link(original, tmp.path().join("linked.txt")).unwrap();
+    let s = f.start(false);
+
+    let preview = status(
+        api(&s, Method::GET, "/api/fs/read/preview%20image.png")
+            .query(&[("location[directory]", folder)]),
+        200,
+    )
+    .await;
+    assert_eq!(preview.headers()["content-type"], "image/png");
+    assert_eq!(preview.bytes().await.unwrap().as_ref(), png);
+    let read = |file: &str| {
+        api(&s, Method::GET, &format!("/api/fs/read/{file}"))
+            .query(&[("location[directory]", folder)])
+    };
+    let response = status(read("report.txt").header("Range", "bytes=0-8"), 206).await;
+    assert_eq!(response.text().await.unwrap(), "temporary");
+    status(read("missing.txt"), 404).await;
+    status(read("alias.txt"), 403).await;
+    status(read("linked.txt"), 403).await;
+    status(read("private/uploads/private.txt"), 403).await;
+    status(read("data/linebreak.sqlite3"), 403).await;
+    status(
+        s.raw(Method::GET, "/api/fs/read/report.txt")
+            .query(&[("location[directory]", folder)]),
+        401,
+    )
+    .await;
+    status(
+        api(&s, Method::GET, "/api/fs/list").query(&[("path", folder)]),
+        403,
+    )
+    .await;
+    status(
+        api(&s, Method::POST, "/api/experimental/fs/write")
+            .query(&[("path", &report)])
+            .header("Content-Type", "application/octet-stream")
+            .body("replacement"),
+        403,
+    )
+    .await;
+    assert_eq!(fs::read_to_string(report).unwrap(), "temporary report");
+}
+
+#[tokio::test]
 async fn files_validators_media_and_uploads() {
     let f = Fixture::new();
     configured(&f, "normal");
