@@ -64,6 +64,13 @@ class AgentFileReferenceTests {
     }
 
     @Test
+    fun temporarySandboxLinksUseTheArtifactDirectory() {
+        val target = AgentFileReference.fromLink("sandbox:/tmp/previews/demo%20image.png")?.target("/work/project")
+        assertEquals(AgentFileReference.Target("/tmp/previews", "demo image.png", "/tmp/previews/demo image.png"), target)
+        assertNull(AgentFileReference.fromLink("sandbox:/tmp-other/demo.png"))
+    }
+
+    @Test
     fun kindsChooseTheViewer() {
         assertEquals(AgentFileReference.Kind.Video, AgentFileReference("a.mov").kind)
         assertEquals(AgentFileReference.Kind.Audio, AgentFileReference("a.m4a").kind)

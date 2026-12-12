@@ -21,12 +21,13 @@ use std::{
         fd::AsRawFd,
         unix::fs::{DirBuilderExt, MetadataExt},
     },
-    path::{Path, PathBuf},
+    path::{Component, Path, PathBuf},
     time::SystemTime,
 };
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 pub(crate) const DENIED: Fault = Fault(StatusCode::FORBIDDEN, "Forbidden");
+const TEMP_ROOT: &str = "/tmp";
 const UPLOAD: &str = "/tmp/linebreak/uploads";
 #[derive(Deserialize)]
 struct Args {
@@ -252,12 +253,53 @@ async fn read(
     }
     g.run(move |c| {
         let e = c.scope(scope.0.as_deref())?;
-        let logical = dir_or_upload(&e, &q)?.join(rel);
-        let path = attachment_path(&c.db, &e, upload_root(c), &logical)?;
-        serve(pinned(&path, OFlags::RDONLY)?, &path, &h)
+        let (file, path) = match dir_or_upload(&e, &q) {
+            Ok(directory) => {
+                let path = attachment_path(&c.db, &e, upload_root(c), &directory.join(rel))?;
+                (pinned(&path, OFlags::RDONLY)?, path)
+            }
+            Err(error) => {
+                let location = q
+                    .directory
+                    .as_deref()
+                    .map(Path::new)
+                    .filter(|p| !e.roots.is_empty() && p.starts_with(TEMP_ROOT))
+                    .ok_or(error)?;
+                let path = location.join(rel);
+                (temporary_artifact(c, &path)?, path)
+            }
+        };
+        serve(file, &path, &h)
     })
     .await
 }
+
+fn temporary_artifact(c: &Core, path: &Path) -> Api<File> {
+    let relative = path.strip_prefix(TEMP_ROOT).map_err(|_| DENIED)?;
+    if relative
+        .components()
+        .any(|part| !matches!(part, Component::Normal(_)))
+        || is_upload(path)
+    {
+        return Err(DENIED);
+    }
+    let config = c.config_path();
+    let data = c.config().data_dir(config).map_err(|_| INTERNAL)?;
+    if [config, data.as_path(), upload_root(c)].iter().any(|root| {
+        path.starts_with(root) || root.canonicalize().is_ok_and(|root| path.starts_with(root))
+    }) {
+        return Err(DENIED);
+    }
+    // Validate the same inode the response will stream. A path in /tmp may name
+    // another account's file, a link to a file elsewhere, or a special file.
+    let file = pinned(path, OFlags::PATH)?;
+    let meta = file.metadata().map_err(fs_error)?;
+    if !meta.is_file() || meta.uid() != rustix::process::geteuid().as_raw() || meta.nlink() != 1 {
+        return Err(DENIED);
+    }
+    File::open(fdpath(&file)).map_err(fs_error)
+}
+
 fn dir_or_upload(e: &Entry, q: &Args) -> Api<PathBuf> {
     if let Some(location) = q
         .directory
