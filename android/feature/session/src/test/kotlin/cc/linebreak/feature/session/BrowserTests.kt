@@ -177,7 +177,7 @@ class LinkMenuTests {
         val opened = LockIsolated(listOf<String>())
         val copied = LockIsolated(listOf<String>())
         val played = LockIsolated(listOf<Haptic>())
-        val url = "https://example.com/post"
+        val url = "https://example.com:8443/post?view=full#details"
         val state = h.state { SessionFeature.State.session(server = browserServer, session = chat) }
         val store = h.store(state) {
             this[OpenURLClient] = OpenURLClient(open = { opened.append(it); true })

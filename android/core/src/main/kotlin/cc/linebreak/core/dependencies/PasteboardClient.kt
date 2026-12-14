@@ -6,7 +6,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.net.Uri
-import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -29,7 +28,7 @@ class PasteboardClient(
             val context = dependency(AppContext)
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             PasteboardClient(
-                setURL = { url -> withContext(Dispatchers.Main) { clipboard.setPrimaryClip(ClipData.newRawUri(localized(R.string.core_clipboard_url_label), url.toUri())) } },
+                setURL = { url -> withContext(Dispatchers.Main) { clipboard.setPrimaryClip(ClipData.newPlainText(localized(R.string.core_clipboard_url_label), url)) } },
                 setString = { text -> withContext(Dispatchers.Main) { clipboard.setPrimaryClip(ClipData.newPlainText(localized(R.string.core_clipboard_text_label), text)) } },
                 string = {
                     val item = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)
