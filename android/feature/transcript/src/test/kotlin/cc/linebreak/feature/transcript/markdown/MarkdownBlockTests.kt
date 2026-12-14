@@ -13,6 +13,7 @@ import cc.linebreak.feature.media.SyntaxHighlighter
 import cc.linebreak.feature.transcript.TranscriptFontWeight
 import cc.linebreak.feature.transcript.TranscriptLayoutTuning
 import cc.linebreak.feature.transcript.TranscriptTunables
+import cc.linebreak.server.model.AgentFileReference
 import cc.linebreak.feature.transcript.markdown.LiNEBREAKMarkdownBlock.Kind
 import cc.linebreak.feature.transcript.markdown.ui.InlineMath
 import cc.linebreak.feature.transcript.markdown.ui.MarkdownPresentation
@@ -406,6 +407,18 @@ class MarkdownBlockTests {
         val blocks = LiNEBREAKMarkdownBlock.blocks("one<br>two")
         val paragraph = blocks.single().kind as? Kind.Paragraph ?: return fail("expected paragraph")
         assertEquals("one<br>two", paragraph.text.text)
+    }
+
+    @Test fun sandboxProjectApkLinkOpensAsADownloadableFile() {
+        val directory = "/home/dev/projects/example"
+        val relativePath = "android/app/build/outputs/apk/release/app-release.apk"
+        val source = "[Download release APK (101 MB)](sandbox:$directory/$relativePath)"
+        val paragraph = LiNEBREAKMarkdownBlock.blocks(source).first().kind as? Kind.Paragraph
+            ?: return fail("expected paragraph")
+        val link = paragraph.text.runs.firstNotNullOfOrNull { it.link }
+        val reference = link?.let { AgentFileReference.fromLinkURL(it) }
+        assertEquals(AgentFileReference.Target(directory, relativePath, "$directory/$relativePath"), reference?.target(directory))
+        assertEquals(AgentFileReference.Kind.Document, reference?.kind)
     }
 
     @Test fun pipeTableAppearsAndAddsRowsBeforeTheStreamEnds() {
