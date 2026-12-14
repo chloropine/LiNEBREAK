@@ -3,7 +3,11 @@ pluginManagement {
     includeBuild("build-logic")
     repositories {
         google()
-        mavenCentral()
+        mavenCentral {
+            if (System.getenv("GITHUB_ACTIONS") == "true") {
+                setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+            }
+        }
         gradlePluginPortal()
     }
 }
@@ -12,7 +16,11 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
-        mavenCentral()
+        mavenCentral {
+            if (System.getenv("GITHUB_ACTIONS") == "true") {
+                setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+            }
+        }
     }
 }
 
