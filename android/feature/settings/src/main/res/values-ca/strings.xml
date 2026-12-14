@@ -227,7 +227,6 @@
     <string name="settings_control_reload">Recarrega el dimoni</string>
     <string name="settings_control_restart">Reinicia el servei</string>
     <string name="settings_control_stop">Atura el servei</string>
-    <string name="settings_control_access">Activa el control remot a la passarel·la i connecta’t amb credencials d’operador.</string>
     <string name="settings_control_managed_only">Per reiniciar o aturar el servei cal el servei d’usuari LiNEBREAK de systemd.</string>
     <string name="settings_control_busy">Acaba les sessions actives i espera que acabin les altres accions del servidor abans de tornar-ho a provar.</string>
     <string name="settings_control_config_changed">La configuració ha canviat a la passarel·la. Copia els teus canvis abans de tornar a obrir el fitxer.</string>

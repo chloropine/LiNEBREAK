@@ -223,7 +223,6 @@
     <string name="settings_control_reload">Muat ulang daemon</string>
     <string name="settings_control_restart">Mulai ulang layanan</string>
     <string name="settings_control_stop">Hentikan layanan</string>
-    <string name="settings_control_access">Aktifkan kontrol jarak jauh di gateway dan sambungkan dengan kredensial operator.</string>
     <string name="settings_control_managed_only">Mulai ulang dan hentikan memerlukan layanan pengguna LiNEBREAK di systemd.</string>
     <string name="settings_control_busy">Selesaikan sesi aktif dan tunggu tindakan server lain selesai sebelum mencoba lagi.</string>
     <string name="settings_control_config_changed">Konfigurasi di gateway telah berubah. Salin editan sebelum membuka kembali berkas.</string>

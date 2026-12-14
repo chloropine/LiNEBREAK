@@ -225,7 +225,6 @@
     <string name="settings_control_reload">დემონის ხელახლა ჩატვირთვა</string>
     <string name="settings_control_restart">სერვისის გადატვირთვა</string>
     <string name="settings_control_stop">სერვისის შეჩერება</string>
-    <string name="settings_control_access">ჩართეთ დისტანციური მართვა კარიბჭეზე და დაუკავშირდით ოპერატორის მონაცემებით.</string>
     <string name="settings_control_managed_only">გადატვირთვასა და შეჩერებას სჭირდება LiNEBREAK-ის systemd მომხმარებლის სერვისი.</string>
     <string name="settings_control_busy">დაასრულეთ აქტიური სესიები და დაელოდეთ სერვერის სხვა მოქმედებებს.</string>
     <string name="settings_control_config_changed">კარიბჭეზე კონფიგურაცია შეიცვალა. ფაილის ხელახლა გახსნამდე დააკოპირეთ თქვენი ცვლილებები.</string>

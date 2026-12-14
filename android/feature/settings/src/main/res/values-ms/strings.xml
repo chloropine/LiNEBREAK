@@ -223,7 +223,6 @@
     <string name="settings_control_reload">Muat semula daemon</string>
     <string name="settings_control_restart">Mulakan semula perkhidmatan</string>
     <string name="settings_control_stop">Hentikan perkhidmatan</string>
-    <string name="settings_control_access">Dayakan kawalan jauh pada get laluan dan sambung dengan kelayakan pengendali.</string>
     <string name="settings_control_managed_only">Mula semula dan henti memerlukan perkhidmatan pengguna LiNEBREAK dalam systemd.</string>
     <string name="settings_control_busy">Tamatkan sesi aktif dan tunggu tindakan pelayan lain sebelum mencuba lagi.</string>
     <string name="settings_control_config_changed">Konfigurasi telah berubah pada get laluan. Salin suntingan sebelum membuka semula fail.</string>

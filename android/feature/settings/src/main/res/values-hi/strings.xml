@@ -225,7 +225,6 @@
     <string name="settings_control_reload">डीमन फिर लोड करें</string>
     <string name="settings_control_restart">सेवा फिर शुरू करें</string>
     <string name="settings_control_stop">सेवा रोकें</string>
-    <string name="settings_control_access">गेटवे पर दूरस्थ नियंत्रण चालू करें और ऑपरेटर क्रेडेंशियल से जुड़ें।</string>
     <string name="settings_control_managed_only">सेवा फिर शुरू करने या रोकने के लिए LiNEBREAK की systemd उपयोगकर्ता सेवा ज़रूरी है।</string>
     <string name="settings_control_busy">फिर कोशिश करने से पहले सक्रिय सत्र पूरे करें और सर्वर के दूसरे कामों का इंतज़ार करें।</string>
     <string name="settings_control_config_changed">गेटवे पर कॉन्फ़िग बदल गया है। फ़ाइल फिर खोलने से पहले अपने बदलाव कॉपी करें।</string>

@@ -223,7 +223,6 @@
     <string name="settings_control_reload">โหลดเดมอนใหม่</string>
     <string name="settings_control_restart">เริ่มบริการใหม่</string>
     <string name="settings_control_stop">หยุดบริการ</string>
-    <string name="settings_control_access">เปิดการควบคุมระยะไกลบนเกตเวย์และเชื่อมต่อด้วยข้อมูลรับรองของผู้ควบคุม</string>
     <string name="settings_control_managed_only">การเริ่มใหม่และการหยุดต้องใช้บริการผู้ใช้ LiNEBREAK ใน systemd</string>
     <string name="settings_control_busy">จบเซสชันที่ทำงานอยู่และรอการดำเนินการอื่นของเซิร์ฟเวอร์ก่อนลองอีกครั้ง</string>
     <string name="settings_control_config_changed">การกำหนดค่าบนเกตเวย์เปลี่ยนแล้ว คัดลอกสิ่งที่แก้ไขก่อนเปิดไฟล์อีกครั้ง</string>

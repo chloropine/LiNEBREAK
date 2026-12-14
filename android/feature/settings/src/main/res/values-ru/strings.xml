@@ -229,7 +229,6 @@
     <string name="settings_control_reload">Перезагрузить конфигурацию демона</string>
     <string name="settings_control_restart">Перезапустить службу</string>
     <string name="settings_control_stop">Остановить службу</string>
-    <string name="settings_control_access">Включите удалённое управление на шлюзе и подключитесь с учётными данными оператора.</string>
     <string name="settings_control_managed_only">Для перезапуска и остановки нужна пользовательская служба LiNEBREAK в systemd.</string>
     <string name="settings_control_busy">Завершите активные сеансы и дождитесь остальных операций сервера перед повторной попыткой.</string>
     <string name="settings_control_config_changed">Конфигурация на шлюзе изменилась. Скопируйте свои правки перед повторным открытием файла.</string>

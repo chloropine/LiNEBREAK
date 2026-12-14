@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Презареждане на демона</string>
     <string name="settings_control_restart">Рестартиране на услугата</string>
     <string name="settings_control_stop">Спиране на услугата</string>
-    <string name="settings_control_access">Включете отдалеченото управление на шлюза и се свържете с данните на оператор.</string>
     <string name="settings_control_managed_only">За рестартиране и спиране е нужна потребителската услуга LiNEBREAK в systemd.</string>
     <string name="settings_control_busy">Приключете активните сесии и изчакайте другите операции на сървъра, преди да опитате пак.</string>
     <string name="settings_control_config_changed">Конфигурацията на шлюза е променена. Копирайте редакциите си, преди да отворите файла отново.</string>

@@ -1,16 +1,15 @@
 use crate::{
     config::{Config, default_config},
     files::{DENIED, fs_error, pinned},
-    http::Principal,
     service,
-    store::{Api, Core, Fault, Gateway, INTERNAL, MISSING},
+    store::{Api, Core, Fault, Gateway, INTERNAL},
     update::InProgressGuard,
 };
 use axum::{
-    Extension, Json, Router,
-    extract::{Request, State},
+    Json, Router,
+    extract::State,
     http::{HeaderValue, StatusCode, header},
-    middleware::{self, Next},
+    middleware,
     response::Response,
     routing::get,
 };
@@ -31,22 +30,11 @@ const RESTART_REQUIRED: Fault = Fault(StatusCode::PRECONDITION_FAILED, "ControlR
 const UNMANAGED: Fault = Fault(StatusCode::NOT_IMPLEMENTED, "ControlUnmanagedService");
 pub const TRANSITION: Fault = Fault(StatusCode::CONFLICT, "ControlInProgress");
 
-async fn operator(
-    Extension(principal): Extension<Principal>,
-    request: Request,
-    next: Next,
-) -> Api<Response> {
-    if std::env::var("LINEBREAK_REMOTE_CONTROL").as_deref() != Ok("1") {
-        return Err(MISSING);
-    }
-    if principal.0 != "bearer" && !principal.0.starts_with("basic:") {
-        return Err(DENIED);
-    }
-    let mut response = next.run(request).await;
+async fn no_store(mut response: Response) -> Response {
     response
         .headers_mut()
         .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-    Ok(response)
+    response
 }
 
 async fn status() -> Json<Value> {
@@ -235,5 +223,5 @@ pub fn routes() -> Router<Gateway> {
     Router::new()
         .route("/api/control", get(status).post(perform))
         .route("/api/control/config", get(read_config).put(save_config))
-        .route_layer(middleware::from_fn(operator))
+        .route_layer(middleware::map_response(no_store))
 }

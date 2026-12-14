@@ -223,7 +223,6 @@
     <string name="settings_control_reload">重新加载守护进程</string>
     <string name="settings_control_restart">重启服务</string>
     <string name="settings_control_stop">停止服务</string>
-    <string name="settings_control_access">在网关上启用远程控制，并使用操作员凭据连接。</string>
     <string name="settings_control_managed_only">重启和停止需要 LiNEBREAK 的 systemd 用户服务。</string>
     <string name="settings_control_busy">请结束活动会话，并等待其他服务器操作完成后再试。</string>
     <string name="settings_control_config_changed">网关上的配置已更改。重新打开文件前请复制你的修改。</string>

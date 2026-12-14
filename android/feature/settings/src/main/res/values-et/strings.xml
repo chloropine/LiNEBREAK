@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Laadi deemon uuesti</string>
     <string name="settings_control_restart">Taaskäivita teenus</string>
     <string name="settings_control_stop">Peata teenus</string>
-    <string name="settings_control_access">Luba lüüsis kaugjuhtimine ja ühenda operaatori andmetega.</string>
     <string name="settings_control_managed_only">Taaskäivitamiseks ja peatamiseks on vaja systemd LiNEBREAKi kasutajateenust.</string>
     <string name="settings_control_busy">Lõpeta aktiivsed seansid ja oota enne uuesti proovimist teiste serveritoimingute lõppu.</string>
     <string name="settings_control_config_changed">Lüüsi seadistus muutus. Kopeeri oma muudatused enne faili uuesti avamist.</string>

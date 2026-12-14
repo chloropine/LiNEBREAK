@@ -223,7 +223,6 @@
     <string name="settings_control_reload">Nạp lại trình nền</string>
     <string name="settings_control_restart">Khởi động lại dịch vụ</string>
     <string name="settings_control_stop">Dừng dịch vụ</string>
-    <string name="settings_control_access">Bật điều khiển từ xa trên cổng kết nối và kết nối bằng thông tin xác thực của người vận hành.</string>
     <string name="settings_control_managed_only">Khởi động lại và dừng cần dịch vụ người dùng LiNEBREAK trong systemd.</string>
     <string name="settings_control_busy">Kết thúc các phiên đang chạy và chờ các thao tác khác trên máy chủ trước khi thử lại.</string>
     <string name="settings_control_config_changed">Cấu hình trên cổng kết nối đã thay đổi. Hãy sao chép các chỉnh sửa trước khi mở lại tệp.</string>

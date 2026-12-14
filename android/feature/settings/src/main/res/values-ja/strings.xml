@@ -223,7 +223,6 @@
     <string name="settings_control_reload">デーモンを再読み込み</string>
     <string name="settings_control_restart">サービスを再起動</string>
     <string name="settings_control_stop">サービスを停止</string>
-    <string name="settings_control_access">ゲートウェイでリモート操作を有効にし、管理者の認証情報で接続してください。</string>
     <string name="settings_control_managed_only">再起動と停止には LiNEBREAK の systemd ユーザーサービスが必要です。</string>
     <string name="settings_control_busy">実行中のセッションを終え、ほかのサーバー操作が完了してから再試行してください。</string>
     <string name="settings_control_config_changed">ゲートウェイ側で設定が変更されました。ファイルを開き直す前に編集内容をコピーしてください。</string>

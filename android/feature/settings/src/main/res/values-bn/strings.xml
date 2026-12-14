@@ -225,7 +225,6 @@
     <string name="settings_control_reload">ডিমন পুনরায় লোড করুন</string>
     <string name="settings_control_restart">পরিষেবা পুনরায় চালু করুন</string>
     <string name="settings_control_stop">পরিষেবা বন্ধ করুন</string>
-    <string name="settings_control_access">গেটওয়েতে দূরবর্তী নিয়ন্ত্রণ চালু করে অপারেটরের পরিচয়পত্র দিয়ে সংযোগ করুন।</string>
     <string name="settings_control_managed_only">পুনরায় চালু বা বন্ধ করতে LiNEBREAK systemd ব্যবহারকারী পরিষেবা প্রয়োজন।</string>
     <string name="settings_control_busy">আবার চেষ্টা করার আগে সক্রিয় সেশন শেষ করুন এবং সার্ভারের অন্য কাজ শেষ হওয়া পর্যন্ত অপেক্ষা করুন।</string>
     <string name="settings_control_config_changed">গেটওয়েতে কনফিগ বদলেছে। ফাইল আবার খোলার আগে আপনার সম্পাদনা কপি করুন।</string>

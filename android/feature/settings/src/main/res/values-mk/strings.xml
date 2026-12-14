@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Превчитај го демонот</string>
     <string name="settings_control_restart">Рестартирај ја услугата</string>
     <string name="settings_control_stop">Запри ја услугата</string>
-    <string name="settings_control_access">Овозможете далечинско управување на порталот и поврзете се со операторски податоци.</string>
     <string name="settings_control_managed_only">За рестартирање и запирање е потребна корисничката услуга LiNEBREAK во systemd.</string>
     <string name="settings_control_busy">Завршете ги активните сесии и почекајте ги другите дејства на серверот пред да пробате повторно.</string>
     <string name="settings_control_config_changed">Конфигурацијата на порталот е изменета. Копирајте ги измените пред повторно да ја отворите датотеката.</string>

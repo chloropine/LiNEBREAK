@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Վերաբեռնել դեյմոնը</string>
     <string name="settings_control_restart">Վերագործարկել ծառայությունը</string>
     <string name="settings_control_stop">Կանգնեցնել ծառայությունը</string>
-    <string name="settings_control_access">Միացրեք հեռակառավարումը անցակետում և կապվեք օպերատորի տվյալներով։</string>
     <string name="settings_control_managed_only">Վերագործարկման և կանգնեցման համար պահանջվում է LiNEBREAK systemd օգտվողի ծառայությունը։</string>
     <string name="settings_control_busy">Ավարտեք ակտիվ աշխատաշրջանները և սպասեք սերվերի մյուս գործողությունների ավարտին։</string>
     <string name="settings_control_config_changed">Անցակետի կազմաձևը փոխվել է։ Պատճենեք ձեր փոփոխությունները ֆայլը նորից բացելուց առաջ։</string>

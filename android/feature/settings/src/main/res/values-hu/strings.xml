@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Démon újratöltése</string>
     <string name="settings_control_restart">Szolgáltatás újraindítása</string>
     <string name="settings_control_stop">Szolgáltatás leállítása</string>
-    <string name="settings_control_access">Engedélyezd a távoli vezérlést az átjárón, és csatlakozz kezelői hitelesítő adatokkal.</string>
     <string name="settings_control_managed_only">Az újraindításhoz és leállításhoz a LiNEBREAK systemd felhasználói szolgáltatása szükséges.</string>
     <string name="settings_control_busy">Újrapróbálkozás előtt fejezd be az aktív munkameneteket, és várd meg a többi kiszolgálóműveletet.</string>
     <string name="settings_control_config_changed">Az átjárón megváltozott a konfiguráció. A fájl újranyitása előtt másold ki a módosításaidat.</string>

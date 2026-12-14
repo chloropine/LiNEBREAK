@@ -223,7 +223,6 @@
     <string name="settings_control_reload">重新載入常駐程式</string>
     <string name="settings_control_restart">重新啟動服務</string>
     <string name="settings_control_stop">停止服務</string>
-    <string name="settings_control_access">在閘道啟用遠端控制，並使用操作員憑證連線。</string>
     <string name="settings_control_managed_only">重新啟動與停止需要 LiNEBREAK 的 systemd 使用者服務。</string>
     <string name="settings_control_busy">請結束進行中的工作階段，待其他伺服器操作完成後再試。</string>
     <string name="settings_control_config_changed">閘道上的設定已變更。重新開啟檔案前請先複製你的編輯。</string>

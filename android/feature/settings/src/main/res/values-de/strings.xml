@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Daemon neu laden</string>
     <string name="settings_control_restart">Dienst neu starten</string>
     <string name="settings_control_stop">Dienst stoppen</string>
-    <string name="settings_control_access">Aktiviere die Fernsteuerung auf dem Gateway und verbinde dich mit Bedienerzugangsdaten.</string>
     <string name="settings_control_managed_only">Zum Neustarten und Stoppen ist der LiNEBREAK-Benutzerdienst in systemd erforderlich.</string>
     <string name="settings_control_busy">Beende aktive Sitzungen und warte auf andere Serveraktionen, bevor du es erneut versuchst.</string>
     <string name="settings_control_config_changed">Die Konfiguration auf dem Gateway wurde geändert. Kopiere deine Änderungen, bevor du die Datei erneut öffnest.</string>

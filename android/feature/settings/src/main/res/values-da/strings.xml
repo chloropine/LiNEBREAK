@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Genindlæs dæmon</string>
     <string name="settings_control_restart">Genstart tjenesten</string>
     <string name="settings_control_stop">Stop tjenesten</string>
-    <string name="settings_control_access">Slå fjernstyring til på gatewayen, og forbind med operatørens login.</string>
     <string name="settings_control_managed_only">Genstart og stop kræver LiNEBREAK-brugertjenesten i systemd.</string>
     <string name="settings_control_busy">Afslut aktive sessioner, og vent på andre serverhandlinger, før du prøver igen.</string>
     <string name="settings_control_config_changed">Konfigurationen er ændret på gatewayen. Kopiér dine ændringer, før du åbner filen igen.</string>

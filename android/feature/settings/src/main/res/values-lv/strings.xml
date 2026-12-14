@@ -227,7 +227,6 @@
     <string name="settings_control_reload">Pārlādēt dēmonu</string>
     <string name="settings_control_restart">Restartēt pakalpojumu</string>
     <string name="settings_control_stop">Apturēt pakalpojumu</string>
-    <string name="settings_control_access">Iespējojiet attālo vadību vārtejā un izveidojiet savienojumu ar operatora akreditācijas datiem.</string>
     <string name="settings_control_managed_only">Restartēšanai un apturēšanai nepieciešams LiNEBREAK systemd lietotāja pakalpojums.</string>
     <string name="settings_control_busy">Pirms mēģināt vēlreiz, pabeidziet aktīvās sesijas un uzgaidiet, līdz beidzas citas servera darbības.</string>
     <string name="settings_control_config_changed">Vārtejas konfigurācija ir mainījusies. Pirms faila atkārtotas atvēršanas kopējiet savus labojumus.</string>

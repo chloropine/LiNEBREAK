@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Аз нав бор кардани демон</string>
     <string name="settings_control_restart">Аз нав оғоз кардани хидмат</string>
     <string name="settings_control_stop">Қатъ кардани хидмат</string>
-    <string name="settings_control_access">Идоракунии дурдастро дар дарвоза фаъол кунед ва бо маълумоти оператор пайваст шавед.</string>
     <string name="settings_control_managed_only">Барои оғозкунии дубора ва қатъ хидмати корбарии LiNEBREAK дар systemd лозим аст.</string>
     <string name="settings_control_busy">Пеш аз бозсанҷӣ ҷаласаҳои фаъолро анҷом диҳед ва анҷоми амалҳои дигари серверро интизор шавед.</string>
     <string name="settings_control_config_changed">Танзимот дар дарвоза тағйир ёфт. Пеш аз боз кардани файл таҳрирҳоятонро нусха кунед.</string>

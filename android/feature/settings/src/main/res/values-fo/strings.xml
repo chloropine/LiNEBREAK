@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Les bakgrundsforritið umaftur</string>
     <string name="settings_control_restart">Endurbyrja tænastu</string>
     <string name="settings_control_stop">Steðga tænastu</string>
-    <string name="settings_control_access">Virkja fjarstýring á gáttini og bind í við brúkaraupplýsingum hjá rakstrarfólki.</string>
     <string name="settings_control_managed_only">Endurbyrjan og steðgur krevja LiNEBREAK-brúkaratænastuna í systemd.</string>
     <string name="settings_control_busy">Enda virknar setur og bíða eftir øðrum nettenaraatgerðum, áðrenn tú roynir aftur.</string>
     <string name="settings_control_config_changed">Uppsetingin á gáttini er broytt. Avrita tínar broytingar, áðrenn tú letur fíluna upp aftur.</string>

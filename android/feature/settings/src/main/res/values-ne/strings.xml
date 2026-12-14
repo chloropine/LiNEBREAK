@@ -225,7 +225,6 @@
     <string name="settings_control_reload">डेमन पुनः लोड गर्नुहोस्</string>
     <string name="settings_control_restart">सेवा पुनः सुरु गर्नुहोस्</string>
     <string name="settings_control_stop">सेवा रोक्नुहोस्</string>
-    <string name="settings_control_access">गेटवेमा टाढाको नियन्त्रण सक्षम गर्नुहोस् र सञ्चालकको प्रमाणपत्रले जडान गर्नुहोस्।</string>
     <string name="settings_control_managed_only">पुनः सुरु गर्न र रोक्न LiNEBREAK को systemd प्रयोगकर्ता सेवा आवश्यक छ।</string>
     <string name="settings_control_busy">फेरि प्रयास गर्नुअघि सक्रिय सत्र सक्नुहोस् र सर्भरका अरू काम पूरा हुन दिनुहोस्।</string>
     <string name="settings_control_config_changed">गेटवेमा कन्फिग परिवर्तन भएको छ। फाइल फेरि खोल्नुअघि आफ्नो संशोधन प्रतिलिपि गर्नुहोस्।</string>

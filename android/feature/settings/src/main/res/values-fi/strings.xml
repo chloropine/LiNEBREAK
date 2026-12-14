@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Lataa taustaprosessi uudelleen</string>
     <string name="settings_control_restart">Käynnistä palvelu uudelleen</string>
     <string name="settings_control_stop">Pysäytä palvelu</string>
-    <string name="settings_control_access">Ota etähallinta käyttöön yhdyskäytävässä ja yhdistä ylläpitäjän tunnuksilla.</string>
     <string name="settings_control_managed_only">Uudelleenkäynnistys ja pysäytys edellyttävät LiNEBREAKin systemd-käyttäjäpalvelua.</string>
     <string name="settings_control_busy">Lopeta aktiiviset istunnot ja odota muiden palvelintoimintojen valmistumista ennen uutta yritystä.</string>
     <string name="settings_control_config_changed">Asetustiedosto muuttui yhdyskäytävässä. Kopioi muutoksesi ennen kuin avaat tiedoston uudelleen.</string>

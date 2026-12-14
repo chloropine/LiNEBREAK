@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Artalan sürecini yeniden yükle</string>
     <string name="settings_control_restart">Hizmeti yeniden başlat</string>
     <string name="settings_control_stop">Hizmeti durdur</string>
-    <string name="settings_control_access">Ağ geçidinde uzaktan denetimi etkinleştirin ve operatör kimlik bilgileriyle bağlanın.</string>
     <string name="settings_control_managed_only">Yeniden başlatmak ve durdurmak için LiNEBREAK systemd kullanıcı hizmeti gerekir.</string>
     <string name="settings_control_busy">Tekrar denemeden önce etkin oturumları bitirin ve diğer sunucu işlemlerinin bitmesini bekleyin.</string>
     <string name="settings_control_config_changed">Ağ geçidindeki yapılandırma değişti. Dosyayı yeniden açmadan önce düzenlemelerinizi kopyalayın.</string>

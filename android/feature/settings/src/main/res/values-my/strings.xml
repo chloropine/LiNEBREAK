@@ -223,7 +223,6 @@
     <string name="settings_control_reload">နောက်ခံလုပ်ငန်း ပြန်ဖွင့်ရန်</string>
     <string name="settings_control_restart">ဝန်ဆောင်မှု ပြန်စရန်</string>
     <string name="settings_control_stop">ဝန်ဆောင်မှု ရပ်ရန်</string>
-    <string name="settings_control_access">ဂိတ်ဝေးတွင် အဝေးထိန်းချုပ်မှုကို ဖွင့်ပြီး စီမံသူအကောင့်ဖြင့် ချိတ်ဆက်ပါ။</string>
     <string name="settings_control_managed_only">ပြန်စရန်နှင့် ရပ်ရန် LiNEBREAK systemd အသုံးပြုသူ ဝန်ဆောင်မှု လိုအပ်သည်။</string>
     <string name="settings_control_busy">မကြိုးစားမီ လက်ရှိစက်ရှင်များကို အဆုံးသတ်ပြီး ဆာဗာ၏ အခြားလုပ်ငန်းများကို စောင့်ပါ။</string>
     <string name="settings_control_config_changed">ဂိတ်ဝေးတွင် ဖွဲ့စည်းမှု ပြောင်းသွားသည်။ ဖိုင်ပြန်မဖွင့်မီ သင့်ပြင်ဆင်ချက်များကို ကူးယူပါ။</string>

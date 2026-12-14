@@ -227,7 +227,6 @@
     <string name="settings_control_reload">Ricarica il demone</string>
     <string name="settings_control_restart">Riavvia il servizio</string>
     <string name="settings_control_stop">Arresta il servizio</string>
-    <string name="settings_control_access">Abilita il controllo remoto sul gateway e accedi con le credenziali di operatore.</string>
     <string name="settings_control_managed_only">Il riavvio e l’arresto richiedono il servizio utente LiNEBREAK di systemd.</string>
     <string name="settings_control_busy">Termina le sessioni attive e attendi le altre operazioni sul server prima di riprovare.</string>
     <string name="settings_control_config_changed">La configurazione del gateway è cambiata. Copia le modifiche prima di riaprire il file.</string>

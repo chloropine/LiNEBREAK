@@ -227,7 +227,6 @@
     <string name="settings_control_reload">Ponovno učitaj demon</string>
     <string name="settings_control_restart">Ponovno pokreni uslugu</string>
     <string name="settings_control_stop">Zaustavi uslugu</string>
-    <string name="settings_control_access">Omogućite daljinsko upravljanje na pristupniku i povežite se operatorskim podacima.</string>
     <string name="settings_control_managed_only">Ponovno pokretanje i zaustavljanje zahtijevaju korisničku uslugu LiNEBREAK u systemd-u.</string>
     <string name="settings_control_busy">Završite aktivne sesije i pričekajte druge radnje poslužitelja prije novog pokušaja.</string>
     <string name="settings_control_config_changed">Konfiguracija na pristupniku je promijenjena. Kopirajte izmjene prije ponovnog otvaranja datoteke.</string>

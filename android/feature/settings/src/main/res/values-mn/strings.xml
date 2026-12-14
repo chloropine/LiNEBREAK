@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Демоныг дахин ачаалах</string>
     <string name="settings_control_restart">Үйлчилгээг дахин эхлүүлэх</string>
     <string name="settings_control_stop">Үйлчилгээг зогсоох</string>
-    <string name="settings_control_access">Гарц дээр алсын удирдлагыг идэвхжүүлж, операторын эрхээр холбогдоно уу.</string>
     <string name="settings_control_managed_only">Дахин эхлүүлэх, зогсооход LiNEBREAK systemd хэрэглэгчийн үйлчилгээ шаардлагатай.</string>
     <string name="settings_control_busy">Дахин оролдохоос өмнө идэвхтэй харилцан үйлдлүүдийг дуусгаж, серверийн бусад үйлдлийг хүлээнэ үү.</string>
     <string name="settings_control_config_changed">Гарцын тохиргоо өөрчлөгдсөн. Файлыг дахин нээхээсээ өмнө засвараа хуулна уу.</string>

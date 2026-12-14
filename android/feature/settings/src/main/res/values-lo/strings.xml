@@ -223,7 +223,6 @@
     <string name="settings_control_reload">ໂຫຼດດີມອນຄືນ</string>
     <string name="settings_control_restart">ເລີ່ມບໍລິການໃໝ່</string>
     <string name="settings_control_stop">ຢຸດບໍລິການ</string>
-    <string name="settings_control_access">ເປີດການຄວບຄຸມໄລຍະໄກໃນເກດເວ ແລະເຊື່ອມຕໍ່ດ້ວຍບັນຊີຜູ້ຄວບຄຸມ.</string>
     <string name="settings_control_managed_only">ການເລີ່ມໃໝ່ແລະຢຸດຕ້ອງການບໍລິການຜູ້ໃຊ້ LiNEBREAK ໃນ systemd.</string>
     <string name="settings_control_busy">ສິ້ນສຸດເຊສຊັນທີ່ເຮັດວຽກ ແລະລໍຖ້າວຽກອື່ນຂອງເຊີບເວີກ່ອນລອງໃໝ່.</string>
     <string name="settings_control_config_changed">ການຕັ້ງຄ່າໃນເກດເວໄດ້ປ່ຽນແລ້ວ. ສຳເນົາການແກ້ໄຂກ່ອນເປີດໄຟລ໌ຄືນ.</string>

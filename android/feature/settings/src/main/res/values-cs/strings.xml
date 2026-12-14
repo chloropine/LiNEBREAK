@@ -229,7 +229,6 @@
     <string name="settings_control_reload">Znovu načíst démona</string>
     <string name="settings_control_restart">Restartovat službu</string>
     <string name="settings_control_stop">Zastavit službu</string>
-    <string name="settings_control_access">Povolte na bráně vzdálené ovládání a připojte se pomocí údajů operátora.</string>
     <string name="settings_control_managed_only">Restartování a zastavení vyžaduje uživatelskou službu LiNEBREAK v systemd.</string>
     <string name="settings_control_busy">Před dalším pokusem ukončete aktivní relace a vyčkejte na dokončení ostatních akcí serveru.</string>
     <string name="settings_control_config_changed">Konfigurace se na bráně změnila. Před opětovným otevřením souboru zkopírujte své úpravy.</string>

@@ -227,7 +227,6 @@
     <string name="settings_control_reload">Recargar demonio</string>
     <string name="settings_control_restart">Reiniciar servicio</string>
     <string name="settings_control_stop">Detener servicio</string>
-    <string name="settings_control_access">Activa el control remoto en la puerta de enlace y conéctate con credenciales de operador.</string>
     <string name="settings_control_managed_only">Para reiniciar o detener se necesita el servicio de usuario LiNEBREAK de systemd.</string>
     <string name="settings_control_busy">Termina las sesiones activas y espera a que acaben las demás acciones del servidor antes de reintentar.</string>
     <string name="settings_control_config_changed">La configuración cambió en la puerta de enlace. Copia tus cambios antes de volver a abrir el archivo.</string>

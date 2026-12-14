@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Last inn daemonen på nytt</string>
     <string name="settings_control_restart">Start tjenesten på nytt</string>
     <string name="settings_control_stop">Stopp tjenesten</string>
-    <string name="settings_control_access">Aktiver fjernstyring på gatewayen, og koble til med operatørens påloggingsopplysninger.</string>
     <string name="settings_control_managed_only">Omstart og stopp krever LiNEBREAK-brukertjenesten i systemd.</string>
     <string name="settings_control_busy">Avslutt aktive økter og vent på andre serverhandlinger før du prøver igjen.</string>
     <string name="settings_control_config_changed">Konfigurasjonen er endret på gatewayen. Kopier endringene dine før du åpner filen på nytt.</string>

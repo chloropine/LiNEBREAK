@@ -229,7 +229,6 @@
     <string name="settings_control_reload">Przeładuj demona</string>
     <string name="settings_control_restart">Uruchom usługę ponownie</string>
     <string name="settings_control_stop">Zatrzymaj usługę</string>
-    <string name="settings_control_access">Włącz zdalne sterowanie na bramie i połącz się, używając danych operatora.</string>
     <string name="settings_control_managed_only">Ponowne uruchomienie i zatrzymanie wymagają usługi użytkownika LiNEBREAK w systemd.</string>
     <string name="settings_control_busy">Zakończ aktywne sesje i poczekaj na inne operacje serwera przed ponowną próbą.</string>
     <string name="settings_control_config_changed">Konfiguracja bramy się zmieniła. Skopiuj zmiany przed ponownym otwarciem pliku.</string>

@@ -223,7 +223,6 @@
     <string name="settings_control_reload">རྒྱབ་ལས་ལོག་མངོན་གསལ་འབད།</string>
     <string name="settings_control_restart">ཞབས་ཏོག་ལོག་འགོ་བཙུགས།</string>
     <string name="settings_control_stop">ཞབས་ཏོག་བཀག།</string>
-    <string name="settings_control_access">འཛུལ་སྒོ་ལུ་རྒྱང་ཚད་འཛིན་ཨོན་འབད་དེ་ འཛིན་སྐྱོང་པའི་གསང་གྲངས་ཀྱིས་མཐུད།</string>
     <string name="settings_control_managed_only">ལོག་འགོ་བཙུགས་ནི་དང་བཀག་ནི་ལུ་ LiNEBREAK systemd ཞབས་ཏོག་དགོ།</string>
     <string name="settings_control_busy">ལོག་འབད་ཧེ་མ་ ལཱ་གི་དུས་ཡུན་ཚུ་མཇུག་བསྡུ་ཞིནམ་ལས་སྒུག།</string>
     <string name="settings_control_config_changed">འཛུལ་སྒོའི་རིམ་སྒྲིག་སོར་ནུག། ཡིག་སྣོད་ལོག་ཁ་ཕྱེ་ཧེ་མ་ཞུན་དག་ཚུ་འདྲ་བཤུས་རྐྱབས།</string>

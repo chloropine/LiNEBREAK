@@ -4,80 +4,77 @@ use std::os::unix::fs::PermissionsExt;
 const CONTROL: &str = "/api/control";
 const CONFIG: &str = "/api/control/config";
 
-fn enabled(fixture: &Fixture) -> Command {
-    let mut command = fixture.command();
-    command.env("LINEBREAK_REMOTE_CONTROL", "1");
-    command
-}
-
-fn config_edit(s: &Server, text: &str, rev: &Value) -> RequestBuilder {
-    s.req(Method::PUT, CONFIG)
-        .json(&json!({"text": text, "revision": rev}))
-}
-
 fn action(s: &Server, verb: &str) -> RequestBuilder {
     s.req(Method::POST, CONTROL).json(&json!({"action": verb}))
 }
 
 #[tokio::test]
-async fn remote_config_requires_operator_access_and_checks_revision() {
+async fn paired_device_can_edit_and_reload_config_with_its_existing_credentials() {
     let f = Fixture::new();
     f.write(AUTH, MOCK, "http://desk.test");
-    let disabled = f.start(true);
-    status(disabled.get(CONFIG), 404).await;
-    drop(disabled);
-
-    fs::set_permissions(f.config(), fs::Permissions::from_mode(0o640)).unwrap();
-    let s = f.start_command(enabled(&f), true);
-    assert_eq!(json_body(s.get(CONTROL)).await["managedService"], false);
-    status(action(&s, "restart"), 501).await;
-    status(s.raw(Method::GET, CONFIG), 401).await;
-    let paired = json_body(s.raw(Method::GET, &format!("/auth/connect/{}", f.pair()))).await;
-    status(
-        s.raw(Method::GET, CONFIG).basic_auth(
+    let pairing = f.start(true);
+    let paired = json_body(pairing.raw(Method::GET, &format!("/auth/connect/{}", f.pair()))).await;
+    drop(pairing);
+    f.write("", MOCK, "http://desk.test");
+    let paired_request = |server: &Server, method, path| {
+        server.raw(method, path).basic_auth(
             paired["username"].as_str().unwrap(),
             paired["token"].as_str(),
-        ),
-        403,
+        )
+    };
+    fs::set_permissions(f.config(), fs::Permissions::from_mode(0o640)).unwrap();
+    let s = f.start(true);
+    assert_eq!(
+        json_body(paired_request(&s, Method::GET, CONTROL)).await["managedService"],
+        false
+    );
+    status(
+        paired_request(&s, Method::POST, CONTROL).json(&json!({"action": "restart"})),
+        501,
     )
     .await;
-
-    let response = status(
-        s.raw(Method::GET, CONFIG)
-            .basic_auth("mobile", Some("unit password")),
-        200,
+    status(s.raw(Method::GET, CONFIG), 401).await;
+    status(
+        s.raw(Method::POST, CONTROL)
+            .json(&json!({"action": "stop"})),
+        401,
     )
     .await;
+    let response = status(paired_request(&s, Method::GET, CONFIG), 200).await;
     assert_eq!(response.headers()["cache-control"], "no-store");
     let initial: Value = response.json().await.unwrap();
     let old_text = initial["text"].as_str().unwrap();
     let rev = &initial["revision"];
-    status(config_edit(&s, "[server", rev), 422).await;
+    let edit = |text: &str, revision: &Value| {
+        paired_request(&s, Method::PUT, CONFIG).json(&json!({"text": text, "revision": revision}))
+    };
+    let reload = || paired_request(&s, Method::POST, CONTROL).json(&json!({"action": "reload"}));
+    status(edit("[server", rev), 422).await;
     assert_eq!(fs::read_to_string(f.config()).unwrap(), old_text);
 
     let draft = old_text.replace("desk.test", "changed.test");
-    let saved = json_body(config_edit(&s, &draft, rev)).await;
+    let saved = json_body(edit(&draft, rev)).await;
     assert_eq!(saved["text"], draft);
     assert_ne!(saved["revision"], *rev);
     assert_eq!(
         fs::metadata(f.config()).unwrap().permissions().mode() & 0o777,
         0o640
     );
-    status(config_edit(&s, old_text, rev), 409).await;
+    status(edit(old_text, rev), 409).await;
     assert_eq!(
-        json_body(s.get("/api/info")).await["urls"][0],
+        json_body(paired_request(&s, Method::GET, "/api/info")).await["urls"][0],
         "http://desk.test"
     );
-    status(action(&s, "reload"), 200).await;
+    status(reload(), 200).await;
     assert_eq!(
-        json_body(s.get("/api/info")).await["urls"][0],
+        json_body(paired_request(&s, Method::GET, "/api/info")).await["urls"][0],
         "http://changed.test"
     );
 
     let needs_restart = draft.replace("127.0.0.1:0", "127.0.0.1:4096");
-    let saved = json_body(config_edit(&s, &needs_restart, &saved["revision"])).await;
+    let saved = json_body(edit(&needs_restart, &saved["revision"])).await;
     assert_eq!(saved["restartRequired"], true);
-    status(action(&s, "reload"), 412).await;
+    status(reload(), 412).await;
     assert_eq!(fs::read_to_string(f.config()).unwrap(), needs_restart);
 }
 
@@ -102,7 +99,7 @@ esac
         )
         .unwrap();
         fs::set_permissions(stub, fs::Permissions::from_mode(0o700)).unwrap();
-        let mut s = f.start_command(enabled(&f), true);
+        let mut s = f.start(true);
         assert_eq!(json_body(s.get(CONTROL)).await["managedService"], true);
         json_body(s.create("ses_one", &f.root())).await;
         let db = f.db();
@@ -141,7 +138,7 @@ esac
     )
     .unwrap();
     fs::set_permissions(stub, fs::Permissions::from_mode(0o700)).unwrap();
-    let s = f.start_command(enabled(&f), true);
+    let s = f.start(true);
     json_body(s.create("ses_one", &f.root())).await;
     status(action(&s, "restart"), 200).await;
     timeout(WATCHDOG, async {

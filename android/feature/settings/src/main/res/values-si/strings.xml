@@ -225,7 +225,6 @@
     <string name="settings_control_reload">පසුබිම් ක්‍රියාවලිය නැවත පූරණය කරන්න</string>
     <string name="settings_control_restart">සේවාව නැවත අරඹන්න</string>
     <string name="settings_control_stop">සේවාව නවත්වන්න</string>
-    <string name="settings_control_access">ගේට්වේහි දුරස්ථ පාලනය සක්‍රිය කර ක්‍රියාකරුගේ අක්තපත්‍ර සමඟ සම්බන්ධ වන්න.</string>
     <string name="settings_control_managed_only">නැවත ඇරඹීමට සහ නැවත්වීමට LiNEBREAK systemd පරිශීලක සේවාව අවශ්‍යයි.</string>
     <string name="settings_control_busy">නැවත උත්සාහ කිරීමට පෙර සක්‍රිය සැසි අවසන් කර වෙනත් සේවාදායක ක්‍රියා අවසන් වනතුරු රැඳෙන්න.</string>
     <string name="settings_control_config_changed">ගේට්වේහි වින්‍යාසය වෙනස් වී ඇත. ගොනුව නැවත විවෘත කිරීමට පෙර ඔබේ වෙනස්කම් පිටපත් කරන්න.</string>

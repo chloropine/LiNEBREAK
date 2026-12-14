@@ -227,7 +227,6 @@
     <string name="settings_control_reload">Reîncarcă demonul</string>
     <string name="settings_control_restart">Repornește serviciul</string>
     <string name="settings_control_stop">Oprește serviciul</string>
-    <string name="settings_control_access">Activează controlul de la distanță pe gateway și conectează-te cu datele operatorului.</string>
     <string name="settings_control_managed_only">Repornirea și oprirea necesită serviciul de utilizator LiNEBREAK din systemd.</string>
     <string name="settings_control_busy">Încheie sesiunile active și așteaptă celelalte operațiuni ale serverului înainte de a reîncerca.</string>
     <string name="settings_control_config_changed">Configurația s-a schimbat pe gateway. Copiază modificările înainte de a redeschide fișierul.</string>

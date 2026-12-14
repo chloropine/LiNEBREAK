@@ -204,7 +204,6 @@ internal fun GatewayControlSheet(
 
 @StringRes
 internal fun controlError(failure: LiNEBREAKClientError, saving: Boolean = false): Int = when (failure.statusCode) {
-    403, 404 -> if (saving) R.string.settings_control_failed else R.string.settings_control_access
     409 -> if (saving) R.string.settings_control_config_changed else R.string.settings_control_busy
     412 -> R.string.settings_gateway_update_manual_restart_title
     422 -> R.string.settings_control_invalid_config

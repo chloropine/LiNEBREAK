@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Demonu yenidən yüklə</string>
     <string name="settings_control_restart">Xidməti yenidən başlat</string>
     <string name="settings_control_stop">Xidməti dayandır</string>
-    <string name="settings_control_access">Şlüzdə uzaqdan idarəetməni aktiv et və operator hesabı ilə qoşul.</string>
     <string name="settings_control_managed_only">Yenidən başlatma və dayandırma üçün LiNEBREAK systemd istifadəçi xidməti tələb olunur.</string>
     <string name="settings_control_busy">Yenidən cəhd etməzdən əvvəl aktiv seansları bitir və digər əməliyyatların tamamlanmasını gözlə.</string>
     <string name="settings_control_config_changed">Konfiqurasiya şlüzdə dəyişib. Faylı yenidən açmadan əvvəl dəyişikliklərini kopyala.</string>

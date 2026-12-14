@@ -227,7 +227,6 @@
     <string name="settings_control_reload">Recharger le démon</string>
     <string name="settings_control_restart">Redémarrer le service</string>
     <string name="settings_control_stop">Arrêter le service</string>
-    <string name="settings_control_access">Activez le contrôle à distance sur la passerelle et connectez-vous avec les identifiants opérateur.</string>
     <string name="settings_control_managed_only">Le redémarrage et l’arrêt nécessitent le service utilisateur LiNEBREAK de systemd.</string>
     <string name="settings_control_busy">Terminez les sessions actives et attendez la fin des autres actions du serveur avant de réessayer.</string>
     <string name="settings_control_config_changed">La configuration a changé sur la passerelle. Copiez vos modifications avant de rouvrir le fichier.</string>

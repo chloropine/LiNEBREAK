@@ -223,7 +223,6 @@
     <string name="settings_control_reload">ផ្ទុកដេមិនឡើងវិញ</string>
     <string name="settings_control_restart">ចាប់ផ្ដើមសេវាឡើងវិញ</string>
     <string name="settings_control_stop">បញ្ឈប់សេវា</string>
-    <string name="settings_control_access">បើកការគ្រប់គ្រងពីចម្ងាយលើច្រកចេញចូល ហើយភ្ជាប់ដោយព័ត៌មានសម្គាល់របស់ប្រតិបត្តិករ។</string>
     <string name="settings_control_managed_only">ការចាប់ផ្ដើមឡើងវិញ និងការបញ្ឈប់ត្រូវការសេវាអ្នកប្រើ LiNEBREAK របស់ systemd។</string>
     <string name="settings_control_busy">បញ្ចប់សម័យសកម្ម ហើយរង់ចាំសកម្មភាពម៉ាស៊ីនមេផ្សេងទៀតមុនព្យាយាមម្ដងទៀត។</string>
     <string name="settings_control_config_changed">ការកំណត់នៅច្រកចេញចូលបានផ្លាស់ប្ដូរ។ ចម្លងការកែរបស់អ្នកមុនបើកឯកសារឡើងវិញ។</string>

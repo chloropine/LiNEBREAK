@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Läs in demonen på nytt</string>
     <string name="settings_control_restart">Starta om tjänsten</string>
     <string name="settings_control_stop">Stoppa tjänsten</string>
-    <string name="settings_control_access">Aktivera fjärrstyrning på gatewayen och anslut med operatörens inloggningsuppgifter.</string>
     <string name="settings_control_managed_only">Omstart och stopp kräver LiNEBREAK-användartjänsten i systemd.</string>
     <string name="settings_control_busy">Avsluta aktiva sessioner och vänta på andra serveråtgärder innan du försöker igen.</string>
     <string name="settings_control_config_changed">Konfigurationen har ändrats på gatewayen. Kopiera dina ändringar innan du öppnar filen igen.</string>

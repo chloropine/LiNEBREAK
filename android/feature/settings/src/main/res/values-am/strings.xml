@@ -225,7 +225,6 @@
     <string name="settings_control_reload">ዴሞኑን ዳግም ጫን</string>
     <string name="settings_control_restart">አገልግሎቱን ዳግም አስጀምር</string>
     <string name="settings_control_stop">አገልግሎቱን አቁም</string>
-    <string name="settings_control_access">በጌትዌዩ ላይ የርቀት ቁጥጥርን አንቃና በአስተዳዳሪ መረጃ ተገናኝ።</string>
     <string name="settings_control_managed_only">ዳግም ማስጀመርና ማቆም የLiNEBREAK systemd አገልግሎት ይፈልጋሉ።</string>
     <string name="settings_control_busy">ንቁ ክፍለ ጊዜዎችን ጨርስና ሌሎች የአገልጋይ ተግባራትን ጠብቅ።</string>
     <string name="settings_control_config_changed">ውቅሩ በጌትዌዩ ላይ ተቀይሯል። ፋይሉን ከመክፈትህ በፊት ለውጦችህን ቅዳ።</string>

@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Daemon herladen</string>
     <string name="settings_control_restart">Service herstarten</string>
     <string name="settings_control_stop">Service stoppen</string>
-    <string name="settings_control_access">Schakel bediening op afstand in op de gateway en verbind met operatorgegevens.</string>
     <string name="settings_control_managed_only">Herstarten en stoppen vereisen de LiNEBREAK-gebruikersservice van systemd.</string>
     <string name="settings_control_busy">Rond actieve sessies af en wacht op andere serveracties voordat je het opnieuw probeert.</string>
     <string name="settings_control_config_changed">De configuratie op de gateway is gewijzigd. Kopieer je wijzigingen voordat je het bestand opnieuw opent.</string>

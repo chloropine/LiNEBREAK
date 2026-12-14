@@ -160,7 +160,7 @@ class WireRequestTests {
     }
 
     @Test
-    fun gatewayControlUsesTheSameOperatorCredentialsWithoutAHarness() = runTest {
+    fun gatewayControlUsesPairedCredentialsWithoutAHarness() = runTest {
         val source = "[server]\nlisten = '127.0.0.1:4096'\n"
         val config = """{"path":"~/.linebreak/config.toml","text":"[server]\nlisten = '127.0.0.1:4096'\n","revision":"rev","restartRequired":false}"""
         withFixture(WireFixture { request ->
@@ -171,7 +171,7 @@ class WireRequestTests {
                 else -> Reply.status(404)
             }
         }) { fixture ->
-            val server = fixture.server.copy(harnessID = "codex", needsHarnessSelection = true)
+            val server = fixture.server.copy(harnessID = "codex", needsHarnessSelection = true, paired = true)
             val client = LiNEBREAKClient.liveValue
             assertTrue(client.gatewayControl(server).managedService)
             val current = client.gatewayConfig(server)

@@ -229,7 +229,6 @@
     <string name="settings_control_reload">Reload daemon</string>
     <string name="settings_control_restart">Restart service</string>
     <string name="settings_control_stop">Stop service</string>
-    <string name="settings_control_access">Enable remote control on the gateway and connect with operator credentials.</string>
     <string name="settings_control_managed_only">Restart and Stop require the LiNEBREAK systemd user service.</string>
     <string name="settings_control_busy">Finish active sessions and wait for any other server action before trying again.</string>
     <string name="settings_control_config_changed">The config changed on the gateway. Copy your edits before reopening the file.</string>

@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Επαναφόρτωση δαίμονα</string>
     <string name="settings_control_restart">Επανεκκίνηση υπηρεσίας</string>
     <string name="settings_control_stop">Διακοπή υπηρεσίας</string>
-    <string name="settings_control_access">Ενεργοποιήστε τον απομακρυσμένο έλεγχο στην πύλη και συνδεθείτε με διαπιστευτήρια χειριστή.</string>
     <string name="settings_control_managed_only">Η επανεκκίνηση και η διακοπή απαιτούν την υπηρεσία χρήστη LiNEBREAK του systemd.</string>
     <string name="settings_control_busy">Ολοκληρώστε τις ενεργές συνεδρίες και περιμένετε τις άλλες ενέργειες του διακομιστή πριν δοκιμάσετε ξανά.</string>
     <string name="settings_control_config_changed">Οι ρυθμίσεις άλλαξαν στην πύλη. Αντιγράψτε τις αλλαγές σας πριν ανοίξετε ξανά το αρχείο.</string>

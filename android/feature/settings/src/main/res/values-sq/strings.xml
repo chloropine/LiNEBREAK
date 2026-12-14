@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Ringarko demonin</string>
     <string name="settings_control_restart">Rinis shërbimin</string>
     <string name="settings_control_stop">Ndalo shërbimin</string>
-    <string name="settings_control_access">Aktivizoni kontrollin në distancë në portë dhe lidheni me kredencialet e operatorit.</string>
     <string name="settings_control_managed_only">Rinisja dhe ndalimi kërkojnë shërbimin e përdoruesit LiNEBREAK në systemd.</string>
     <string name="settings_control_busy">Mbyllni seancat aktive dhe prisni veprimet e tjera të serverit para se të provoni përsëri.</string>
     <string name="settings_control_config_changed">Konfigurimi në portë ka ndryshuar. Kopjoni ndryshimet para se të rihapni skedarin.</string>

@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Endurhlaða bakgrunnsferli</string>
     <string name="settings_control_restart">Endurræsa þjónustu</string>
     <string name="settings_control_stop">Stöðva þjónustu</string>
-    <string name="settings_control_access">Virkjaðu fjarstýringu á gáttinni og tengstu með aðgangi stjórnanda.</string>
     <string name="settings_control_managed_only">Endurræsing og stöðvun krefjast LiNEBREAK-notendaþjónustunnar í systemd.</string>
     <string name="settings_control_busy">Ljúktu virkum lotum og bíddu eftir öðrum aðgerðum þjónsins áður en þú reynir aftur.</string>
     <string name="settings_control_config_changed">Stillingaskráin á gáttinni breyttist. Afritaðu breytingarnar áður en þú opnar skrána aftur.</string>

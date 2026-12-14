@@ -229,7 +229,6 @@
     <string name="settings_control_reload">Znova naloži demona</string>
     <string name="settings_control_restart">Znova zaženi storitev</string>
     <string name="settings_control_stop">Ustavi storitev</string>
-    <string name="settings_control_access">Na prehodu omogočite oddaljeni nadzor in se povežite s poverilnicami upravljavca.</string>
     <string name="settings_control_managed_only">Za ponovni zagon in ustavitev je potrebna uporabniška storitev LiNEBREAK v systemd.</string>
     <string name="settings_control_busy">Pred ponovnim poskusom končajte aktivne seje in počakajte na druge postopke strežnika.</string>
     <string name="settings_control_config_changed">Konfiguracija na prehodu se je spremenila. Pred ponovnim odpiranjem datoteke kopirajte spremembe.</string>

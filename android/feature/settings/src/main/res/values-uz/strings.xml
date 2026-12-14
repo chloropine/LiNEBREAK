@@ -225,7 +225,6 @@
     <string name="settings_control_reload">Demonni qayta yuklash</string>
     <string name="settings_control_restart">Xizmatni qayta boshlash</string>
     <string name="settings_control_stop">Xizmatni to‘xtatish</string>
-    <string name="settings_control_access">Shlyuzda masofaviy boshqaruvni yoqing va operator ma’lumotlari bilan ulaning.</string>
     <string name="settings_control_managed_only">Qayta boshlash va to‘xtatish uchun LiNEBREAK systemd foydalanuvchi xizmati kerak.</string>
     <string name="settings_control_busy">Qayta urinishdan oldin faol seanslarni yakunlang va serverdagi boshqa amallarni kuting.</string>
     <string name="settings_control_config_changed">Shlyuzdagi sozlama o‘zgardi. Faylni qayta ochishdan oldin o‘zgarishlarni nusxalang.</string>

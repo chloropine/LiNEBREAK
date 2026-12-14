@@ -229,7 +229,6 @@
     <string name="settings_control_reload">Iš naujo įkelti demoną</string>
     <string name="settings_control_restart">Paleisti tarnybą iš naujo</string>
     <string name="settings_control_stop">Sustabdyti tarnybą</string>
-    <string name="settings_control_access">Įjunkite nuotolinį valdymą šliuze ir prisijunkite operatoriaus duomenimis.</string>
     <string name="settings_control_managed_only">Paleidimui iš naujo ir sustabdymui reikia LiNEBREAK naudotojo tarnybos sistemoje systemd.</string>
     <string name="settings_control_busy">Prieš bandydami dar kartą užbaikite aktyvius seansus ir palaukite kitų serverio veiksmų.</string>
     <string name="settings_control_config_changed">Konfigūracija šliuze pasikeitė. Nukopijuokite pakeitimus prieš vėl atidarydami failą.</string>

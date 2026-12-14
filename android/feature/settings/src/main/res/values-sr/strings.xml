@@ -227,7 +227,6 @@
     <string name="settings_control_reload">Поново учитај демон</string>
     <string name="settings_control_restart">Поново покрени услугу</string>
     <string name="settings_control_stop">Заустави услугу</string>
-    <string name="settings_control_access">Омогућите даљинско управљање на мрежном пролазу и повежите се подацима оператера.</string>
     <string name="settings_control_managed_only">За поновно покретање и заустављање потребна је корисничка услуга LiNEBREAK у systemd-у.</string>
     <string name="settings_control_busy">Завршите активне сесије и сачекајте остале радње сервера пре новог покушаја.</string>
     <string name="settings_control_config_changed">Конфигурација на пролазу је промењена. Копирајте измене пре поновног отварања датотеке.</string>

@@ -227,7 +227,6 @@
     <string name="settings_control_reload">Recarregar daemon</string>
     <string name="settings_control_restart">Reiniciar serviço</string>
     <string name="settings_control_stop">Parar serviço</string>
-    <string name="settings_control_access">Ative o controle remoto no gateway e conecte-se com as credenciais de operador.</string>
     <string name="settings_control_managed_only">Para reiniciar ou parar, é necessário o serviço de usuário LiNEBREAK no systemd.</string>
     <string name="settings_control_busy">Encerre as sessões ativas e aguarde as outras ações do servidor antes de tentar novamente.</string>
     <string name="settings_control_config_changed">A configuração mudou no gateway. Copie suas alterações antes de reabrir o arquivo.</string>
