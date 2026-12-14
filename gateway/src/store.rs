@@ -260,6 +260,7 @@ pub struct Core {
     settings: Settings,
     path: PathBuf,
     mock: bool,
+    pub service_transition: bool,
     pub events: broadcast::Sender<String>,
 }
 impl Core {
@@ -317,6 +318,7 @@ impl Core {
             settings,
             path,
             mock,
+            service_transition: false,
             events,
         };
         crate::acp::bridge::recover(&mut core)
@@ -325,12 +327,10 @@ impl Core {
     }
     pub fn reload(&mut self) -> Result<()> {
         let cfg = Config::load(&self.path)?;
-        ensure!(
-            cfg.server.listen == self.settings.config.server.listen
-                && cfg.data_dir(&self.path)? == self.settings.config.data_dir(&self.path)?,
-            "listener and data directory changes require restart"
-        );
-        let next = Settings::new(cfg, &self.path, self.mock, &self.db)?;
+        self.apply_config(cfg)
+    }
+    pub fn apply_config(&mut self, cfg: Config) -> Result<()> {
+        let next = self.reload_settings(cfg)?;
         let tx = self.db.transaction()?;
         next.persist(&tx)?;
         tx.commit()?;
@@ -341,6 +341,26 @@ impl Core {
         }
         self.settings = next;
         self.work.notify_one();
+        Ok(())
+    }
+    fn reload_settings(&self, cfg: Config) -> Result<Settings> {
+        ensure!(
+            !self.requires_restart(&cfg)?,
+            "listener and data directory changes require restart"
+        );
+        Settings::new(cfg, &self.path, self.mock, &self.db)
+    }
+    pub fn requires_restart(&self, cfg: &Config) -> Result<bool> {
+        Ok(cfg.server.listen != self.settings.config.server.listen
+            || cfg.data_dir(&self.path)? != self.settings.config.data_dir(&self.path)?)
+    }
+    pub fn validate_config(&self, cfg: Config) -> Result<()> {
+        Settings::new(cfg, &self.path, self.mock, &self.db).map(|_| ())
+    }
+    pub fn require_service_ready(&self) -> Api<()> {
+        if self.service_transition {
+            return Err(crate::control::TRANSITION);
+        }
         Ok(())
     }
     pub fn config(&self) -> &Config {

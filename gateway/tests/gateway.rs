@@ -13,6 +13,8 @@ use std::{
 use tempfile::TempDir;
 use tokio::time::{Instant, timeout};
 
+#[path = "control/suite.rs"]
+mod control;
 #[path = "projects/suite.rs"]
 mod projects;
 

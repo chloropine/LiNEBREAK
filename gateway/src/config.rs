@@ -85,8 +85,12 @@ pub fn identifier(s: &str) -> bool {
 impl Config {
     pub fn load(path: &Path) -> Result<Self> {
         let source = fs::read_to_string(path).context("cannot read LiNEBREAK config")?;
+        Self::parse(&source)
+    }
+
+    pub fn parse(source: &str) -> Result<Self> {
         // TOML diagnostics can quote the source, including credentials.
-        let mut cfg: Self = toml::from_str(&source)
+        let mut cfg: Self = toml::from_str(source)
             .map_err(|_| anyhow::anyhow!("invalid LiNEBREAK TOML configuration"))?;
         if cfg.server.urls.is_empty()
             && !cfg.server.listen.ip().is_unspecified()

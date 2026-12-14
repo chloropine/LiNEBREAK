@@ -33,6 +33,7 @@ enum class ConnectionStatus { reconnecting, connected, disconnected }
 sealed interface SettingsPage {
     /** Connection card › the server page (status, address, version, Servers, Rename Server…). */
     data object Server : SettingsPage
+    data object ServerConfig : SettingsPage
     data object General : SettingsPage
     data object Appearance : SettingsPage
     data object Themes : SettingsPage

@@ -140,6 +140,7 @@ pub fn router(g: Gateway) -> Router {
     let protected = scoped
         .merge(crate::push::routes())
         .merge(crate::update::routes())
+        .merge(crate::control::routes())
         .route("/api/info", get(info))
         .route("/api/harnesses", get(harnesses))
         .route("/api/event", get(events))

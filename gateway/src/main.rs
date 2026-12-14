@@ -1,6 +1,7 @@
 mod acp;
 mod cli;
 mod config;
+mod control;
 mod files;
 mod http;
 mod inbox;
@@ -167,6 +168,13 @@ async fn serve(path: PathBuf, enable_mock: bool) -> Result<()> {
     tracing::info!(address=%listener.local_addr()?,"LiNEBREAK listening");
     update::spawn_startup_check(Some(update_config));
     let mut shutdown_rx = gateway.shutdown.subscribe();
+    let mut terminate = signal(SignalKind::terminate())?;
+    let shutdown = gateway.shutdown.clone();
+    tokio::spawn(async move {
+        if terminate.recv().await.is_some() {
+            let _ = shutdown.send(true);
+        }
+    });
     let mut server = Box::pin(std::future::IntoFuture::into_future(
         axum::serve(listener, http::router(gateway.clone())).with_graceful_shutdown(async move {
             let _ = shutdown_rx.wait_for(|v| *v).await;

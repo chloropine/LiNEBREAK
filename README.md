@@ -124,6 +124,8 @@ linebreak service install && linebreak service start
 
 After editing the TOML, run `linebreak config check && linebreak service reload`. Restart the service if you change the listen address, data directory, or environment file.
 
+On the Android server screen, **Control** uses your existing connection, including paired phones. Use it to edit or reload the active config or to restart or stop the systemd user service. After stopping it, run `linebreak service start` on the Linux host to reconnect.
+
 See the [checked-in configuration example](gateway/config.example.toml) for a loopback setup and [Architecture](ARCHITECTURE.md#authentication-and-boundaries) for the trust boundaries.
 
 ## Install Android and pair

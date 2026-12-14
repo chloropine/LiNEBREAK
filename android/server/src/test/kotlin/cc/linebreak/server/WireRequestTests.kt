@@ -160,6 +160,35 @@ class WireRequestTests {
     }
 
     @Test
+    fun gatewayControlUsesPairedCredentialsWithoutAHarness() = runTest {
+        val source = "[server]\nlisten = '127.0.0.1:4096'\n"
+        val config = """{"path":"~/.linebreak/config.toml","text":"[server]\nlisten = '127.0.0.1:4096'\n","revision":"rev","restartRequired":false}"""
+        withFixture(WireFixture { request ->
+            when (request.route) {
+                "GET /api/control" -> Reply.Json(200, """{"managedService":true}""")
+                "GET /api/control/config", "PUT /api/control/config" -> Reply.Json(200, config)
+                "POST /api/control" -> Reply.Json(200, """{"pid":4242}""")
+                else -> Reply.status(404)
+            }
+        }) { fixture ->
+            val server = fixture.server.copy(harnessID = "codex", needsHarnessSelection = true, paired = true)
+            val client = LiNEBREAKClient.liveValue
+            assertTrue(client.gatewayControl(server).managedService)
+            val current = client.gatewayConfig(server)
+            assertEquals(source, current.text)
+            client.saveGatewayConfig(server, current.text, current.revision)
+            val result = client.controlGatewayService(server, cc.linebreak.server.model.LiNEBREAKServiceAction.Restart)
+            assertEquals(4242L, result.pid)
+            assertEquals(json("""{"text":"[server]\nlisten = '127.0.0.1:4096'\n","revision":"rev"}"""), fixture.requests[2].json())
+            assertEquals(json("""{"action":"restart"}"""), fixture.requests[3].json())
+            for (request in fixture.requests) {
+                assertNull(request.header(LiNEBREAKServer.HARNESS_HEADER))
+                assertEquals(server.basicAuthorization, request.header("Authorization"))
+            }
+        }
+    }
+
+    @Test
     fun scopedErrorsKeepTheirWireDiscriminator() = runTest {
         for (tag in GatewayErrorTag.entries) {
             withFixture(WireFixture { Reply.Json(tag.status, """{"_tag":"$tag"}""") }) { fixture ->

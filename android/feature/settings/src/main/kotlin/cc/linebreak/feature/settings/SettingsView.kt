@@ -27,6 +27,7 @@ import cc.linebreak.core.ui.AccessibilityFocusRequest
 import cc.linebreak.core.ui.accessibilityFocusRequest
 import cc.linebreak.core.ui.rememberAccessibilityFocusRequest
 import cc.linebreak.feature.settings.connection.ConnectionCard
+import cc.linebreak.feature.settings.connection.GatewayConfigPage
 import cc.linebreak.feature.settings.connection.ServerPage
 import cc.linebreak.feature.settings.serverdetails.ServerDetailsPage
 import cc.linebreak.feature.settings.update.AppUpdateSettingsPage
@@ -139,6 +140,7 @@ fun SettingsView(store: SettingsStore, modifier: Modifier = Modifier) {
 private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
     when (page) {
         SettingsPage.Server -> ServerPage(store)
+        SettingsPage.ServerConfig -> GatewayConfigPage(store)
         SettingsPage.General -> GeneralSettingsView(store)
         SettingsPage.Appearance -> AppearanceSettingsView(store)
         SettingsPage.Themes -> ThemesSettingsView(store)

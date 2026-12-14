@@ -64,6 +64,7 @@ impl Turn {
 }
 
 fn admit(c: &mut Core, scope: Scope, sid: String, p: Prompt) -> Api<Option<Arc<Turn>>> {
+    c.require_service_ready()?;
     let e = c.scope(scope.0.as_deref())?;
     c.commit(|tx, out| {
         owned(tx, &e, &sid)?;

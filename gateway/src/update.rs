@@ -671,13 +671,13 @@ struct ApplyUpdateRequest {
     force: bool,
 }
 
-struct InProgressGuard {
+pub(crate) struct InProgressGuard {
     flag: Arc<AtomicBool>,
     armed: bool,
 }
 
 impl InProgressGuard {
-    fn try_acquire(flag: &Arc<AtomicBool>) -> Option<Self> {
+    pub(crate) fn try_acquire(flag: &Arc<AtomicBool>) -> Option<Self> {
         flag.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
             .ok()
             .map(|_| Self {
@@ -850,15 +850,15 @@ async fn apply_handler(
         );
     };
 
-    let Ok((config_path, active_sessions)) = g
-        .run(|c| Ok((c.config_path().to_path_buf(), c.active_sessions()?)))
+    let (config_path, active_sessions) = match g
+        .run(|c| {
+            c.require_service_ready()?;
+            Ok((c.config_path().to_path_buf(), c.active_sessions()?))
+        })
         .await
-    else {
-        return api_error(
-            HttpStatus::INTERNAL_SERVER_ERROR,
-            "GatewayError",
-            "Could not inspect gateway state.",
-        );
+    {
+        Ok(state) => state,
+        Err(fault) => return fault.into_response(),
     };
 
     if active_sessions > 0 && !req.allow_active_sessions {

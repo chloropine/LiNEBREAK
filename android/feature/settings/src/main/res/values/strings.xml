@@ -142,7 +142,7 @@
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
     <string name="settings_pairing_computer_hint">Run %1$s in a terminal on your gateway.</string>
-    <string name="settings_server_details_title">Server Details</string>
+    <string name="settings_server_details_title">Details</string>
     <string name="settings_server_details_no_harnesses">No Harnesses Found</string>
     <string name="settings_server_details_harness_ready">Ready</string>
     <string name="settings_server_details_harness_auth_required">Auth Required</string>
@@ -192,8 +192,8 @@
     <string name="settings_download_folder_unavailable">This folder is unavailable. Files will be saved to Downloads.</string>
 
     <!-- App updates (release builds only) -->
-    <string name="settings_update_row_title">App Update</string>
-    <string name="settings_update_title">App Update</string>
+    <string name="settings_update_row_title">Update</string>
+    <string name="settings_update_title">Update</string>
     <string name="settings_update_available_badge">New</string>
     <string name="settings_update_banner_action">Update</string>
     <string name="settings_update_available_title">Update Available</string>
@@ -223,8 +223,25 @@
     <string name="settings_update_error_permission">Install permission wasn’t granted.</string>
     <string name="settings_update_error_install">Couldn’t open the Android installer.</string>
 
+    <!-- Server controls -->
+    <string name="settings_control_title">Control</string>
+    <string name="settings_control_edit_config">Edit Config</string>
+    <string name="settings_control_reload">Reload Daemon</string>
+    <string name="settings_control_restart">Restart Service</string>
+    <string name="settings_control_stop">Stop Service</string>
+    <string name="settings_control_managed_only">Restart and Stop require the LiNEBREAK systemd user service.</string>
+    <string name="settings_control_busy">Finish active sessions and wait for any other server action before trying again.</string>
+    <string name="settings_control_config_changed">The config changed on the gateway. Copy your edits before reopening the file.</string>
+    <string name="settings_control_invalid_config">The gateway rejected this configuration. Check the TOML and settings.</string>
+    <string name="settings_control_failed">The gateway couldn’t complete the action.</string>
+    <string name="settings_control_restart_confirm">The app will reconnect when the gateway is ready.</string>
+    <string name="settings_control_stop_confirm">This phone will disconnect. Start the service on the Linux host to reconnect.</string>
+    <string name="settings_control_stop_requested">Stop requested. Start the service on the Linux host to reconnect.</string>
+    <string name="settings_control_reloaded">Configuration reloaded.</string>
+    <string name="settings_control_config_restart">Config saved. Restart the service to apply your changes.</string>
+    <string name="settings_control_reload_saved">Config saved. Reload now to apply your changes.</string>
+
     <!-- Remote gateway updates -->
-    <string name="settings_gateway_update_row_title">Gateway Update</string>
     <string name="settings_gateway_update_up_to_date_message">Gateway v%1$s is the latest version.</string>
     <string name="settings_gateway_update_action">Update Gateway</string>
     <string name="settings_gateway_update_unsupported_title">Remote Update Unavailable</string>

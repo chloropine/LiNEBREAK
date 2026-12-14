@@ -8,6 +8,7 @@ import cc.linebreak.server.LiNEBREAKClient
 import cc.linebreak.server.LiNEBREAKClientError
 import cc.linebreak.server.LiNEBREAKServer
 import cc.linebreak.server.model.LiNEBREAKGatewayUpdateStatus
+import cc.linebreak.server.model.LiNEBREAKServerInfo
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -173,7 +174,12 @@ class GatewayUpdateController(
             }
 
             _stage.value = GatewayUpdateStage.Restarting(result.from, result.to)
-            val confirmed = awaitRestart(fromVersion = result.from, expectedVersion = result.to, oldPid = result.pid)
+            val confirmed = awaitGatewayReconnect(
+                server, client(), pollIntervalMs, maxPollAttempts,
+            ) { info ->
+                info.version == result.to || SemVer.isNewer(info.version, result.from) ||
+                    (result.pid > 0L && info.pid != result.pid && info.version != result.from)
+            }?.version
             if (confirmed != null) {
                 _stage.value = GatewayUpdateStage.Updated(result.from, confirmed)
                 onUpdated()
@@ -193,33 +199,29 @@ class GatewayUpdateController(
         _stage.value = GatewayUpdateStage.Available(confirm.status)
     }
 
-    private suspend fun awaitRestart(
-        fromVersion: String,
-        expectedVersion: String,
-        oldPid: Long,
-    ): String? {
-        repeat(maxPollAttempts) {
-            delay(pollIntervalMs)
-            val info = try {
-                client().serverInfo(server)
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
-                null
-            }
-            if (info != null) {
-                val versionUpdated = info.version == expectedVersion || SemVer.isNewer(info.version, fromVersion)
-                val pidChanged = oldPid > 0L && info.pid != oldPid
-                if (versionUpdated || (pidChanged && info.version != fromVersion)) {
-                    return info.version
-                }
-            }
-        }
-        return null
-    }
-
     companion object {
         const val DEFAULT_POLL_INTERVAL_MS: Long = 1_000L
         const val DEFAULT_MAX_POLL_ATTEMPTS: Int = 60
     }
+}
+
+internal suspend fun awaitGatewayReconnect(
+    server: LiNEBREAKServer,
+    client: LiNEBREAKClient,
+    pollIntervalMs: Long = GatewayUpdateController.DEFAULT_POLL_INTERVAL_MS,
+    maxPollAttempts: Int = GatewayUpdateController.DEFAULT_MAX_POLL_ATTEMPTS,
+    matches: (LiNEBREAKServerInfo) -> Boolean,
+): LiNEBREAKServerInfo? {
+    repeat(maxPollAttempts) {
+        delay(pollIntervalMs)
+        val info = try {
+            client.serverInfo(server)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
+        if (info != null && matches(info)) return info
+    }
+    return null
 }

@@ -30,6 +30,10 @@ import cc.linebreak.server.live.requestFamilyPendingRequests
 import cc.linebreak.server.live.requestFindFiles
 import cc.linebreak.server.live.requestForkSession
 import cc.linebreak.server.live.requestGatewayUpdateStatus
+import cc.linebreak.server.live.requestGatewayControl
+import cc.linebreak.server.live.requestGatewayConfig
+import cc.linebreak.server.live.requestSaveGatewayConfig
+import cc.linebreak.server.live.requestControlGatewayService
 import cc.linebreak.server.live.requestGetSession
 import cc.linebreak.server.live.requestHealth
 import cc.linebreak.server.live.requestHistoryPage
@@ -97,6 +101,10 @@ import cc.linebreak.server.model.LiNEBREAKFileReference
 import cc.linebreak.server.model.LiNEBREAKFormValue
 import cc.linebreak.server.model.LiNEBREAKGatewayUpdateResult
 import cc.linebreak.server.model.LiNEBREAKGatewayUpdateStatus
+import cc.linebreak.server.model.LiNEBREAKGatewayConfig
+import cc.linebreak.server.model.LiNEBREAKGatewayControl
+import cc.linebreak.server.model.LiNEBREAKServiceAction
+import cc.linebreak.server.model.LiNEBREAKServiceResult
 import cc.linebreak.server.model.LiNEBREAKHomeSnapshot
 import cc.linebreak.server.model.LiNEBREAKModelCatalog
 import cc.linebreak.server.model.LiNEBREAKModelRef
@@ -297,6 +305,12 @@ data class LiNEBREAKClient(
     val gatewayUpdateStatus: suspend (server: LiNEBREAKServer, refresh: Boolean) -> LiNEBREAKGatewayUpdateStatus = { _, _ -> throw LiNEBREAKClientError("Unstubbed", statusCode = 404) },
     /** Installs the latest gateway release and triggers a restart (`POST /api/update`). */
     val applyGatewayUpdate: suspend (server: LiNEBREAKServer, allowActiveSessions: Boolean) -> LiNEBREAKGatewayUpdateResult = { _, _ -> throw LiNEBREAKClientError("Unstubbed", statusCode = 404) },
+    val gatewayControl: suspend (LiNEBREAKServer) -> LiNEBREAKGatewayControl = { throw LiNEBREAKClientError("Unstubbed", statusCode = 404) },
+    val gatewayConfig: suspend (LiNEBREAKServer) -> LiNEBREAKGatewayConfig = { throw LiNEBREAKClientError("Unstubbed", statusCode = 404) },
+    val saveGatewayConfig: suspend (LiNEBREAKServer, text: String, revision: String) -> LiNEBREAKGatewayConfig =
+        { _, _, _ -> throw LiNEBREAKClientError("Unstubbed", statusCode = 404) },
+    val controlGatewayService: suspend (LiNEBREAKServer, LiNEBREAKServiceAction) -> LiNEBREAKServiceResult =
+        { _, _ -> throw LiNEBREAKClientError("Unstubbed", statusCode = 404) },
 ) {
     suspend fun replyPermission(server: LiNEBREAKServer, sessionID: String, requestID: String, reply: LiNEBREAKPermissionReply, message: String?) =
         replyPermission(server, sessionID, requestID, reply, message, null)
@@ -396,6 +410,10 @@ data class LiNEBREAKClient(
             serverInfo = ::requestServerInfo,
             gatewayUpdateStatus = ::requestGatewayUpdateStatus,
             applyGatewayUpdate = ::requestApplyGatewayUpdate,
+            gatewayControl = ::requestGatewayControl,
+            gatewayConfig = ::requestGatewayConfig,
+            saveGatewayConfig = ::requestSaveGatewayConfig,
+            controlGatewayService = ::requestControlGatewayService,
         )
 
         /**
