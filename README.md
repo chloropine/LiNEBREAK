@@ -124,6 +124,8 @@ linebreak service install && linebreak service start
 
 After editing the TOML, run `linebreak config check && linebreak service reload`. Restart the service if you change the listen address, data directory, or environment file.
 
+To manage the gateway from Android, set `LINEBREAK_REMOTE_CONTROL=1` in `~/.linebreak/env` on the Linux host and restart the service after any active sessions finish. Connect over HTTPS or an encrypted private network with the gateway's configured operator credentials. The credentials issued by pairing have session access. The server screen's **Control** drawer can edit the active config, reload it, or restart or stop the systemd user service. After stopping it, run `linebreak service start` on the Linux host to reconnect.
+
 See the [checked-in configuration example](gateway/config.example.toml) for a loopback setup and [Architecture](ARCHITECTURE.md#authentication-and-boundaries) for the trust boundaries.
 
 ## Install Android and pair

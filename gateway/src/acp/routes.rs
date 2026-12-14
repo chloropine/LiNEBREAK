@@ -158,6 +158,7 @@ pub async fn prompt(g: Gateway, e: Entry, sid: String, p: Prompt) -> Api<StatusC
         let key = sid.clone();
         let worker = w.clone();
         let dispatch=g.run(move|c|{
+            c.require_service_ready()?;
             current(c,&e)?;
             let native=history::native(&c.db,&sid)?.0;
             let input=attachments::prepare(c,&e,worker.capabilities()?,&p)?;

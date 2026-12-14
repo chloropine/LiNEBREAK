@@ -13,6 +13,8 @@ use std::{
 use tempfile::TempDir;
 use tokio::time::{Instant, timeout};
 
+#[path = "control/suite.rs"]
+mod control;
 #[path = "projects/suite.rs"]
 mod projects;
 
@@ -55,6 +57,7 @@ impl Fixture {
             .env("LB_TEST_PASSWORD", "unit password")
             .env("LB_TEST_BEARER", "bear")
             .env("LINEBREAK_NO_UPDATE_CHECK", "1")
+            .env_remove("LINEBREAK_REMOTE_CONTROL")
             .env("TOKIO_WORKER_THREADS", "1")
             .env("HOME", self.dir.path())
             .env_remove("XDG_CONFIG_HOME")
@@ -74,7 +77,9 @@ impl Fixture {
         Connection::open(self.dir.path().join("db/linebreak.sqlite3")).unwrap()
     }
     fn start(&self, mock: bool) -> Server {
-        let mut cmd = self.command();
+        self.start_command(self.command(), mock)
+    }
+    fn start_command(&self, mut cmd: Command, mock: bool) -> Server {
         if mock {
             cmd.arg("--enable-mock");
         }

@@ -8,7 +8,11 @@ import cc.linebreak.server.R
 import cc.linebreak.server.ServerLinkStore
 import cc.linebreak.server.model.LiNEBREAKGatewayUpdateResult
 import cc.linebreak.server.model.LiNEBREAKGatewayUpdateStatus
+import cc.linebreak.server.model.LiNEBREAKGatewayConfig
+import cc.linebreak.server.model.LiNEBREAKGatewayControl
 import cc.linebreak.server.model.LiNEBREAKServerInfo
+import cc.linebreak.server.model.LiNEBREAKServiceAction
+import cc.linebreak.server.model.LiNEBREAKServiceResult
 import cc.linebreak.server.retry.RequestIdempotency
 import cc.linebreak.server.retry.RetryPolicy
 import kotlinx.coroutines.cancelChildren
@@ -69,6 +73,45 @@ internal suspend fun requestApplyGatewayUpdate(
     timeout = 90.seconds,
     idempotency = RequestIdempotency.Unsafe,
     retry = RetryPolicy.once,
+    server = server,
+)
+
+internal suspend fun requestGatewayControl(server: LiNEBREAKServer): LiNEBREAKGatewayControl =
+    request("/api/control", retry = RetryPolicy.once, followsRedirects = false, server = server)
+
+internal suspend fun requestGatewayConfig(server: LiNEBREAKServer): LiNEBREAKGatewayConfig =
+    request("/api/control/config", retry = RetryPolicy.once, followsRedirects = false, server = server)
+
+@Serializable
+private data class EditGatewayConfigBody(val text: String, val revision: String)
+
+internal suspend fun requestSaveGatewayConfig(
+    server: LiNEBREAKServer,
+    text: String,
+    revision: String,
+): LiNEBREAKGatewayConfig = request(
+    "/api/control/config",
+    method = "PUT",
+    body = encodedBody(EditGatewayConfigBody(text, revision), "gateway config"),
+    idempotency = RequestIdempotency.Unsafe,
+    retry = RetryPolicy.once,
+    followsRedirects = false,
+    server = server,
+)
+
+@Serializable
+private data class ControlGatewayServiceBody(val action: LiNEBREAKServiceAction)
+
+internal suspend fun requestControlGatewayService(
+    server: LiNEBREAKServer,
+    action: LiNEBREAKServiceAction,
+): LiNEBREAKServiceResult = request(
+    "/api/control",
+    method = "POST",
+    body = encodedBody(ControlGatewayServiceBody(action), "gateway service control"),
+    idempotency = RequestIdempotency.Unsafe,
+    retry = RetryPolicy.once,
+    followsRedirects = false,
     server = server,
 )
 

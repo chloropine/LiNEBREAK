@@ -646,6 +646,7 @@ fun ServerPage(store: SettingsStore) {
     }
     val gatewayUpdateStage by gatewayUpdate.stage.collectAsState()
     var showingGatewayUpdate by remember(current.persistenceID) { mutableStateOf(false) }
+    var showingControl by remember(current.persistenceID) { mutableStateOf(false) }
     LaunchedEffect(current.persistenceID, presentation.status) {
         if (presentation.status == ConnectionHealth.Status.connected) {
             gatewayUpdate.checkIfIdle()
@@ -682,39 +683,24 @@ fun ServerPage(store: SettingsStore) {
                 }
                 SettingsDivider()
                 SettingsValueRow(stringResource(R.string.settings_server_connection), monitor.route.title)
-                monitor.version?.let { version ->
-                    SettingsDivider()
-                    SettingsValueRow(stringResource(R.string.settings_server_version), version)
+                SettingsDivider()
+                SettingsRowFrame(onClick = {
+                    showingGatewayUpdate = true
+                    gatewayUpdate.check(refresh = true)
+                }) {
+                    SettingsRowText(stringResource(R.string.settings_server_version), null, Modifier.weight(1f))
+                    if (gatewayUpdateStage is GatewayUpdateStage.Available || gatewayUpdateStage is GatewayUpdateStage.ConfirmActiveSessions) {
+                        SettingsBadge(stringResource(R.string.settings_update_available_badge))
+                    }
+                    monitor.version?.let {
+                        Text(it, style = SettingsText.title, color = LiNEBREAKTheme.colors.secondaryText)
+                    }
+                    LiNEBREAKIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = LiNEBREAKTheme.colors.tertiaryText)
                 }
-                if (presentation.status == ConnectionHealth.Status.connected || gatewayUpdateStage !is GatewayUpdateStage.Idle) {
-                    val updateSummary = when (val stage = gatewayUpdateStage) {
-                        is GatewayUpdateStage.Available -> "v${stage.status.latest}"
-                        is GatewayUpdateStage.ConfirmActiveSessions -> "v${stage.status.latest}"
-                        is GatewayUpdateStage.Updating -> stringResource(R.string.settings_gateway_update_updating)
-                        is GatewayUpdateStage.Restarting -> stringResource(R.string.settings_gateway_update_restarting)
-                        is GatewayUpdateStage.Updated -> stringResource(R.string.settings_gateway_update_succeeded_title)
-                        is GatewayUpdateStage.UpToDate -> stringResource(R.string.settings_update_up_to_date_title)
-                        else -> null
-                    }
-                    val hasGatewayUpdate = gatewayUpdateStage is GatewayUpdateStage.Available ||
-                        gatewayUpdateStage is GatewayUpdateStage.ConfirmActiveSessions
-                    SettingsDivider()
-                    SettingsRowFrame(onClick = {
-                        showingGatewayUpdate = true
-                        if (gatewayUpdateStage is GatewayUpdateStage.Idle || gatewayUpdateStage is GatewayUpdateStage.Failed) {
-                            gatewayUpdate.check(refresh = true)
-                        }
-                    }) {
-                        SettingsRowText(
-                            stringResource(R.string.settings_gateway_update_row_title),
-                            summary = updateSummary,
-                            modifier = Modifier.weight(1f),
-                        )
-                        if (hasGatewayUpdate) {
-                            SettingsBadge(stringResource(R.string.settings_update_available_badge))
-                        }
-                        LiNEBREAKIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = LiNEBREAKTheme.colors.tertiaryText)
-                    }
+                SettingsDivider()
+                SettingsRowFrame(returnFocus.on(SettingsPage.ServerConfig), onClick = { showingControl = true }) {
+                    SettingsRowText(stringResource(R.string.settings_control_title), null, Modifier.weight(1f))
+                    LiNEBREAKIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = LiNEBREAKTheme.colors.tertiaryText)
                 }
                 SettingsDivider()
                 SettingsRowFrame(returnFocus.on(SettingsPage.ServerDetails), onClick = {
@@ -771,6 +757,19 @@ fun ServerPage(store: SettingsStore) {
             onConfirmActiveSessions = { gatewayUpdate.startUpdate(allowActiveSessions = true) },
             onCancelActiveSessions = gatewayUpdate::cancelActiveSessionsPrompt,
             onDismiss = { showingGatewayUpdate = false },
+        )
+    }
+
+    if (showingControl) {
+        GatewayControlSheet(
+            server = current,
+            onDismiss = { showingControl = false },
+            onEdit = {
+                showingControl = false
+                returnFocus.opened(SettingsPage.ServerConfig)
+                store.send(SettingsFeature.Action.PagePushed(SettingsPage.ServerConfig))
+            },
+            onReconnected = { monitor.retry { send(SettingsDelegate.RetryConnection) } },
         )
     }
 

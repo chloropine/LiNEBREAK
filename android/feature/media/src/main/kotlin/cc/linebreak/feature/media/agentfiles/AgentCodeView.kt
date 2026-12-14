@@ -2,6 +2,7 @@ package cc.linebreak.feature.media
 
 import cc.linebreak.core.ui.LiNEBREAKTextStyles
 import cc.linebreak.core.ui.LiNEBREAKTheme
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -16,17 +17,30 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import cc.linebreak.core.ui.LiNEBREAKFonts
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -45,6 +59,74 @@ private val NumberedCodeStyle: TextStyle = LiNEBREAKTextStyles.subheadline.copy(
 
 /** Footnote 13, monospaced. */
 private val LazyCodeStyle: TextStyle = LiNEBREAKTextStyles.footnote.copy(fontFamily = LiNEBREAKFonts.monospace)
+
+/** Editable mode of the code preview. Compose owns the selection, undo, IME, and caret scrolling. */
+@Composable
+fun AgentCodeView(state: TextFieldState, editable: Boolean, modifier: Modifier = Modifier) {
+    val colors = LiNEBREAKTheme.colors
+    val palette = SyntaxHighlighter.Palette.current
+    val scroll = rememberScrollState()
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val text = state.text
+    val lineStarts = remember(text) {
+        buildList {
+            add(0)
+            for (index in text.indices) if (text[index] == '\n') add(index + 1)
+        }.toIntArray()
+    }
+    val gutterStyle = NumberedCodeStyle.copy(color = colors.tertiaryText)
+    val gutterWidth = with(density) {
+        measurer.measure("0".repeat(max(lineStarts.size.toString().length, 2)), gutterStyle).size.width.toDp()
+    }
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val highlight = remember(palette) {
+        OutputTransformation {
+            SyntaxHighlighter.applyHighlighting(asCharSequence().toString(), language = "toml") { start, end, kind ->
+                addStyle(SpanStyle(color = palette.color(kind)), start, end)
+            }
+        }
+    }
+    Row(
+        modifier.fillMaxSize().testTag("agent-file-code")
+            .padding(horizontal = TranscriptMetrics.standard, vertical = TranscriptMetrics.standard),
+    ) {
+        Canvas(Modifier.width(gutterWidth).fillMaxHeight().clearAndSetSemantics {}) {
+            val result = layout ?: return@Canvas
+            val top = scroll.value.toFloat()
+            val firstOffset = result.getLineStart(result.getLineForVerticalPosition(top))
+            val match = lineStarts.binarySearch(firstOffset)
+            val first = if (match >= 0) match else -match - 1
+            for (index in first until lineStarts.size) {
+                val offset = lineStarts[index]
+                if (offset > result.layoutInput.text.length) break
+                val row = result.getLineForOffset(offset)
+                val y = result.getLineTop(row) - top
+                if (y >= size.height) break
+                val number = measurer.measure((index + 1).toString(), gutterStyle)
+                drawText(
+                    number,
+                    topLeft = Offset(
+                        size.width - number.size.width,
+                        result.getLineBaseline(row) - number.firstBaseline - top,
+                    ),
+                )
+            }
+        }
+        Spacer(Modifier.width(TranscriptMetrics.standard))
+        BasicTextField(
+            state = state,
+            modifier = Modifier.weight(1f).fillMaxHeight(),
+            readOnly = !editable,
+            textStyle = NumberedCodeStyle.copy(color = colors.text),
+            cursorBrush = SolidColor(colors.accent),
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
+            scrollState = scroll,
+            outputTransformation = highlight,
+            onTextLayout = { layout = it() },
+        )
+    }
+}
 
 /**
  * Highlighted source with line numbers for small files, or a lazy unnumbered list of lines for

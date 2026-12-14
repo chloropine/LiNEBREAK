@@ -409,6 +409,23 @@ pub async fn restart_nonblocking() -> Result<()> {
     checked(&["restart", "--no-block", UNIT]).await
 }
 
+pub async fn stop_nonblocking() -> Result<()> {
+    checked(&["stop", "--no-block", UNIT]).await
+}
+
+/// If a queued stop or restart is canceled and this process survives, it can accept work again.
+pub async fn wait_for_unit_job_to_clear() {
+    loop {
+        let output = systemctl(&["show", UNIT, "--property=Job", "--value"]).await;
+        if output.is_ok_and(|output| {
+            output.status.success() && output.stdout.iter().all(u8::is_ascii_whitespace)
+        }) {
+            return;
+        }
+        tokio::time::sleep(RESTART_DELAY).await;
+    }
+}
+
 async fn readiness(config: Option<PathBuf>, state: &State, started: Instant) -> Result<()> {
     let gateway = LocalGateway::from_config(&gateway_config(config, state.pid)?)?;
     let mut pid = state.pid;

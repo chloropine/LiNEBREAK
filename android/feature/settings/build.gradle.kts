@@ -12,6 +12,7 @@ android {
 // app.
 dependencies {
     api(project(":feature:system"))
+    implementation(project(":feature:media"))
     // Settings › Advanced › Developer shows the devtools screen (devtools depends only on core and server).
     implementation(project(":devtools"))
 }

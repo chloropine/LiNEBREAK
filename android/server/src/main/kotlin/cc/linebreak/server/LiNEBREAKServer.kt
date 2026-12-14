@@ -287,7 +287,10 @@ data class LiNEBREAKServer(
 
     companion object {
         const val HARNESS_HEADER = "X-LiNEBREAK-Harness"
-        private val gatewayPaths = setOf("/api/info", "/api/harnesses", "/api/event", "/api/experimental/push", "/api/update")
+        private val gatewayPaths = setOf(
+            "/api/info", "/api/harnesses", "/api/event", "/api/experimental/push", "/api/update",
+            "/api/control", "/api/control/config",
+        )
         private val devicePath = Regex("/api/experimental/push/device/[^/]+")
         private val PAIRING_TOKEN = Regex("^[0-9]{10,}\\.[A-Za-z0-9_-]{20,}$")
 
