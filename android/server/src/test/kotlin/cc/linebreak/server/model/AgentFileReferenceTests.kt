@@ -67,7 +67,8 @@ class AgentFileReferenceTests {
     fun temporarySandboxLinksUseTheArtifactDirectory() {
         val target = AgentFileReference.fromLink("sandbox:/tmp/previews/demo%20image.png")?.target("/work/project")
         assertEquals(AgentFileReference.Target("/tmp/previews", "demo image.png", "/tmp/previews/demo image.png"), target)
-        assertNull(AgentFileReference.fromLink("sandbox:/tmp-other/demo.png"))
+        assertNull(AgentFileReference.fromLink("sandbox://other-host/tmp/demo.png"))
+        assertNull(AgentFileReference.fromLink("sandbox:relative/demo.png"))
     }
 
     @Test
