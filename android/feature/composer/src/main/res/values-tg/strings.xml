@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Боркунии %1$s-ро аз нав санҷед</string>
     <string name="composer_file_attachment_description">Файли замимашудаи %1$s</string>
     <string name="composer_file_uploading_progress">%1$s бор карда мешавад</string>
+    <string name="composer_file_confirming_upload">Интизори посухи сервер…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Матнро кушоед</string>

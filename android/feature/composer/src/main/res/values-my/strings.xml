@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">%1$s ကို ပြန်အပ်လုဒ်လုပ်ပါ</string>
     <string name="composer_file_attachment_description">ပူးတွဲဖိုင် %1$s</string>
     <string name="composer_file_uploading_progress">%1$s ကို အပ်လုဒ်လုပ်နေသည်</string>
+    <string name="composer_file_confirming_upload">ဆာဗာ၏ တုံ့ပြန်ချက်ကို စောင့်နေသည်…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">စာသားကို ဖွင့်ပါ</string>

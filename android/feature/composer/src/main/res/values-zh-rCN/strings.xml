@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">重试上传 %1$s</string>
     <string name="composer_file_attachment_description">文件附件 %1$s</string>
     <string name="composer_file_uploading_progress">正在上传 %1$s</string>
+    <string name="composer_file_confirming_upload">正在等待服务器响应…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">打开文本</string>

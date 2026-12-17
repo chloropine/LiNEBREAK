@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Prøv at uploade %1$s igen</string>
     <string name="composer_file_attachment_description">Vedhæftet fil %1$s</string>
     <string name="composer_file_uploading_progress">Uploader %1$s</string>
+    <string name="composer_file_confirming_upload">Venter på svar fra serveren…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Åbn teksten</string>

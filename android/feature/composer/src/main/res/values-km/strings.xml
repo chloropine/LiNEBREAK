@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">ព្យាយាមផ្ទុក %1$s ឡើងម្តងទៀត</string>
     <string name="composer_file_attachment_description">ឯកសារភ្ជាប់ %1$s</string>
     <string name="composer_file_uploading_progress">កំពុងផ្ទុក %1$s ឡើង</string>
+    <string name="composer_file_confirming_upload">កំពុងរង់ចាំការឆ្លើយតបពីម៉ាស៊ីនមេ…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">បើកអត្ថបទ</string>

@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Կրկին փորձել վերբեռնել %1$s</string>
     <string name="composer_file_attachment_description">Կցված ֆայլ՝ %1$s</string>
     <string name="composer_file_uploading_progress">Վերբեռնվում է՝ %1$s</string>
+    <string name="composer_file_confirming_upload">Սպասում է սերվերի պատասխանին…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Բացել տեքստը</string>

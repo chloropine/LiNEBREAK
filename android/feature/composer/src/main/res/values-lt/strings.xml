@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Bandyti dar kartą įkelti %1$s</string>
     <string name="composer_file_attachment_description">Failo priedas %1$s</string>
     <string name="composer_file_uploading_progress">Įkeliama %1$s</string>
+    <string name="composer_file_confirming_upload">Laukiama serverio atsakymo…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Atidaryti tekstą</string>

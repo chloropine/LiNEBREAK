@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">%1$sのアップロードを再試行</string>
     <string name="composer_file_attachment_description">添付ファイル %1$s</string>
     <string name="composer_file_uploading_progress">%1$sをアップロード中</string>
+    <string name="composer_file_confirming_upload">サーバーからの応答を待っています…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">テキストを開く</string>

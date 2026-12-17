@@ -42,6 +42,9 @@ data class ComposerFileAttachment(
 
     val isUploading: Boolean get() = status is Status.Uploading
 
+    val isConfirmingUpload: Boolean
+        get() = size > 0 && (status as? Status.Uploading)?.sent?.let { it >= size } == true
+
     val isFailed: Boolean get() = status is Status.Failed
 
     /** 0…1, for the chip's progress bar. */

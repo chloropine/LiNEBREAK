@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Reîncercați încărcarea fișierului %1$s</string>
     <string name="composer_file_attachment_description">Fișier atașat %1$s</string>
     <string name="composer_file_uploading_progress">Se încarcă %1$s</string>
+    <string name="composer_file_confirming_upload">Se așteaptă răspunsul serverului…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Deschide textul</string>

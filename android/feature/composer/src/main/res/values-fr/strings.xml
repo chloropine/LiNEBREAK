@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Réessayer le téléversement de %1$s</string>
     <string name="composer_file_attachment_description">Fichier joint %1$s</string>
     <string name="composer_file_uploading_progress">Téléversement de %1$s</string>
+    <string name="composer_file_confirming_upload">En attente de la réponse du serveur…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Ouvrir le texte</string>

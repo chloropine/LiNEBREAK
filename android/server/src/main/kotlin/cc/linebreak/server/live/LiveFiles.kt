@@ -9,6 +9,7 @@ import cc.linebreak.server.LiNEBREAKClientError
 import cc.linebreak.server.LiNEBREAKServer
 import cc.linebreak.server.R
 import cc.linebreak.server.ServerLinkClient
+import cc.linebreak.server.ServerLinkEpoch
 import cc.linebreak.server.LiNEBREAKTransport
 import cc.linebreak.core.files.AttachmentFileType
 import cc.linebreak.server.model.FileReadTarget
@@ -166,11 +167,12 @@ private suspend fun performUpload(server: LiNEBREAKServer, directory: String?, f
         label = "POST /api/experimental/fs/write",
         reachable = { ServerContact.shared.next(contact) },
     ) {
+        val epoch = link.epoch()
         val target = link.route(server)
         val url = target.endpoint("/api/experimental/fs/write", query) ?: throw LiNEBREAKClientError(localized(R.string.server_error_invalid_url))
         val sentAt = Clock.liveValue.now()
         try {
-            writeUpload(url, file, target, progress)
+            writeUpload(url, file, target, link, epoch, progress)
         } catch (error: LiNEBREAKClientError) {
             val transport = error.transport
             if (transport == TransportFailure.NotSent) {
@@ -189,6 +191,7 @@ private class ProgressFileBody(private val file: File, private val report: (Long
     override fun contentLength(): Long = file.length()
 
     override fun writeTo(sink: BufferedSink) {
+        report(0)
         val total = contentLength()
         // Bound reducer traffic to roughly one event per percent.
         val step = maxOf(total / 100, 64L * 1024)
@@ -210,7 +213,14 @@ private class ProgressFileBody(private val file: File, private val report: (Long
     }
 }
 
-private suspend fun writeUpload(url: HttpUrl, file: File, server: LiNEBREAKServer, progress: (Long) -> Unit): String {
+private suspend fun writeUpload(
+    url: HttpUrl,
+    file: File,
+    server: LiNEBREAKServer,
+    link: ServerLinkClient,
+    epoch: ServerLinkEpoch,
+    progress: (Long) -> Unit,
+): String {
     val builder = Request.Builder().url(url)
         .post(ProgressFileBody(file, progress))
         .header("Accept", "application/json")
@@ -222,9 +232,15 @@ private suspend fun writeUpload(url: HttpUrl, file: File, server: LiNEBREAKServe
     // An idle interval: a stalled body trips it, a slow but moving one doesn't.
     val client = dependency(LiNEBREAKTransport).request.withTimeout(120.seconds)
     val response = try {
-        client.newCall(builder.build()).awaitResponse()
+        // A retry uses the same destination, so a link change can cancel this attempt safely.
+        untilLinkChanges(epoch, server, link) { client.newCall(builder.build()).awaitResponse() }
+    } catch (_: LinkChanged) {
+        throw LiNEBREAKClientError.unreachable(TransportFailure.Interrupted)
     } catch (error: IOException) {
-        val transport = TransportFailure.of(error)
+        val transport = TransportFailure.of(error, url, ServerContact.shared)
+        if (transport == TransportFailure.TimedOut && !NetworkRetry.environment.current().isOffline()) {
+            link.noteTimeout()
+        }
         if (currentCoroutineContext().isActive) {
             AppLog.network.notice { "Upload: ${logDescription(error)} → ${transport?.rawValue ?: "not retryable"}" }
         }
@@ -235,7 +251,8 @@ private suspend fun writeUpload(url: HttpUrl, file: File, server: LiNEBREAKServe
     // A missing route is a bare 404; a missing location carries a tagged error body.
     if (status == 404 && !response.body.decodeToString().contains("Location")) throw LiNEBREAKClientError.uploadsUnsupported
     if (status !in 200..299) throw statusError(status, response.headers["Retry-After"], response.body)
-    ServerContact.shared.heard(server.persistenceID)
+    ServerContact.shared.heard(server.persistenceID, response.url)
+    link.noteAnswer(server.persistenceID)
     return decodedAs<DataPayload<WrittenFilePayload>>(response.body).data.path
 }
 

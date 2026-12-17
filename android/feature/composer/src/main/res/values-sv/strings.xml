@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Försök ladda upp %1$s igen</string>
     <string name="composer_file_attachment_description">Filbilaga %1$s</string>
     <string name="composer_file_uploading_progress">Laddar upp %1$s</string>
+    <string name="composer_file_confirming_upload">Väntar på svar från servern…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Öppna texten</string>

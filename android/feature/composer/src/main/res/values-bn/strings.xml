@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">%1$s আবার আপলোড করুন</string>
     <string name="composer_file_attachment_description">ফাইল সংযুক্তি %1$s</string>
     <string name="composer_file_uploading_progress">%1$s আপলোড হচ্ছে</string>
+    <string name="composer_file_confirming_upload">সার্ভারের উত্তরের অপেক্ষায়…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">পাঠ্য খুলুন</string>

@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">%1$s файлыг дахин байршуулах</string>
     <string name="composer_file_attachment_description">Файлын хавсралт %1$s</string>
     <string name="composer_file_uploading_progress">%1$s файлыг байршуулж байна</string>
+    <string name="composer_file_confirming_upload">Серверийн хариуг хүлээж байна…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Текстийг нээх</string>

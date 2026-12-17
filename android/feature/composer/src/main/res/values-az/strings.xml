@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">%1$s faylını yenidən yüklə</string>
     <string name="composer_file_attachment_description">Əlavə edilmiş fayl: %1$s</string>
     <string name="composer_file_uploading_progress">%1$s yüklənir</string>
+    <string name="composer_file_confirming_upload">Serverin cavabı gözlənilir…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Mətni aç</string>

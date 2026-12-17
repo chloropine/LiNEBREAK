@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">%1$s 업로드 다시 시도</string>
     <string name="composer_file_attachment_description">첨부 파일 %1$s</string>
     <string name="composer_file_uploading_progress">%1$s 업로드 중</string>
+    <string name="composer_file_confirming_upload">서버 응답을 기다리는 중…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">텍스트 열기</string>

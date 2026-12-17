@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Thử tải lại %1$s lên</string>
     <string name="composer_file_attachment_description">Tệp đính kèm %1$s</string>
     <string name="composer_file_uploading_progress">Đang tải %1$s lên</string>
+    <string name="composer_file_confirming_upload">Đang chờ máy chủ phản hồi…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Mở văn bản</string>
