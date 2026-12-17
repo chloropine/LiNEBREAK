@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Znova skúsiť nahrať %1$s</string>
     <string name="composer_file_attachment_description">Priložený súbor %1$s</string>
     <string name="composer_file_uploading_progress">Nahráva sa %1$s</string>
+    <string name="composer_file_confirming_upload">Čaká sa na odpoveď servera…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Otvoriť text</string>

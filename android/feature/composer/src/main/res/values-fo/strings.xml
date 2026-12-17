@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Royn aftur at senda %1$s upp</string>
     <string name="composer_file_attachment_description">Viðheft skrá %1$s</string>
     <string name="composer_file_uploading_progress">Sendir %1$s upp</string>
+    <string name="composer_file_confirming_upload">Bíðar eftir svari frá ambætaranum…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Opna tekstin</string>

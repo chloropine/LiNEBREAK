@@ -464,7 +464,7 @@ private fun SessionAttachmentMenu(
     val taskIdentity by store.observe { it.taskIdentity }
     val hasPendingRequests by store.observe { it.hasPendingRequests }
     val dictating by store.observe { it.isPreparingDictation || it.isDictating || it.dictationHold != null }
-    val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+    val files = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris ->
         if (uris.isNotEmpty()) importer.importPickedFiles(uris, onFocus = host::focusComposer)
     }
     val photos = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -551,7 +551,7 @@ private fun SessionAttachmentMenu(
             }
             AttachmentMenuItem.Files -> {
                 menu.closeAttachmentMenu()
-                files.launch(arrayOf("*/*"))
+                files.launch("*/*")
             }
             AttachmentMenuItem.Location -> {
                 menu.keepingLocationRow = true

@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Riprova a caricare %1$s</string>
     <string name="composer_file_attachment_description">File allegato %1$s</string>
     <string name="composer_file_uploading_progress">Caricamento di %1$s</string>
+    <string name="composer_file_confirming_upload">In attesa della risposta del server…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Apri il testo</string>

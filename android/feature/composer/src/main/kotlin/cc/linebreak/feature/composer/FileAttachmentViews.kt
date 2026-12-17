@@ -56,10 +56,17 @@ object ComposerFileChip {
 
     /** “42%”, as [appFormattingLocale] writes it. */
     fun percent(value: Double): String =
-        NumberFormat.getPercentInstance(appFormattingLocale()).apply { maximumFractionDigits = 0 }.format(value)
+        NumberFormat.getPercentInstance(appFormattingLocale()).apply {
+            maximumFractionDigits = 0
+            roundingMode = java.math.RoundingMode.DOWN
+        }.format(value)
 
     fun statusDescription(file: ComposerFileAttachment): String = when (val status = file.status) {
-        is ComposerFileAttachment.Status.Uploading -> localized(R.string.composer_file_uploading_description, percent(file.progress))
+        is ComposerFileAttachment.Status.Uploading -> if (file.isConfirmingUpload) {
+            localized(R.string.composer_file_confirming_upload)
+        } else {
+            localized(R.string.composer_file_uploading_description, percent(file.progress))
+        }
         is ComposerFileAttachment.Status.Uploaded -> subtitle(file)
         is ComposerFileAttachment.Status.Failed -> status.message
     }
@@ -102,11 +109,14 @@ fun ComposerFileChip(
     ) {
         when (val status = file.status) {
             is ComposerFileAttachment.Status.Uploading -> Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                FileAttachmentDetail(stringResource(R.string.composer_file_uploading_progress, ComposerFileChip.percent(file.progress)))
-                LinearProgressIndicator(
-                    progress = { file.progress.toFloat() },
-                    modifier = Modifier.widthIn(max = 120.dp).fillMaxWidth(),
-                )
+                val progressBar = Modifier.widthIn(max = 120.dp).fillMaxWidth()
+                if (file.isConfirmingUpload) {
+                    FileAttachmentDetail(stringResource(R.string.composer_file_confirming_upload))
+                    LinearProgressIndicator(modifier = progressBar)
+                } else {
+                    FileAttachmentDetail(stringResource(R.string.composer_file_uploading_progress, ComposerFileChip.percent(file.progress)))
+                    LinearProgressIndicator(progress = { file.progress.toFloat() }, modifier = progressBar)
+                }
             }
             is ComposerFileAttachment.Status.Uploaded -> FileAttachmentDetail(ComposerFileChip.subtitle(file))
             is ComposerFileAttachment.Status.Failed -> Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Top) {

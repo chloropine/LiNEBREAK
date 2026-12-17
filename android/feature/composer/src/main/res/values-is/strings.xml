@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Reyna aftur að hlaða upp %1$s</string>
     <string name="composer_file_attachment_description">Viðhengd skrá %1$s</string>
     <string name="composer_file_uploading_progress">Hleður upp %1$s</string>
+    <string name="composer_file_confirming_upload">Bíð eftir svari frá þjóninum…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Opna textann</string>

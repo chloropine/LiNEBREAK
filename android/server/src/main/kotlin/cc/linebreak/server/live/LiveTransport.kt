@@ -348,7 +348,7 @@ private suspend fun performOnce(
     return MeasuredResponse(response.body, requestID, correlation)
 }
 
-private class LinkChanged : Exception()
+internal class LinkChanged : Exception()
 
 /**
  * [work], unless the connection pools are reset or [server] moves to another address after

@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">%1$s feltöltésének újrapróbálása</string>
     <string name="composer_file_attachment_description">Fájlmelléklet: %1$s</string>
     <string name="composer_file_uploading_progress">%1$s feltöltése</string>
+    <string name="composer_file_confirming_upload">Várakozás a kiszolgáló válaszára…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Szöveg megnyitása</string>

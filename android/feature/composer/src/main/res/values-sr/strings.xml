@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Покушај поново да отпремиш %1$s</string>
     <string name="composer_file_attachment_description">Приложена датотека %1$s</string>
     <string name="composer_file_uploading_progress">Отпремање %1$s</string>
+    <string name="composer_file_confirming_upload">Чека се одговор сервера…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Отвори текст</string>

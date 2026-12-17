@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Обиди се повторно да ја поставиш %1$s</string>
     <string name="composer_file_attachment_description">Приложена датотека %1$s</string>
     <string name="composer_file_uploading_progress">Се поставува %1$s</string>
+    <string name="composer_file_confirming_upload">Се чека одговор од серверот…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Отвори го текстот</string>

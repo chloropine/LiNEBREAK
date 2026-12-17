@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Torna a provar de pujar %1$s</string>
     <string name="composer_file_attachment_description">Fitxer adjunt %1$s</string>
     <string name="composer_file_uploading_progress">S\'està pujant %1$s</string>
+    <string name="composer_file_confirming_upload">S’està esperant la resposta del servidor…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Obre el text</string>

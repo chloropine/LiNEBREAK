@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Повторить загрузку %1$s</string>
     <string name="composer_file_attachment_description">Вложенный файл %1$s</string>
     <string name="composer_file_uploading_progress">Загрузка %1$s</string>
+    <string name="composer_file_confirming_upload">Ожидание ответа сервера…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Открыть текст</string>

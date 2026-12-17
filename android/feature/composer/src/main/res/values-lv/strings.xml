@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Vēlreiz augšupielādēt %1$s</string>
     <string name="composer_file_attachment_description">Faila pielikums %1$s</string>
     <string name="composer_file_uploading_progress">Augšupielādē %1$s</string>
+    <string name="composer_file_confirming_upload">Gaida servera atbildi…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Atvērt tekstu</string>

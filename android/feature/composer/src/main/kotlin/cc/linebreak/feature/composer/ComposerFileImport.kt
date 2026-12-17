@@ -28,7 +28,7 @@ import java.util.UUID
  * from. Pickers, drops and transcript files all arrive as [Uri]s.
  */
 sealed interface ComposerFileSource {
-    /** From the Files picker (`ACTION_OPEN_DOCUMENT`) or a dropped file. */
+    /** From the Files picker (`ACTION_GET_CONTENT`) or a dropped file. */
     data class Url(val uri: Uri) : ComposerFileSource
 
     /**

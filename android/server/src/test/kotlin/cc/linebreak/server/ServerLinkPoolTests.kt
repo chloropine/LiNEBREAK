@@ -8,6 +8,7 @@ import cc.linebreak.server.live.DataPayload
 import cc.linebreak.server.live.perform
 import cc.linebreak.server.live.request
 import cc.linebreak.server.live.untilLinkChanges
+import cc.linebreak.server.model.LiNEBREAKUploadEvent
 import cc.linebreak.server.retry.AppPhase
 import cc.linebreak.server.retry.NetworkRetry
 import cc.linebreak.server.retry.RequestIdempotency
@@ -17,9 +18,11 @@ import cc.linebreak.server.retry.TransportFailure
 import cc.linebreak.server.testing.WireFixture
 import cc.linebreak.server.testing.WireFixture.Reply
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -29,6 +32,7 @@ import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
@@ -64,6 +68,53 @@ class ServerLinkPoolTests {
         assertNotSame(before.eventStream, after.eventStream)
         assertNotSame(before.request.connectionPool, after.request.connectionPool)
         assertEquals(after.request.dispatcher.maxRequests, after.request.dispatcher.maxRequestsPerHost)
+    }
+
+    @Test fun largeUploadWithAStalledResponseResendsOnTheNewConnection() = runBlocking {
+        val firstWrite = CompletableDeferred<Unit>()
+        val writes = AtomicInteger()
+        val bytes = ByteArray(1_300_000) { it.toByte() }
+        val file = File.createTempFile("linebreak-upload-", ".zip").apply { writeBytes(bytes) }
+        try {
+            WireFixture { request ->
+                when (request.route) {
+                    "GET /api/info" -> Reply.Json(200, """{"version":"1","pid":1,"urls":[],"paths":{"tmp":"/tmp/linebreak"}}""")
+                    "POST /api/experimental/fs/write" -> {
+                        if (writes.incrementAndGet() == 1) {
+                            firstWrite.complete(Unit)
+                            Reply.Silent
+                        } else {
+                            Reply.Json(200, """{"data":{"path":"/tmp/linebreak/uploads/confirmed/archive.zip"}}""")
+                        }
+                    }
+                    else -> Reply.status(404)
+                }
+            }.use { fixture ->
+                val linkStore = store()
+                withTimeout(5.seconds) {
+                    val upload = async(Dispatchers.Default) {
+                        withDependenciesSuspending({ this[ServerLinkClient] = ServerLinkClient.live(linkStore) }) {
+                            NetworkRetry.policy.withValue(RetryPolicy.request) {
+                                NetworkRetry.clock.withValue(ImmediateClock()) {
+                                    NetworkRetry.environment.withValue(RetryEnvironment.online()) {
+                                        LiNEBREAKClient.liveValue.uploadFile(fixture.server, null, file, "archive.zip").toList()
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    firstWrite.await()
+                    linkStore.reset(ServerLinkReset.Reroute)
+                    assertEquals(LiNEBREAKUploadEvent.Finished("/tmp/linebreak/uploads/confirmed/archive.zip"), upload.await().last())
+                }
+                val posts = fixture.requests.filter { it.method == "POST" }
+                assertEquals(2, posts.size)
+                assertEquals(posts[0].queryValue("path"), posts[1].queryValue("path"))
+                assertTrue(posts.all { it.body.contentEquals(bytes) })
+            }
+        } finally {
+            file.delete()
+        }
     }
 
     @Test fun aResetForgetsAddressesBumpsTheEpochAndCoalescesABurst() {

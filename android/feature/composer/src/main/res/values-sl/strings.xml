@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Poskusi znova naložiti %1$s</string>
     <string name="composer_file_attachment_description">Priložena datoteka %1$s</string>
     <string name="composer_file_uploading_progress">Nalaganje %1$s</string>
+    <string name="composer_file_confirming_upload">Čakanje na odgovor strežnika…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Odpri besedilo</string>

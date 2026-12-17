@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Повторен опит за качване на %1$s</string>
     <string name="composer_file_attachment_description">Прикачен файл %1$s</string>
     <string name="composer_file_uploading_progress">Качване на %1$s</string>
+    <string name="composer_file_confirming_upload">Изчакване на отговор от сървъра…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Отворете текста</string>

@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Provo sërish ngarkimin e %1$s</string>
     <string name="composer_file_attachment_description">Skedari i bashkëngjitur %1$s</string>
     <string name="composer_file_uploading_progress">Po ngarkohet %1$s</string>
+    <string name="composer_file_confirming_upload">Në pritje të përgjigjes së serverit…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Hap tekstin</string>

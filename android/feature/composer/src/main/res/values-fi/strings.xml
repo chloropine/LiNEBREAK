@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">Yritä lähettää %1$s uudelleen</string>
     <string name="composer_file_attachment_description">Tiedostoliite %1$s</string>
     <string name="composer_file_uploading_progress">Lähetetään %1$s</string>
+    <string name="composer_file_confirming_upload">Odotetaan palvelimen vastausta…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Avaa teksti</string>

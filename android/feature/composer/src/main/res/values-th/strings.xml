@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">ลองอัปโหลด %1$s อีกครั้ง</string>
     <string name="composer_file_attachment_description">ไฟล์แนบ %1$s</string>
     <string name="composer_file_uploading_progress">กำลังอัปโหลด %1$s</string>
+    <string name="composer_file_confirming_upload">กำลังรอการตอบกลับจากเซิร์ฟเวอร์…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">เปิดข้อความ</string>

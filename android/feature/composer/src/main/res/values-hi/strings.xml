@@ -31,6 +31,7 @@
     <string name="composer_file_retry_description">%1$s अपलोड करने का पुनः प्रयास करें</string>
     <string name="composer_file_attachment_description">फ़ाइल अटैचमेंट %1$s</string>
     <string name="composer_file_uploading_progress">%1$s अपलोड हो रहा है</string>
+    <string name="composer_file_confirming_upload">सर्वर के जवाब का इंतज़ार है…</string>
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">टेक्स्ट खोलें</string>
