@@ -1195,6 +1195,7 @@ fun ComposerTextInput(
                     }
                 }
                 .contentReceiver(receiveContent)
+                .then(ComposerCaretTimeout)
                 .semantics { contentDescription = accessibilityLabel },
             inputTransformation = inputTransformation,
             outputTransformation = autocompleteBridge?.takeIf { styling != null }?.outputTransformation,
