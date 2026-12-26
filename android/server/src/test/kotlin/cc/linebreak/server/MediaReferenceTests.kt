@@ -53,6 +53,34 @@ class MediaReferenceTests {
     private fun List<LiNEBREAKTranscriptItem>.toolImages() = filterIsInstance<LiNEBREAKTranscriptItem.Tool>().mapNotNull { it.call.images }.first()
 
     @Test
+    fun uploadedJsonAppearsOnceAlongsideAGenuinePasteInHistoryAndCache() {
+        val path = "/tmp/linebreak/uploads/u1/config.json"
+        val items = decodeTranscript(
+            """
+            {"data":[{"id":"prompt","type":"user","text":"Here",
+              "metadata":{"attachments":[{"name":"config.json","mime":"text/plain","path":"$path"}]},
+              "files":[
+                {"name":"Pasted Text","mime":"text/plain","data":"e30=","bytes":2,"source":{"type":"inline"}},
+                {"name":"config.json","mime":"text/plain","data":"e30=","bytes":2,"source":{"type":"inline"}}
+              ]}]}
+            """.trimIndent().toByteArray(),
+        )
+        val files = items.userFiles()
+        assertEquals(listOf("config.json", "Pasted Text"), files.map { it.name })
+        assertEquals(path, files.first().path)
+        assertNull(files.first().text)
+        assertEquals("{}", files.last().text)
+
+        val duplicate = files.last().copy(id = "prompt-file-inline-1", name = "config.json")
+        val legacy = LiNEBREAKTranscriptItem.UserFiles("prompt-files", files + duplicate)
+        val session = LiNEBREAKSession(id = "ses", serverTitle = "Files", projectID = "project", directory = "/project", updatedAt = Instant.EPOCH)
+        val cached = CachedTranscriptSnapshots(entries = listOf(
+            CachedTranscriptSnapshots.Entry("server", session.id, session.updatedAt, listOf(legacy)),
+        ))
+        assertEquals(files, cached.validItems("server", session)!!.userFiles())
+    }
+
+    @Test
     fun codexReplayImagePayloadsStayOutOfLiveAndCachedUserText() {
         val text = "Compare these."
         // Match the encoded payload lengths from the two attachments that exposed the freeze.

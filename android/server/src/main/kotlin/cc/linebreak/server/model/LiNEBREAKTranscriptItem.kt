@@ -166,7 +166,24 @@ sealed interface LiNEBREAKTranscriptItem {
 
     /** Path references and inline non-image files; IDs end in `-files`. */
     @Serializable @SerialName("userFiles")
-    data class UserFiles(override val id: String, val files: List<LiNEBREAKTranscriptFile>) : LiNEBREAKTranscriptItem
+    data class UserFiles(override val id: String, val files: List<LiNEBREAKTranscriptFile>) : LiNEBREAKTranscriptItem {
+        /** Older gateways appended inline copies of uploaded text after the user's own pastes. */
+        internal fun withoutUploadCopies(): UserFiles {
+            if (files.size < 2 || files.none { it.text != null }) return this
+            val uploads = files.filter {
+                it.path?.contains("/uploads/") == true && it.name != PastedText.NAME && PastedText.isText(it.mime)
+            }
+            if (uploads.isEmpty()) return this
+            val retained = files.toMutableList()
+            for (upload in uploads) {
+                val index = retained.indexOfLast {
+                    it.path == null && it.text != null && it.name == upload.name && it.mime == upload.mime
+                }
+                if (index >= 0) retained.removeAt(index)
+            }
+            return if (retained.size == files.size) this else copy(files = retained)
+        }
+    }
 
     /** Trimmed, non-empty Markdown of one assistant text part. */
     @Serializable @SerialName("assistantMarkdown")
