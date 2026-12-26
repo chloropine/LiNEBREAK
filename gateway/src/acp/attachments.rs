@@ -111,11 +111,10 @@ pub(super) fn prepare(c: &Core, e: &Entry, caps: &Value, p: &Prompt) -> Api<Prep
             }
             let (block, entry) = attachment(c, e, caps, file, uri.as_str(), &mut result.blobs)?;
             result.blocks.push(block);
-            // Android already renders ordinary PathAttachments via metadata.
+            // Metadata already represents uploaded documents. Only images need inline media.
             if entry["uri"]
                 .as_str()
                 .is_some_and(|s| s.starts_with("media:"))
-                || entry.get("data").is_some()
             {
                 attachments.push(entry);
             }
@@ -175,10 +174,8 @@ fn attachment(
         entry["mime"] = json!(mime);
         entry["name"] = json!(name);
         entry["bytes"] = json!(meta.len());
-        // Ordinary workspace mentions already have an address the harness can read.
-        if !(mime.starts_with("image/") && input["mention"].is_null()
-            || mime.starts_with("text/") && files::is_upload(&logical))
-        {
+        // Keep uploaded documents as files. Only data URIs supply pasted text.
+        if !mime.starts_with("image/") || !input["mention"].is_null() {
             let resource = url::Url::from_file_path(path).map_err(|_| BAD)?;
             return Ok((
                 json!({"type":"resource_link","uri":resource.as_str(),"name":name,"mimeType":mime}),

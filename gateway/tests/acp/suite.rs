@@ -935,16 +935,16 @@ async fn attachment_only_prompts_dispatch_inline_text_and_owned_uploads() {
     assert_eq!(posted["text"], "");
     assert_eq!(posted["files"][0]["mime"], "text/plain");
     assert_eq!(posted["files"][0]["data"], BASE64.encode(pasted));
-    let path = "/tmp/linebreak/uploads/round5a/pasted.txt";
+    let path = "/tmp/linebreak/uploads/round5a/config.json";
     status(
         api(&s, Method::POST, "/api/experimental/fs/write")
             .query(&[("path", path)])
             .header("Content-Type", "application/octet-stream")
-            .body(pasted),
+            .body(r#"{"enabled":true}"#),
         200,
     )
     .await;
-    let metadata = json!({"attachments":[{"path":path,"mime":"text/plain","name":"Pasted Text"}]});
+    let metadata = json!({"attachments":[{"path":path,"mime":"text/plain","name":"config.json"}]});
     status(
         api(&s, Method::POST, &route)
             .json(&json!({"id":"upload","text":" ","metadata":metadata,"delivery":"queue"})),
@@ -955,13 +955,20 @@ async fn attachment_only_prompts_dispatch_inline_text_and_owned_uploads() {
     let rows = messages(&s, &sid).await;
     let posted = rows.iter().find(|row| row["id"] == "upload").unwrap();
     assert_eq!(posted["metadata"], metadata);
-    assert_eq!(posted["files"][0]["data"], BASE64.encode(pasted));
+    assert!(posted.get("files").is_none());
     let native = fs::read_to_string(Path::new(&f.root()).join("attachment-history.jsonl")).unwrap();
-    let input = json!([{"type":"text","text":pasted}]);
-    assert_eq!(native.lines().count(), 2);
-    for line in native.lines() {
-        assert_eq!(serde_json::from_str::<Value>(line).unwrap(), input);
-    }
+    let prompts: Vec<Value> = native
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect();
+    let uri = url::Url::from_file_path(upload_dir.join("round5a/config.json")).unwrap();
+    assert_eq!(
+        prompts,
+        vec![
+            json!([{"type":"text","text":pasted}]),
+            json!([{"type":"resource_link","uri":uri.as_str(),"name":"config.json","mimeType":"text/plain"}]),
+        ]
+    );
 }
 
 #[tokio::test]

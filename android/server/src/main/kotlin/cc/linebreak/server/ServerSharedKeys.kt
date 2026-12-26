@@ -185,7 +185,7 @@ data class CachedTranscriptSnapshots(
             val sessionUpdatedAt = updated[entry.sessionID] ?: continue
             if (sessionUpdatedAt < entry.updatedAt) continue
             if (cutoff != null && entry.recencyDate < cutoff) continue
-            if (!result.containsKey(entry.sessionID)) result[entry.sessionID] = entry.withoutCodexReplayImages()
+            if (!result.containsKey(entry.sessionID)) result[entry.sessionID] = entry.withoutLegacyAttachmentCopies()
         }
         return result
     }
@@ -193,9 +193,14 @@ data class CachedTranscriptSnapshots(
     fun validItems(serverID: String, session: LiNEBREAKSession, now: Instant? = null): List<LiNEBREAKTranscriptItem>? =
         validItems(serverID, listOf(session), now)[session.id]
 
-    private fun Entry.withoutCodexReplayImages(): List<LiNEBREAKTranscriptItem> {
-        if (items.none { it is LiNEBREAKTranscriptItem.UserText && LiNEBREAKPromptPresentation.CODEX_REPLAY_IMAGE in it.text }) return items
+    private fun Entry.withoutLegacyAttachmentCopies(): List<LiNEBREAKTranscriptItem> {
+        val needsCleanup = items.any {
+            (it is LiNEBREAKTranscriptItem.UserFiles && it.files.size > 1) ||
+                (it is LiNEBREAKTranscriptItem.UserText && LiNEBREAKPromptPresentation.CODEX_REPLAY_IMAGE in it.text)
+        }
+        if (!needsCleanup) return items
         return items.mapNotNull { item ->
+            if (item is LiNEBREAKTranscriptItem.UserFiles) return@mapNotNull item.withoutUploadCopies()
             if (item !is LiNEBREAKTranscriptItem.UserText) return@mapNotNull item
             val text = LiNEBREAKPromptPresentation.withoutCodexReplayImages(item.text)
             when {

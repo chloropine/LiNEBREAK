@@ -209,7 +209,7 @@ internal fun transcriptItems(message: MessagePayload): List<LiNEBREAKTranscriptI
         val files = references.mapIndexed { index, file ->
             LiNEBREAKTranscriptFile(id = "${message.id}-file-$index", name = file.name, mime = file.mime, path = file.path)
         } + inlineFiles
-        if (files.isNotEmpty()) items += LiNEBREAKTranscriptItem.UserFiles("${message.id}-files", files)
+        if (files.isNotEmpty()) items += LiNEBREAKTranscriptItem.UserFiles("${message.id}-files", files).withoutUploadCopies()
         val prompt = LiNEBREAKPromptPresentation.withoutCodexReplayImages(message.text.orEmpty())
         val text = LiNEBREAKPromptPresentation.displayText(prompt, references, message.metadata)
         val quotes = LiNEBREAKPromptPresentation.quotes(message.metadata)
