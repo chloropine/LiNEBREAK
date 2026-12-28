@@ -12,6 +12,8 @@ import cc.linebreak.server.model.LiNEBREAKQueuedInput
 import cc.linebreak.server.model.LiNEBREAKTranscriptItem
 import androidx.compose.runtime.Immutable
 
+internal const val ROW_MESSAGE = "message"
+
 /** One list row's identity (iOS `TranscriptListViewController.ItemID`). [key] is the LazyColumn key. */
 @Immutable
 sealed interface TranscriptItemID {
@@ -28,7 +30,7 @@ sealed interface TranscriptItemID {
         get() = when (this) {
             History -> "history"
             Empty -> "empty"
-            is Message -> "message"
+            is Message -> ROW_MESSAGE
             Working -> "working"
             NewDivider -> "new"
         }

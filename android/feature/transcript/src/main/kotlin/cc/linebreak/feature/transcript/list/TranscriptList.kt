@@ -570,7 +570,10 @@ private fun TranscriptListContent(
         snapshotFlow {
             val info = listState.layoutInfo
             val last = info.visibleItemsInfo.lastOrNull()?.index ?: -1
-            val nearTop = info.totalItemsCount > 0 && last >= info.totalItemsCount - EARLIER_HISTORY_ROWS
+            // A page can finish before LazyColumn measures it. The old layout still
+            // shows the spinner at the top and would immediately request another page.
+            val nearTop = info.totalItemsCount > 0 && info.totalItemsCount == builder.snapshot.items.size &&
+                last >= info.totalItemsCount - EARLIER_HISTORY_ROWS
             val c = currentConfiguration
             val anchorKey = position.anchor?.first
             val restoring = anchorKey != null && c.entries.isNotEmpty() && currentItems(builder).none { it.key == anchorKey }
@@ -873,8 +876,6 @@ private class PreviousBuild {
 private const val EARLIER_HISTORY_ROWS = 3
 
 private const val JUMP_BUTTON_DISTANCE = 120
-
-private const val ROW_MESSAGE = "message"
 
 private const val TALKBACK_TAIL_STREAM_INTERVAL_MS = 1_500L
 
