@@ -222,23 +222,19 @@ internal class TranscriptListScroller(
         return true
     }
 
-    private fun holdRowTop(key: Any, keys: List<Any>) {
+    fun holdTopRow(keys: List<Any>) {
         if (state.isScrollInProgress) return
-        val row = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key } ?: return
+        // The history spinner moves to the far side of each older page, and the unread
+        // divider can move with it. Keep the top visible message at its screen position.
+        val row = state.layoutInfo.visibleItemsInfo.lastOrNull { it.contentType == ROW_MESSAGE } ?: return
         // Looked up in this composition's rows: new rows shift every index.
-        val index = keys.indexOf(key)
+        val index = keys.indexOf(row.key)
         if (index < 0) return
         if (index + 1 < keys.size) {
             state.requestScrollToItem(index + 1, -(row.offset + row.size))
         } else {
             state.requestScrollToItem(index, -row.offset)
         }
-    }
-
-    fun holdTopRow(keys: List<Any>) {
-        if (state.isScrollInProgress) return
-        val top = state.layoutInfo.visibleItemsInfo.lastOrNull() ?: return
-        holdRowTop(top.key, keys)
     }
 
     fun showRowTop(index: Int): Job = scope.launch {
